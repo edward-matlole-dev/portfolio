@@ -58,11 +58,11 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
 
   return (
     <>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+      <div className="mt-6 grid gap-5 md:grid-cols-2">
         {screenshots.map((shot, idx) => (
           <figure
             key={shot.title}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent)]/60"
+            className="surface-card group flex flex-col overflow-hidden rounded-xl transition-colors duration-200 hover:border-[var(--border-strong)]"
           >
             {shot.src ? (
               <button
@@ -77,33 +77,33 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
                   width={1440}
                   height={900}
                   unoptimized
-                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                  className="h-full w-full object-contain"
                 />
-                <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-teal-300 backdrop-blur-xs transition-colors group-hover:bg-teal-600 group-hover:text-white">
-                  <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-zinc-950/80 px-2.5 py-1 font-mono text-[10.5px] font-medium text-zinc-100 backdrop-blur-xs transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-white">
+                  <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
-                  Zoom
+                  Inspect
                 </span>
               </button>
             ) : null}
 
             <figcaption className="flex flex-1 flex-col p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-block rounded-md bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent-text)]">
+                <span className="font-mono text-[11px] font-medium text-[var(--accent-text)]">
                   {shot.placeholderTag}
                 </span>
                 {shot.src ? (
                   <button
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className="font-mono text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+                    className="font-mono text-[11px] font-medium text-[var(--text-subtle)] transition-colors duration-200 hover:text-[var(--text)]"
                   >
                     Expand ↗
                   </button>
                 ) : null}
               </div>
-              <h3 className="mt-3 text-base font-bold text-[var(--text)]">{shot.title}</h3>
+              <h3 className="mt-2 text-base font-bold tracking-tight text-[var(--text)]">{shot.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">{shot.caption}</p>
             </figcaption>
           </figure>
@@ -116,17 +116,17 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-title"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-zinc-950/85 p-4 backdrop-blur-sm sm:p-6"
           onClick={closeModal}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b1623] text-slate-100 shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/12 bg-[#111113] text-zinc-100 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Header bar */}
-            <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 sm:px-6">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
               <div className="min-w-0">
-                <p className="truncate font-mono text-[11px] font-semibold text-teal-400">
+                <p className="truncate font-mono text-[11px] font-medium text-teal-400">
                   {activeShot.placeholderTag}
                 </p>
                 <h3 id="lightbox-title" className="truncate text-sm font-bold text-white sm:text-base">
@@ -141,18 +141,18 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
                       type="button"
                       onClick={showPrev}
                       aria-label="Previous visual"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-teal-500 hover:text-white"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/12 bg-zinc-900 text-zinc-200 transition-colors duration-200 hover:border-white/30 hover:text-white"
                     >
                       ←
                     </button>
-                    <span className="font-mono text-xs text-slate-400">
+                    <span className="font-mono text-xs text-zinc-400 tabular-nums">
                       {navigableIndices.indexOf(activeIndex!) + 1} / {navigableIndices.length}
                     </span>
                     <button
                       type="button"
                       onClick={showNext}
                       aria-label="Next visual"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-teal-500 hover:text-white"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/12 bg-zinc-900 text-zinc-200 transition-colors duration-200 hover:border-white/30 hover:text-white"
                     >
                       →
                     </button>
@@ -163,7 +163,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
                   href={activeShot.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-slate-200 transition-colors hover:border-teal-500 hover:text-white sm:inline-flex"
+                  className="hidden rounded-md border border-white/12 bg-zinc-900 px-2.5 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition-colors duration-200 hover:border-white/30 hover:text-white sm:inline-flex"
                 >
                   Open Raw ↗
                 </a>
@@ -172,7 +172,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
                   type="button"
                   onClick={closeModal}
                   aria-label="Close preview modal"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-rose-400 hover:text-white"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/12 bg-zinc-900 text-zinc-200 transition-colors duration-200 hover:border-rose-400/60 hover:text-white"
                 >
                   ✕
                 </button>
@@ -180,19 +180,19 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
             </div>
 
             {/* Image viewport */}
-            <div className="flex-1 overflow-auto bg-[#07111b] p-3 sm:p-5">
+            <div className="flex-1 overflow-auto bg-[#09090b] p-3 sm:p-5">
               <Image
                 src={activeShot.src}
                 alt={activeShot.title}
-                width={1200}
-                height={750}
+                width={1440}
+                height={900}
                 unoptimized
-                className="mx-auto h-auto max-h-[68vh] w-full rounded-xl border border-slate-800 object-contain"
+                className="mx-auto h-auto max-h-[68vh] w-full rounded-lg border border-white/10 object-contain"
               />
             </div>
 
             {/* Caption footer */}
-            <div className="border-t border-slate-800 px-4 py-3 text-xs leading-relaxed text-slate-300 sm:px-6 sm:text-sm">
+            <div className="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-zinc-300 sm:px-6 sm:text-sm">
               {activeShot.caption}
             </div>
           </div>

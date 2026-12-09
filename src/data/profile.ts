@@ -22,8 +22,8 @@ export const PROFILE = {
   name: 'Matlole Edward Rabopape',
   shortName: 'Matlole Rabopape',
   headline: 'IT Graduate · Security, Network & Full-Stack Systems Builder',
-  location: 'Johannesburg, South Africa',
-  availability: 'Available for Graduate Roles, Internships & Systems Engineering Projects',
+  location: 'Johannesburg, ZA',
+  availability: 'Available for 2027 Graduate & Security/Systems Roles',
   intro:
     'I design and build resilient full-stack applications, hardened PostgreSQL databases, and secure network environments. My work focuses on real-world reliability—enforcing defense-in-depth access controls, cryptographic offline continuity, and privacy-safe analytics for high-stakes environments.',
   email: 'edwardmatlole1221@gmail.com',

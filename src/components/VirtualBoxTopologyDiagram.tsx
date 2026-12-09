@@ -1,16 +1,16 @@
 export function VirtualBoxTopologyDiagram() {
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="surface-card rounded-xl p-5 sm:p-6">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3.5">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+          <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--accent-text)] uppercase">
             Network Topology
           </p>
-          <h3 className="text-sm font-bold text-[var(--text)] sm:text-base">
+          <h3 className="mt-0.5 text-sm font-bold tracking-tight text-[var(--text)] sm:text-base">
             Isolated Oracle VirtualBox Multi-VM Lab &amp; pfSense Segmentation
           </h3>
         </div>
-        <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent-text)]">
+        <span className="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-muted)]">
           Internal / Host-Only · Zero Host Leak
         </span>
       </div>

@@ -2,40 +2,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f8fafc;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0f172a;
-  --text-muted: #475569;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text: #09090b;
+  --text-muted: #52525b;
+  --text-subtle: #71717a;
   --accent: #0f766e;
   --accent-hover: #115e59;
-  --accent-soft: #e6f4f1;
-  --accent-text: #0f5d52;
+  --accent-soft: #f0fdfa;
+  --accent-text: #115e59;
   --secondary: #0369a1;
-  --secondary-soft: #e0f2fe;
+  --secondary-soft: #f0f9ff;
+  --card-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --card-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
 }
 
 .dark {
-  --bg: #07111b;
-  --surface: #0d1b2a;
-  --surface-subtle: #132538;
-  --border: #1e3348;
-  --border-strong: #2b4560;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-subtle: #18181b;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
   --accent: #14b8a6;
   --accent-hover: #2dd4bf;
-  --accent-soft: rgba(20, 184, 166, 0.14);
+  --accent-soft: rgba(20, 184, 166, 0.1);
   --accent-text: #5eead4;
   --secondary: #38bdf8;
-  --secondary-soft: rgba(56, 189, 248, 0.14);
+  --secondary-soft: rgba(56, 189, 248, 0.1);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --card-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--text);
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -48,8 +55,48 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+/* Polished text selection */
+::selection {
+  background-color: rgba(15, 118, 110, 0.16);
+  color: var(--text);
+}
+
+.dark ::selection {
+  background-color: rgba(20, 184, 166, 0.28);
+  color: #ffffff;
+}
+
+/* Subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
 }
 
 /* Crisp keyboard focus styling */
@@ -58,16 +105,20 @@ body {
   outline-offset: 2px;
 }
 
-/* Subtle architectural grid backdrop for hero & spotlight sections */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-  background-size: 36px 36px;
+/* Tactile card surface with soft top-edge highlight in Dark Mode */
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow), var(--card-highlight);
 }
 
-.dark .bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+/* Ultra-clean architectural dot-grid texture reserved exclusively for Hero */
+.bg-hero-dots {
+  background-image: radial-gradient(circle, rgba(9, 9, 11, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-hero-dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
 }

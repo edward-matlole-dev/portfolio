@@ -1,20 +1,29 @@
 import type { Metadata } from 'next'
-import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import { Footer } from '@/components/Footer'
 import { Navbar } from '@/components/Navbar'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { PROFILE } from '@/data/profile'
 import './globals.css'
 
-const sansFont = Plus_Jakarta_Sans({
+const displayFont = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-display-face',
+  weight: ['500', '600', '700', '800'],
+  display: 'swap',
+})
+
+const sansFont = Inter({
   subsets: ['latin'],
   variable: '--font-sans-face',
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 })
 
 const monoFont = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono-face',
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 })
 
@@ -96,7 +105,11 @@ const THEME_INIT_SCRIPT = `
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sansFont.variable} ${monoFont.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
