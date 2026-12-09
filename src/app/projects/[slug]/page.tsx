@@ -167,6 +167,75 @@ export default async function ProjectCaseStudyPage({
           </div>
         </section>
 
+        {/* Interactive Live Showcase Preview */}
+        {project.interactiveDemo ? (
+          <section id="interactive-demo" aria-label={project.interactiveDemo.title} className="scroll-mt-24">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-3xl">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+                  Live Interactive Preview
+                </p>
+                <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--text)]">
+                  {project.interactiveDemo.title}
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                  {project.interactiveDemo.subtitle}
+                </p>
+              </div>
+              <a
+                href={project.interactiveDemo.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[var(--accent-hover)]"
+              >
+                Open Full-Screen Interactive Demo
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-md">
+              {/* Styled Browser Frame Chrome */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="h-3 w-3 rounded-full bg-rose-400/85" />
+                    <span className="h-3 w-3 rounded-full bg-amber-400/85" />
+                    <span className="h-3 w-3 rounded-full bg-emerald-400/85" />
+                  </div>
+                  <div className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--text-muted)]">
+                    {project.interactiveDemo.urlLabel}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  {project.interactiveDemo.badge ? (
+                    <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent-text)]">
+                      {project.interactiveDemo.badge}
+                    </span>
+                  ) : null}
+                  <a
+                    href={project.interactiveDemo.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[11px] font-semibold text-[var(--accent-text)] transition-colors hover:text-[var(--accent)]"
+                  >
+                    New Tab ↗
+                  </a>
+                </div>
+              </div>
+
+              {/* Responsive Embedded Iframe */}
+              <div className="w-full bg-[#F3F6F8]">
+                <iframe
+                  src={project.interactiveDemo.src}
+                  title={project.interactiveDemo.title}
+                  loading="lazy"
+                  className="block h-[640px] w-full border-0 sm:h-[740px] lg:h-[820px]"
+                />
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         {/* Visual Architecture / Topology Diagram */}
         {project.slug === 'sa-health-plus' ? (
           <section aria-label="Architecture diagram">

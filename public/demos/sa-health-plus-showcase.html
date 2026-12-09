@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SA Health+ | Interactive System Showcase (Staff Portal + 5-Language Patient App)</title>
+  <style>
+    :root {
+      --primary-teal: #005B60;
+      --primary-teal-hover: #00464A;
+      --primary-teal-deep: #003F43;
+      --light-teal: #E6F4F4;
+      --teal-subtle: #F0FAF9;
+      --teal-accent: #00A896;
+      --teal-border: #B2DFDB;
+      --bg-slate: #F3F6F8;
+      --card-bg: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --text-main: #0F172A;
+      --text-muted: #526271;
+      --text-light: #8A99A8;
+      --border-color: #DCE4EA;
+      --border-strong: #C5D1DA;
+      --flag-red: #C62828;
+      --flag-red-bg: #FEF2F2;
+      --flag-orange: #D97706;
+      --flag-orange-bg: #FFFBEB;
+      --flag-green: #15803D;
+      --flag-green-bg: #ECFDF5;
+      --flag-blue: #0369A1;
+      --flag-blue-bg: #F0F9FF;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg-slate); color: var(--text-main); font-size: 14px; line-height: 1.45; min-height: 100vh; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    code { font-family: var(--font-mono); font-size: 0.88em; }
+
+    /* TOP BAR */
+    .topbar {
+      background: linear-gradient(135deg, #00474B 0%, #005B60 55%, #006B70 100%);
+      color: #FFFFFF;
+      padding: 0.72rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(0, 42, 46, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .brand-section { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+    .brand-logo {
+      width: 34px; height: 34px; background: #FFFFFF; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.4px; display: flex; align-items: center; gap: 4px; }
+    .brand-title .plus { color: #FBC02D; font-weight: 900; }
+    .clinic-badge {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+    }
+    .net-badge {
+      padding: 0.24rem 0.7rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      border: 1px solid rgba(167,243,208,0.45); background: rgba(16,185,129,0.22); color: #ECFDF5;
+    }
+    .net-badge.offline {
+      border-color: rgba(253,230,138,0.65); background: rgba(245,158,11,0.32); color: #FEF3C7;
+    }
+
+    /* WORKFLOW TAB BAR */
+    .workflow-nav {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 1.25rem;
+      display: flex;
+      gap: 0.2rem;
+      overflow-x: auto;
+      position: sticky;
+      top: 56px;
+      z-index: 50;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 2.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      white-space: nowrap;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--primary-teal); background: #F8FAFC; }
+    .tab-btn.active { color: var(--primary-teal); border-bottom-color: var(--primary-teal); background: var(--teal-subtle); }
+    .tab-badge {
+      background: var(--light-teal); color: var(--primary-teal);
+      border-radius: 999px; padding: 1px 7px; font-size: 0.69rem; font-weight: 800;
+    }
+    .tab-badge.warn { background: #FFF3E0; color: #C2410C; }
+
+    /* MAIN SHELL */
+    .shell { max-width: 1380px; margin: 0 auto; padding: 1.15rem 1.25rem 2.5rem; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .eyebrow {
+      font-size: 0.71rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--primary-teal); margin-bottom: 2px;
+    }
+    .section-title { font-size: 1.38rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
+    .muted { color: var(--text-muted); font-size: 0.82rem; }
+
+    /* CARDS & GRIDS */
+    .card {
+      background: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 1rem 1.15rem; box-shadow: var(--shadow-card);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
+    .split-left { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .split-right { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 1rem; align-items: start; }
+    @media (max-width: 980px) {
+      .grid-2, .grid-3, .grid-4, .split-left, .split-right { grid-template-columns: 1fr; }
+    }
+
+    /* PILLS & BUTTONS */
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    .pill-teal { background: var(--light-teal); color: var(--primary-teal); border: 1px solid var(--teal-border); }
+    .pill-green { background: var(--flag-green-bg); color: var(--flag-green); border: 1px solid #BBF7D0; }
+    .pill-orange { background: var(--flag-orange-bg); color: #B45309; border: 1px solid #FDE68A; }
+    .pill-red { background: var(--flag-red-bg); color: var(--flag-red); border: 1px solid #FECACA; }
+    .pill-blue { background: var(--flag-blue-bg); color: var(--flag-blue); border: 1px solid #BAE6FD; }
+    .pill-muted { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      border-radius: 8px; padding: 0.5rem 0.9rem; font-size: 0.8rem; font-weight: 700;
+      border: 1px solid transparent; transition: all 0.15s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary-teal); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-teal-hover); }
+    .btn-outline { background: #FFFFFF; color: var(--text-main); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--primary-teal); color: var(--primary-teal); }
+    .btn-danger { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+    .btn-danger:hover { background: #FEE2E2; }
+    .btn-sm { padding: 0.34rem 0.7rem; font-size: 0.75rem; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* FORMS */
+    .form-label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .form-input, .form-select {
+      width: 100%; padding: 0.48rem 0.65rem; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--text-main); font-size: 0.83rem;
+    }
+    .form-input:focus, .form-select:focus { outline: none; border-color: var(--primary-teal); box-shadow: 0 0 0 3px rgba(0,91,96,0.12); }
+
+    /* KPI METRIC CARDS */
+    .metric-card {
+      background: #FFFFFF; border: 1px solid var(--border-color); border-top: 3px solid var(--primary-teal);
+      border-radius: 12px; padding: 0.9rem 1rem; box-shadow: var(--shadow-card);
+    }
+    .metric-card.blue { border-top-color: var(--flag-blue); }
+    .metric-card.orange { border-top-color: var(--flag-orange); }
+    .metric-card.green { border-top-color: var(--flag-green); }
+    .metric-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); }
+    .metric-val { font-size: 1.65rem; font-weight: 800; color: var(--text-main); margin: 2px 0; font-variant-numeric: tabular-nums; }
+
+    /* TABLES */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.65rem; }
+    .data-table th {
+      text-align: left; font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-muted); background: #F4F7FA; padding: 8px 10px; border-bottom: 1px solid var(--border-color);
+    }
+    .data-table td { padding: 8px 10px; border-bottom: 1px solid #EEF2F6; vertical-align: middle; }
+    .data-table th.num, .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+
+    /* SPECIFIC WIDGETS */
+    .row-card {
+      border: 1px solid var(--border-color); border-radius: 10px; padding: 0.72rem 0.85rem;
+      background: #FAFCFD; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.55rem; flex-wrap: wrap;
+    }
+    .cat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.42rem; margin-top: 0.55rem; }
+    @media (max-width: 900px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .cat-chip {
+      border: 1px solid var(--border-color); background: #FFFFFF; border-radius: 8px;
+      padding: 0.45rem 0.55rem; font-size: 0.74rem; font-weight: 600; color: var(--text-main); text-align: left;
+    }
+    .cat-chip.sel { border-color: var(--primary-teal); background: var(--light-teal); color: var(--primary-teal-deep); font-weight: 800; box-shadow: inset 0 0 0 1px var(--primary-teal); }
+
+    .vital-box {
+      border: 1px solid var(--border-color); border-radius: 10px; padding: 0.55rem 0.68rem; background: #FAFCFD;
+    }
+    .vital-box.crisis { border-color: #DC2626; background: #FEF2F2; }
+    .vital-box.elevated { border-color: #D97706; background: #FFFBEB; }
+    .vital-box.normal { border-color: #86EFAC; background: #F0FDF4; }
+    .vital-box input {
+      width: 100%; border: 1px solid var(--border-strong); border-radius: 6px; padding: 0.3rem 0.45rem;
+      font-size: 0.92rem; font-weight: 800; margin-top: 4px; background: #FFFFFF;
+    }
+
+    .crisis-banner {
+      background: #FEF2F2; border: 1.5px solid #DC2626; border-left: 5px solid #B91C1C;
+      border-radius: 10px; padding: 0.75rem 0.9rem; color: #7F1D1D; margin-top: 0.75rem;
+    }
+    .privacy-banner {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--teal-subtle); border: 1px solid var(--teal-border); border-left: 4px solid var(--primary-teal);
+      border-radius: 10px; padding: 0.65rem 0.9rem; font-size: 0.8rem; color: #0F3D40; margin-bottom: 0.9rem;
+    }
+    .tick-item {
+      display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.48rem 0.6rem;
+      border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 0.42rem;
+      cursor: pointer; background: #FFFFFF; font-size: 0.78rem;
+    }
+    .tick-item.checked { border-color: var(--primary-teal); background: var(--teal-subtle); color: var(--primary-teal-deep); font-weight: 600; }
+
+    /* CALL TOAST */
+    .call-toast {
+      display: none; align-items: center; justify-content: space-between; gap: 1rem;
+      background: #0B253A; color: #FFFFFF; border-left: 5px solid #FBC02D;
+      border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 0.9rem;
+      box-shadow: 0 6px 20px rgba(11,37,58,0.2);
+    }
+    .call-toast.show { display: flex; }
+
+    /* MOBILE PHONE FRAME */
+    .phone-stage { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (max-width: 900px) { .phone-stage { grid-template-columns: 1fr; } }
+    .phone-frame {
+      width: 100%; max-width: 375px; margin: 0 auto;
+      background: #0F172A; border-radius: 34px; padding: 12px;
+      box-shadow: 0 20px 45px rgba(15,23,42,0.22);
+    }
+    .phone-screen {
+      background: #F4F7F9; border-radius: 24px; overflow: hidden;
+      min-height: 640px; display: flex; flex-direction: column;
+    }
+    .phone-header {
+      background: linear-gradient(135deg, #00474B, #005B60); color: #FFFFFF; padding: 1rem 1rem 0.9rem;
+    }
+    .phone-body { padding: 0.85rem; flex: 1; display: flex; flex-direction: column; gap: 0.65rem; }
+    .phone-card {
+      background: #FFFFFF; border: 1px solid #DCE4EA; border-radius: 12px; padding: 0.75rem 0.85rem;
+    }
+    .phone-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFFFF;
+      border-top: 1px solid #DCE4EA; padding: 0.45rem 0.25rem; text-align: center;
+      font-size: 0.63rem; font-weight: 700; color: var(--text-muted);
+    }
+    .phone-tabs .on { color: var(--primary-teal); }
+
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
+    .lang-btn {
+      padding: 0.42rem 0.8rem; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: #FFFFFF; font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+    }
+    .lang-btn.active { background: var(--primary-teal); color: #FFFFFF; border-color: var(--primary-teal); }
+
+    .footer-note {
+      text-align: center; font-size: 0.74rem; color: var(--text-muted);
+      padding: 1rem; border-top: 1px solid var(--border-color); background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand-section">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="6" fill="#005B60"/>
+          <path d="M16 7V25M7 16H25" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="24" cy="8" r="3" fill="#FBC02D"/>
+        </svg>
+      </div>
+      <div class="brand-title">SA Health<span class="plus">+</span></div>
+      <span class="clinic-badge" id="top-role-badge">Chiawelo CHC · Interactive System Showcase</span>
+      <span class="net-badge" id="top-net-badge">● Online · Realtime Sync Active</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+      <span style="font-size:0.74rem;color:rgba(255,255,255,0.85);font-weight:600;">
+        68 Migrations · 37/37 RLS · 116 e-TIC · Synthetic Data Only
+      </span>
+    </div>
+  </header>
+
+  <!-- 6-TAB INTERACTIVE WORKFLOW BAR -->
+  <nav class="workflow-nav" role="tablist" aria-label="SA Health+ Interactive Workflows">
+    <button class="tab-btn active" data-tab="queue" role="tab" aria-selected="true">1. Reception &amp; Queue <span class="tab-badge" id="nav-q-badge">4</span></button>
+    <button class="tab-btn" data-tab="encounter" role="tab" aria-selected="false">2. Clinical Encounter &amp; Vitals</button>
+    <button class="tab-btn" data-tab="offline" role="tab" aria-selected="false">3. Offline Vault &amp; Sync <span class="tab-badge warn" id="nav-off-badge">3</span></button>
+    <button class="tab-btn" data-tab="transfers" role="tab" aria-selected="false">4. Inter-Clinic File Transfers</button>
+    <button class="tab-btn" data-tab="analytics" role="tab" aria-selected="false">5. Super Admin Geo Analytics</button>
+    <button class="tab-btn" data-tab="patient-app" role="tab" aria-selected="false">6. 5-Language Patient App</button>
+  </nav>
+
+  <main class="shell">
+    <!-- ======================================================================
+         TAB 1: RECEPTION & DAILY QUEUE
+         ====================================================================== -->
+    <section id="tab-queue" class="view-panel active">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0.9rem;gap:0.75rem;flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow">Reception &amp; Triage · SAST Daily Queue Engine</div>
+          <h1 class="section-title">Walk-In Check-In, POPIA Consent &amp; Realtime Room Calling</h1>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <span class="pill pill-green">✓ POPIA Consent Enforced</span>
+          <span class="pill pill-teal">SAST Queue Date: 2026-12-09</span>
+        </div>
+      </div>
+
+      <div id="room-call-toast" class="call-toast" role="status">
+        <div>
+          <strong style="color:#FBC02D;">🔊 REALTIME ROOM CALL BROADCAST:</strong>
+          <span id="room-call-text" style="margin-left:6px;"></span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="dismiss-call-toast">Dismiss</button>
+      </div>
+
+      <div class="split-left">
+        <!-- Check-In Form -->
+        <div class="card">
+          <div class="eyebrow">Register / Check-In Patient</div>
+          <h2 style="font-size:1.02rem;font-weight:800;margin-bottom:0.75rem;">Issue Daily Queue Ticket (A###)</h2>
+
+          <div style="display:grid;gap:0.65rem;">
+            <div>
+              <label class="form-label" for="q-name">Patient Name (Synthetic Demo)</label>
+              <input id="q-name" class="form-input" value="Nomsa Sithole (Demo)" />
+            </div>
+            <div class="grid-2" style="gap:0.55rem;">
+              <div>
+                <label class="form-label" for="q-id-type">ID Type</label>
+                <select id="q-id-type" class="form-select">
+                  <option value="sa_id">SA 13-Digit ID (Luhn)</option>
+                  <option value="passport">Passport</option>
+                  <option value="alt">Alternative ID</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="q-priority">Triage Priority</label>
+                <select id="q-priority" class="form-select">
+                  <option value="normal">Normal</option>
+                  <option value="urgent">Urgent Triage</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="q-reason">Visit Reason</label>
+              <input id="q-reason" class="form-input" value="Chronic BP & Diabetes Follow-Up" />
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.77rem;padding:0.55rem;border-radius:8px;background:var(--teal-subtle);border:1px solid var(--teal-border);cursor:pointer;">
+              <input type="checkbox" id="q-popia" checked style="margin-top:2px;" />
+              <span><strong>POPIA Privacy Consent Confirmed</strong> — Patient consented to digital clinic record storage &amp; optional generic SMS reminders.</span>
+            </label>
+            <button type="button" class="btn btn-primary" id="btn-checkin">+ Check In &amp; Generate SAST Ticket</button>
+            <div id="q-msg" class="muted" style="min-height:18px;"></div>
+          </div>
+        </div>
+
+        <!-- Live Queue & Room Occupancy -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem;">
+            <div>
+              <h2 style="font-size:1.02rem;font-weight:800;">Live Daily Clinic Queue (Chiawelo CHC)</h2>
+              <p class="muted">Enforces one active ticket per <code>(patient_id, clinic_id, queue_date)</code> &amp; single-room occupancy via <code>call_queue_patient()</code>.</p>
+            </div>
+            <span class="pill pill-blue">6 Seeded Consultation Rooms</span>
+          </div>
+
+          <div id="queue-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: CLINICAL ENCOUNTER & DECISION SUPPORT
+         ====================================================================== -->
+    <section id="tab-encounter" class="view-panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0.85rem;gap:0.75rem;flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow">7-Step DoH Clinical Encounter · 89/89 SA STG Vitals Parity</div>
+          <h1 class="section-title">15 DoH Categories, 116 e-TIC Ticks, Auto-BMI &amp; CRISIS Alerts</h1>
+        </div>
+        <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+          <span class="pill pill-teal">Patient: Sipho Dlamini (Demo) · SA-0041821 · 54y M</span>
+          <span class="pill pill-blue" id="enc-idemp-pill">client_mutation_id Ready</span>
+        </div>
+      </div>
+
+      <!-- 15 DoH Categories -->
+      <div class="card" style="margin-bottom:0.9rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <div>
+            <div class="eyebrow">Step 2 · Official South African Department of Health Visit Categories (15)</div>
+            <div class="muted">Click any category to switch the live DoH e-TIC clinical indicator checklist below.</div>
+          </div>
+          <span class="pill pill-teal" id="enc-active-cat-pill">Selected: Chronic Care (NCDs)</span>
+        </div>
+        <div class="cat-grid" id="enc-cat-grid"></div>
+      </div>
+
+      <div class="split-right">
+        <!-- Left: 11 Vitals + Live Auto BMI + CRISIS Escalation + Dispensing -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+            <div>
+              <div class="eyebrow">Step 4 · Interactive Vitals (11 Fields + Auto-BMI)</div>
+              <h2 style="font-size:1rem;font-weight:800;">Edit any value to test live SA STG CRISIS / ELEVATED flags</h2>
+            </div>
+            <div style="display:inline-flex;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;font-size:0.74rem;font-weight:700;">
+              <button type="button" id="btn-glu-random" style="border:none;padding:4px 10px;background:#005B60;color:#fff;">Random Glucose</button>
+              <button type="button" id="btn-glu-fasting" style="border:none;padding:4px 10px;background:#fff;color:#526271;">Fasting</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="gap:0.55rem;">
+            <div class="vital-box" id="vbox-bp">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="form-label" style="margin:0;">BP (Sys / Dia mmHg)</span>
+                <span class="pill" id="badge-bp"></span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <input id="v-sys" type="number" value="188" aria-label="Systolic BP" />
+                <input id="v-dia" type="number" value="116" aria-label="Diastolic BP" />
+              </div>
+            </div>
+
+            <div class="vital-box" id="vbox-glu">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="form-label" style="margin:0;">Blood Glucose (mmol/L)</span>
+                <span class="pill" id="badge-glu"></span>
+              </div>
+              <input id="v-glu" type="number" step="0.1" value="21.4" aria-label="Blood Glucose" />
+            </div>
+
+            <div class="vital-box" id="vbox-bmi">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="form-label" style="margin:0;">Auto-Computed BMI</span>
+                <span class="pill" id="badge-bmi"></span>
+              </div>
+              <div id="v-bmi-display" style="font-size:1.25rem;font-weight:800;margin-top:6px;">31.1 kg/m²</div>
+            </div>
+
+            <div class="vital-box" id="vbox-wt">
+              <span class="form-label" style="margin:0;">Weight (kg) &amp; Height (cm)</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <input id="v-wt" type="number" step="0.5" value="92" aria-label="Weight kg" />
+                <input id="v-ht" type="number" value="172" aria-label="Height cm" />
+              </div>
+            </div>
+
+            <div class="vital-box" id="vbox-temp">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="form-label" style="margin:0;">Temp (°C) &amp; SpO2 (%)</span>
+                <span class="pill" id="badge-temp"></span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <input id="v-temp" type="number" step="0.1" value="36.7" aria-label="Temperature C" />
+                <input id="v-spo2" type="number" value="98" aria-label="SpO2 percent" />
+              </div>
+            </div>
+
+            <div class="vital-box" id="vbox-hr">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="form-label" style="margin:0;">HR (bpm) &amp; RR (/min)</span>
+                <span class="pill pill-green" id="badge-hr">NORMAL</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <input id="v-hr" type="number" value="84" aria-label="Heart rate" />
+                <input id="v-rr" type="number" value="18" aria-label="Respiratory rate" />
+              </div>
+            </div>
+          </div>
+
+          <div id="crisis-banner" class="crisis-banner">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <strong id="crisis-title" style="font-size:0.86rem;">⚠ CLINICAL CRISIS ESCALATION REQUIRED</strong>
+              <span class="pill pill-red">SA STG Red Flag</span>
+            </div>
+            <div id="crisis-detail" style="font-size:0.78rem;margin-top:4px;"></div>
+            <label style="display:flex;align-items:center;gap:0.45rem;margin-top:7px;font-size:0.78rem;font-weight:700;cursor:pointer;">
+              <input type="checkbox" id="crisis-ack" />
+              <span>I have reviewed the CRISIS readings and initiated clinical escalation / stabilisation.</span>
+            </label>
+          </div>
+
+          <!-- Step 5 Quick Dispensing -->
+          <div style="margin-top:0.85rem;padding-top:0.8rem;border-top:1px solid var(--border-color);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.4rem;">
+              <div class="eyebrow" style="margin:0;">Step 5 · SA PHC Medication Dispensing (SAST Collection Date)</div>
+              <span class="muted" id="med-count-lbl">1 medication staged</span>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <select id="med-select" class="form-select" style="flex:1;min-width:210px;">
+                <option value="Amlodipine 5mg · Tablet · OD · 28 days">Amlodipine 5mg (Tablet · OD · 28d)</option>
+                <option value="Metformin 500mg · Tablet · BD · 28 days">Metformin 500mg (Tablet · BD · 28d)</option>
+                <option value="Enalapril 10mg · Tablet · OD · 28 days">Enalapril 10mg (Tablet · OD · 28d)</option>
+                <option value="Amoxicillin 250mg/5mL · Syrup (100 mL) · TDS · 5 days">Amoxicillin 250mg/5mL (Syrup 100 mL · TDS · 5d)</option>
+                <option value="TLD (Tenofovir/Lamivudine/Dolutegravir) · Tablet · OD · 28 days">TLD ART Regimen (Tablet · OD · 28d)</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-add-med">+ Add Medication</button>
+            </div>
+            <div id="med-list" style="margin-top:0.5rem;"></div>
+          </div>
+        </div>
+
+        <!-- Right: Dynamic e-TIC Checklist + Atomic Save -->
+        <div class="card">
+          <div class="eyebrow">Step 3 · Dynamic DoH e-TIC Indicators (116 Supported)</div>
+          <h2 style="font-size:1rem;font-weight:800;margin-bottom:0.5rem;" id="etic-panel-title">Chronic Care (NCDs) Ticks</h2>
+          <p class="muted" style="margin-bottom:0.65rem;">Checked indicators emit directly into <code>etic_indicator_events</code> via <code>record_visit_etic_stats()</code>.</p>
+
+          <div id="etic-checklist"></div>
+
+          <div style="margin-top:0.85rem;padding-top:0.8rem;border-top:1px solid var(--border-color);display:grid;gap:0.55rem;">
+            <button type="button" class="btn btn-primary" id="btn-save-visit">Save Visit Atomically via log_visit()</button>
+            <div id="visit-receipt" style="display:none;background:var(--flag-green-bg);border:1px solid #86EFAC;border-radius:10px;padding:0.7rem 0.8rem;font-size:0.78rem;color:#14532D;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: OFFLINE-FIRST CLINIC CONTINUITY
+         ====================================================================== -->
+    <section id="tab-offline" class="view-panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0.9rem;gap:0.75rem;flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow">Offline Access &amp; Sync · Load-Shedding Resilience (Stages 1–6)</div>
+          <h1 class="section-title">ES256 8-Hour Device Lease, AES-256-GCM Vault &amp; FIFO Sync</h1>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-net">⚡ Simulate Load-Shedding (Go Offline)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-vault">🔒 Lock Vault</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-sync-fifo">↻ Sync Queued Records (FIFO)</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:0.95rem;">
+        <div class="metric-card">
+          <div class="metric-lbl">Enrolled Computer</div>
+          <div style="margin:6px 0;"><span class="pill pill-green">Consult Room 2 · Active</span></div>
+          <div class="muted" style="font-size:0.75rem;">ECDSA P-256 non-extractable key · <code>a94f3c8e21b0…</code></div>
+        </div>
+        <div class="metric-card green">
+          <div class="metric-lbl">8-Hour ES256 Offline Pass</div>
+          <div style="margin:6px 0;"><span class="pill pill-green" id="off-lease-pill">Active · 6h 14m Left</span></div>
+          <div class="muted" style="font-size:0.75rem;" id="off-lease-sub">Signed JWS (zero PHI claims) · Valid until 16:45 SAST</div>
+        </div>
+        <div class="metric-card blue">
+          <div class="metric-lbl">AES-256-GCM Vault</div>
+          <div style="margin:6px 0;"><span class="pill pill-blue" id="off-vault-pill">Unlocked · 42 Patients</span></div>
+          <div class="muted" style="font-size:0.75rem;">PBKDF2-SHA256 (600,000 iters) · 1.84 / 25 MB</div>
+        </div>
+        <div class="metric-card orange">
+          <div class="metric-lbl">Encrypted Offline Queue</div>
+          <div style="margin:6px 0;"><span class="pill pill-orange" id="off-q-pill">3 Waiting · FIFO</span></div>
+          <div class="muted" style="font-size:0.75rem;"><code>submit-offline-mutation</code> · DB-only HMAC digest</div>
+        </div>
+      </div>
+
+      <div class="split-right">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem;">
+            <div>
+              <h2 style="font-size:1rem;font-weight:800;">Encrypted IndexedDB Pending Queue (Monotonic FIFO)</h2>
+              <p class="muted">Stage an offline encounter during load-shedding, then reconnect &amp; run FIFO sync.</p>
+            </div>
+            <div style="display:flex;gap:0.4rem;">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-stage-offline">+ Stage Offline Encounter</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-renew-lease">Renew 8h Lease</button>
+            </div>
+          </div>
+          <div id="offline-queue-list"></div>
+          <div id="offline-status-msg" class="muted" style="margin-top:0.5rem;"></div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">Role-Separated Conflict Quarantine</div>
+          <h2 style="font-size:1rem;font-weight:800;margin-bottom:0.5rem;">Senior Nurse (PN) Peer Conflict Review</h2>
+          <p class="muted" style="margin-bottom:0.7rem;">
+            Triggered only when <code>patients.clinical_state_updated_at &gt; chartCachedAt</code> or same-day duplicate detected. Self-review is blocked at SQL level; Clinic/Super Admins never see payloads.
+          </p>
+          <div id="conflict-box"></div>
+          <div style="margin-top:0.75rem;">
+            <div class="eyebrow">Recent Server Commit Receipts</div>
+            <div id="offline-receipts" style="margin-top:0.4rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: INTER-CLINIC PATIENT FILE TRANSFERS
+         ====================================================================== -->
+    <section id="tab-transfers" class="view-panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0.9rem;gap:0.75rem;flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow">POPIA Continuity of Care (Phases A–D) · Zero Directory Browsing</div>
+          <h1 class="section-title">Blind Exact-Match Lookup, Patient Consent &amp; Historical Provenance</h1>
+        </div>
+        <span class="pill pill-teal">Immutable Audit: patient_file_access_audit</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Blind Lookup & Request -->
+        <div class="card">
+          <div class="eyebrow">Step 1 · Blind Exact-Match Verification (Hillbrow CHC Requesting)</div>
+          <h2 style="font-size:1rem;font-weight:800;margin-bottom:0.45rem;">lookup_external_patient_for_request()</h2>
+          <p class="muted" style="margin-bottom:0.7rem;">
+            Clinic B can <strong>never</strong> browse Clinic A's roster. Exact Patient # + DOB + Surname are required to mint a single-use lookup token.
+          </p>
+
+          <div class="grid-3" style="gap:0.55rem;margin-bottom:0.65rem;">
+            <div>
+              <label class="form-label" for="tr-pnum">Patient Number</label>
+              <input id="tr-pnum" class="form-input" value="SA-0039210" />
+            </div>
+            <div>
+              <label class="form-label" for="tr-dob">Date of Birth</label>
+              <input id="tr-dob" class="form-input" value="1995-04-12" />
+            </div>
+            <div>
+              <label class="form-label" for="tr-surname">Surname</label>
+              <input id="tr-surname" class="form-input" value="Khumalo" />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-bottom:0.75rem;">
+            <label style="font-size:0.79rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="radio" name="tr-type" value="temporary_continuity" checked /> Temporary Continuity (14 days)
+            </label>
+            <label style="font-size:0.79rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="radio" name="tr-type" value="permanent_transfer" /> Permanent Transfer (Relocation)
+            </label>
+          </div>
+
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-tr-lookup">1. Verify Blind Lookup &amp; Submit Request</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-tr-approve">2. Approve Grant (Patient / Home Clinic)</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-tr-revoke">Revoke Access</button>
+          </div>
+          <div id="tr-status-box" style="margin-top:0.75rem;"></div>
+        </div>
+
+        <!-- Cross-Clinic Provenance Chart + Audit Log -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;gap:0.4rem;">
+            <div>
+              <div class="eyebrow">Step 2 · Longitudinal Chart &amp; Provenance Badges</div>
+              <h2 style="font-size:1rem;font-weight:800;">L. Khumalo (Demo) · SA-0039210</h2>
+            </div>
+            <span class="pill pill-green" id="tr-grant-pill">Active Temporary Grant (14d)</span>
+          </div>
+
+          <div id="tr-chart-area">
+            <div class="row-card">
+              <div>
+                <div style="font-weight:700;font-size:0.84rem;">ANC 1st Visit (&lt;20 wks) · BP 118/74 Normal</div>
+                <div class="muted" style="font-size:0.74rem;">2026-11-18 · Ferrous Sulphate &amp; Folic Acid dispensed</div>
+              </div>
+              <span class="pill pill-teal">Recorded at Chiawelo CHC</span>
+            </div>
+            <div class="row-card">
+              <div>
+                <div style="font-weight:700;font-size:0.84rem;">Blood Test · Haemoglobin 11.8 g/dL (Normal)</div>
+                <div class="muted" style="font-size:0.74rem;">2026-11-20 · NHLS Result Verified</div>
+              </div>
+              <span class="pill pill-teal">Recorded at Chiawelo CHC</span>
+            </div>
+            <div class="row-card" style="background:#F0F9FF;border-color:#BAE6FD;">
+              <div>
+                <div style="font-weight:700;font-size:0.84rem;">Visiting Continuity Consultation · Follow-Up Check</div>
+                <div class="muted" style="font-size:0.74rem;">2026-12-09 · Logged under active 14-day continuity grant</div>
+              </div>
+              <span class="pill pill-blue">Recorded at Hillbrow CHC</span>
+            </div>
+          </div>
+
+          <div style="margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border-color);">
+            <div class="eyebrow">Append-Only Audit Trail</div>
+            <div id="tr-audit-log" style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 5: SUPER ADMIN GEOGRAPHIC ANALYTICS
+         ====================================================================== -->
+    <section id="tab-analytics" class="view-panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0.8rem;gap:0.75rem;flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow">Super Admin Intelligence · All 7 Analytics RPCs Upgraded</div>
+          <h1 class="section-title">Cascading Geographic Drill-Down &amp; &lt;5 Small-Cell Privacy</h1>
+        </div>
+        <span class="pill pill-teal">Zero-PHI Aggregate Mode · 42501 Enforced for Non-Super-Admin</span>
+      </div>
+
+      <!-- Shared Cascading Geographic Filter Bar -->
+      <div class="card" style="margin-bottom:0.85rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;flex-wrap:wrap;gap:0.5rem;">
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <strong style="font-size:0.84rem;">Geographic Scope</strong>
+            <span class="pill pill-teal" id="geo-scope-pill">National Network · 8 clinics</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-geo-clear">Clear filters</button>
+        </div>
+        <div class="grid-4">
+          <div>
+            <label class="form-label" for="geo-prov">Province (9 SA Provinces)</label>
+            <select id="geo-prov" class="form-select"></select>
+          </div>
+          <div>
+            <label class="form-label" for="geo-dist">District (52 NDoH Districts)</label>
+            <select id="geo-dist" class="form-select"></select>
+          </div>
+          <div>
+            <label class="form-label" for="geo-sub">Sub-district / Local Municipality</label>
+            <select id="geo-sub" class="form-select"></select>
+          </div>
+          <div>
+            <label class="form-label" for="geo-clinic">Clinic Facility</label>
+            <select id="geo-clinic" class="form-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <strong>🛡 Privacy &amp; Disclosure Control:</strong>
+        <span id="geo-privacy-text">Showing disclosure-controlled aggregates. Drill into a single clinic or narrow sub-district to see sensitive counts &lt; 5 automatically switch to <strong>Protected (&lt;5)</strong>.</span>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:0.9rem;">
+        <div class="metric-card">
+          <div class="metric-lbl">Patient Visits Logged</div>
+          <div class="metric-val" id="an-visits">0</div>
+          <div class="muted" id="an-visits-sub">0 unique patients</div>
+        </div>
+        <div class="metric-card blue">
+          <div class="metric-lbl">e-TIC Indicator Units</div>
+          <div class="metric-val" id="an-etic" style="color:var(--flag-blue);">0</div>
+          <div class="muted">116 / 116 DoH elements</div>
+        </div>
+        <div class="metric-card orange">
+          <div class="metric-lbl">Flagged / Crisis Vitals</div>
+          <div class="metric-val" id="an-flagged" style="color:var(--flag-orange);">0</div>
+          <div class="muted">SA STG clinical escalations</div>
+        </div>
+        <div class="metric-card green">
+          <div class="metric-lbl">Inter-Clinic Transfers</div>
+          <div class="metric-val" id="an-transfers" style="color:var(--flag-green);">0</div>
+          <div class="muted" id="an-transfers-sub">Zero-PHI aggregate</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 style="font-size:0.98rem;font-weight:800;">Official DoH Weekly e-TIC Register Preview</h2>
+            <span class="pill pill-green">Sun–Sat SAST</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Col</th><th>e-TIC Data Element</th><th class="num">Total</th></tr>
+            </thead>
+            <tbody id="an-etic-body"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 style="font-size:0.98rem;font-weight:800;">Sensitive Programmes (n &lt; 5 Suppression)</h2>
+            <span class="pill pill-orange">🛡 Protected (&lt;5) Guard</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Clinical Service / Programme</th><th class="num">Count</th></tr>
+            </thead>
+            <tbody id="an-sens-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 6: 5-LANGUAGE PATIENT APP PREVIEW
+         ====================================================================== -->
+    <section id="tab-patient-app" class="view-panel">
+      <div style="margin-bottom:0.85rem;">
+        <div class="eyebrow">Expo SDK 58 / React Native 0.88 · Complete 5-Language Parity</div>
+        <h1 class="section-title">Patient Mobile App Preview (en · zu · st · xh · af)</h1>
+        <p class="muted">Switch languages below to preview real patient translations, live room calls, in-app POPIA file consent, and offline-cached 24-hour clinic hours.</p>
+      </div>
+
+      <div class="lang-bar" role="tablist" aria-label="Patient App Language Switcher">
+        <button class="lang-btn active" data-lang="en">English (en)</button>
+        <button class="lang-btn" data-lang="zu">isiZulu (zu)</button>
+        <button class="lang-btn" data-lang="st">Sesotho (st)</button>
+        <button class="lang-btn" data-lang="xh">isiXhosa (xh)</button>
+        <button class="lang-btn" data-lang="af">Afrikaans (af)</button>
+      </div>
+
+      <div class="phone-stage">
+        <!-- Mobile Phone Frame -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-header">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;opacity:0.85;">
+                <span>SA Health+ Patient</span>
+                <span>SA-0039210</span>
+              </div>
+              <div id="p-greeting" style="font-size:1.1rem;font-weight:800;margin-top:4px;"></div>
+              <div id="p-clinic-sub" style="font-size:0.74rem;opacity:0.9;margin-top:2px;"></div>
+            </div>
+
+            <div class="phone-body">
+              <!-- Live Room Call Alert -->
+              <div class="phone-card" style="background:#ECFDF5;border-color:#86EFAC;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong id="p-queue-title" style="font-size:0.78rem;color:#14532D;"></strong>
+                  <span class="pill pill-green" style="font-size:0.65rem;">A015</span>
+                </div>
+                <div id="p-queue-body" style="font-size:0.74rem;color:#166534;margin-top:3px;"></div>
+              </div>
+
+              <!-- In-App POPIA Inter-Clinic Consent Card -->
+              <div class="phone-card" id="p-consent-card" style="background:#FFFBEB;border-color:#FDE68A;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong id="p-consent-title" style="font-size:0.78rem;color:#92400E;"></strong>
+                  <span class="pill pill-orange" style="font-size:0.62rem;">POPIA</span>
+                </div>
+                <div id="p-consent-body" style="font-size:0.73rem;color:#78350F;margin-top:4px;"></div>
+                <div id="p-consent-actions" style="display:flex;gap:0.4rem;margin-top:0.55rem;">
+                  <button type="button" class="btn btn-primary btn-sm" id="p-btn-approve" style="flex:1;"></button>
+                  <button type="button" class="btn btn-outline btn-sm" id="p-btn-decline" style="flex:1;"></button>
+                </div>
+              </div>
+
+              <!-- Next Appointment -->
+              <div class="phone-card">
+                <div id="p-appt-lbl" style="font-size:0.68rem;font-weight:800;text-transform:uppercase;color:#005B60;"></div>
+                <div id="p-appt-val" style="font-size:0.84rem;font-weight:700;margin-top:2px;"></div>
+                <div id="p-med-lbl" style="font-size:0.68rem;font-weight:800;text-transform:uppercase;color:#0369A1;margin-top:8px;"></div>
+                <div id="p-med-val" style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;"></div>
+              </div>
+
+              <!-- Offline Cached Home Clinic Hours & Emergency -->
+              <div class="phone-card" style="background:#F0FAF9;border-color:#B2DFDB;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong id="p-hours-title" style="font-size:0.78rem;color:#00464A;"></strong>
+                  <span class="pill pill-teal" id="p-24h-badge" style="font-size:0.62rem;"></span>
+                </div>
+                <div id="p-hours-body" style="font-size:0.73rem;color:#0F3D40;margin-top:3px;"></div>
+                <div id="p-emerg-line" style="font-size:0.72rem;font-weight:700;color:#B91C1C;margin-top:5px;"></div>
+              </div>
+            </div>
+
+            <div class="phone-tabs">
+              <div class="on" id="pt-home">Home</div>
+              <div id="pt-checkups">Check-ups</div>
+              <div id="pt-meds">Medication</div>
+              <div id="pt-msgs">Messages</div>
+              <div id="pt-settings">Settings</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient App Feature Breakdown -->
+        <div class="card">
+          <div class="eyebrow">Patient Privacy &amp; Accessibility Engineering</div>
+          <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:0.65rem;">Built for Real South African PHC Patients</h2>
+          <div style="display:grid;gap:0.65rem;font-size:0.83rem;color:var(--text-muted);">
+            <div class="row-card" style="margin:0;">
+              <div>
+                <strong style="color:var(--text-main);">100% 5-Language Parity (en · zu · st · xh · af)</strong>
+                <div>Every screen, consent card, appointment status, and clinic schedule translates cleanly while whitelisting dosing templates so drug names &amp; nurse notes are never distorted.</div>
+              </div>
+            </div>
+            <div class="row-card" style="margin:0;">
+              <div>
+                <strong style="color:var(--text-main);">Self-Service Forgot PIN (POPIA-Protected OTP)</strong>
+                <div>Knowledge verification + salted SHA-256 6-digit SMS/Email OTP, constant-time validation, weak/DOB PIN blocking, and automatic revocation of older sessions.</div>
+              </div>
+            </div>
+            <div class="row-card" style="margin:0;">
+              <div>
+                <strong style="color:var(--text-main);">Offline Home Clinic Hours &amp; Emergency Hotlines</strong>
+                <div>Caches home clinic phone, 24-Hour Facility badge, operating schedule, and inactive-clinic warnings in AsyncStorage for offline viewing and purges cleanly on sign-out.</div>
+              </div>
+            </div>
+            <div class="row-card" style="margin:0;">
+              <div>
+                <strong style="color:var(--text-main);">Patient-Controlled Inter-Clinic Access</strong>
+                <div>Patients can approve or decline temporary external clinic file requests right from Home and revoke active grants instantaneously from Settings.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <strong>SA Health+ Interactive Showcase</strong> · Mirrors live Next.js 16 Staff Portal + Expo SDK 58 Patient App + PostgreSQL 17 / Supabase backend · <strong>Fictional Synthetic Data Only (Zero Real PHI)</strong>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // GLOBAL TAB SWITCHER
+    // =========================================================================
+    const roleLabels = {
+      queue: 'Chiawelo CHC · Reception & Triage',
+      encounter: 'Chiawelo CHC · Professional Nurse (PN)',
+      offline: 'Chiawelo CHC · Nurse Offline Vault (Stages 1–6)',
+      transfers: 'Hillbrow CHC ↔ Chiawelo CHC · Inter-Clinic Transfers',
+      analytics: 'Super Administrator · National DoH Network',
+      'patient-app': 'Expo SDK 58 · 5-Language Patient Mobile App',
+    };
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        document.querySelectorAll('.view-panel').forEach((p) => {
+          p.classList.toggle('active', p.id === 'tab-' + target);
+        });
+        document.getElementById('top-role-badge').textContent = roleLabels[target] || '';
+      });
+    });
+
+    // =========================================================================
+    // 1. RECEPTION & DAILY QUEUE
+    // =========================================================================
+    let nextSeq = 18;
+    const queueData = [
+      { ticket: 'A014', name: 'Sipho Dlamini (Demo)', pnum: 'SA-0041821', reason: 'Chronic BP & Diabetes', priority: 'urgent', status: 'in_consultation', room: 'Room 2', grant: false },
+      { ticket: 'A015', name: 'Lerato Khumalo (Demo)', pnum: 'SA-0039210', reason: 'ANC Follow-Up', priority: 'normal', status: 'waiting', room: null, grant: true },
+      { ticket: 'A016', name: 'Thabo Baloyi (Demo)', pnum: 'SA-0042008', reason: 'CCMDD Script Renewal', priority: 'normal', status: 'waiting', room: null, grant: false },
+      { ticket: 'A017', name: 'Buhle Ndlovu (Demo)', pnum: 'SA-0042099', reason: '9-Month EPI Immunisation', priority: 'normal', status: 'waiting', room: null, grant: false },
+    ];
+
+    function renderQueue() {
+      const list = document.getElementById('queue-list');
+      const occupied = new Set(queueData.filter((q) => q.room && (q.status === 'called' || q.status === 'in_consultation')).map((q) => q.room));
+      const waitingCount = queueData.filter((q) => q.status !== 'completed').length;
+      document.getElementById('nav-q-badge').textContent = String(waitingCount);
+
+      list.innerHTML = queueData.map((q, idx) => {
+        const statusPill =
+          q.status === 'in_consultation' ? '<span class="pill pill-teal">In Consultation · ' + q.room + '</span>' :
+          q.status === 'called' ? '<span class="pill pill-blue">Called → ' + q.room + '</span>' :
+          q.status === 'completed' ? '<span class="pill pill-green">Completed</span>' :
+          '<span class="pill pill-orange">Waiting</span>';
+
+        const prioPill = q.priority === 'urgent' ? '<span class="pill pill-red">Urgent</span>' : '<span class="pill pill-muted">Normal</span>';
+        const grantPill = q.grant ? '<span class="pill pill-blue">Visiting Grant</span>' : '';
+        const freeRoom = ['Room 1', 'Room 2', 'Room 3', 'Room 4', 'Room 5', 'Room 6'].find((r) => !occupied.has(r));
+
+        const actionBtn =
+          q.status === 'waiting'
+            ? `<button class="btn btn-primary btn-sm" onclick="callPatient(${idx}, '${freeRoom || ''}')">${freeRoom ? 'Call → ' + freeRoom : 'All Rooms Busy'}</button>`
+            : q.status === 'called'
+              ? `<button class="btn btn-outline btn-sm" onclick="startConsult(${idx})">Start Consult</button>`
+              : '';
+
+        return `<div class="row-card">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+              <strong style="color:#005B60;font-family:var(--font-mono);">${q.ticket}</strong>
+              <strong>${q.name}</strong>
+              <span class="muted" style="font-size:0.74rem;">${q.pnum}</span>
+              ${prioPill} ${grantPill} <span class="pill pill-green">POPIA ✓</span>
+            </div>
+            <div class="muted" style="font-size:0.76rem;margin-top:2px;">${q.reason}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.45rem;">${statusPill} ${actionBtn}</div>
+        </div>`;
+      }).join('');
+    }
+
+    window.callPatient = function(idx, room) {
+      if (!room) return;
+      const q = queueData[idx];
+      q.status = 'called';
+      q.room = room;
+      const toast = document.getElementById('room-call-toast');
+      document.getElementById('room-call-text').textContent = `Ticket ${q.ticket} (${q.name}) called to ${room} · Broadcast via queue_call_events Realtime`;
+      toast.classList.add('show');
+      renderQueue();
+    };
+    window.startConsult = function(idx) {
+      queueData[idx].status = 'in_consultation';
+      renderQueue();
+    };
+    document.getElementById('dismiss-call-toast').addEventListener('click', () => {
+      document.getElementById('room-call-toast').classList.remove('show');
+    });
+    document.getElementById('btn-checkin').addEventListener('click', () => {
+      const msg = document.getElementById('q-msg');
+      if (!document.getElementById('q-popia').checked) {
+        msg.innerHTML = '<span style="color:#C62828;font-weight:700;">POPIA privacy consent is mandatory before registration / check-in.</span>';
+        return;
+      }
+      const name = document.getElementById('q-name').value.trim() || 'Walk-In Patient (Demo)';
+      const reason = document.getElementById('q-reason').value.trim() || 'General PHC Visit';
+      const priority = document.getElementById('q-priority').value;
+      const ticket = 'A' + String(nextSeq++).padStart(3, '0');
+      queueData.push({ ticket, name, pnum: 'SA-0042' + (100 + nextSeq), reason, priority, status: 'waiting', room: null, grant: false });
+      msg.innerHTML = `<span style="color:#15803D;font-weight:700;">✓ Issued SAST ticket ${ticket} for ${name} (POPIA consent stamped).</span>`;
+      renderQueue();
+    });
+    renderQueue();
+
+    // =========================================================================
+    // 2. CLINICAL ENCOUNTER & DECISION SUPPORT (15 DoH CATEGORIES + VITALS)
+    // =========================================================================
+    const DOH_CATEGORIES = [
+      { id: 'chronic_care', label: 'Chronic Care (NCDs)', ticks: ['NCD Hypertension Screened (45+ yrs) → auto-derives HTN Requiring Tx', 'NCD Diabetes Screened (45+ yrs) → auto-derives DM Requiring Tx', 'TB Symptom Screen (5+ yrs) — once per SAST day', 'PHC Nurse Encounter & Adult Male Headcount'] },
+      { id: 'maternal_health', label: 'Maternal Health (ANC)', ticks: ['ANC 1st Visit Before 20 Weeks', 'ANC Syphilis 1st Test Done', 'ANC HIV 1st Test Done', 'ANC HBsAg Hepatitis B Screened'] },
+      { id: 'womens_health', label: "Women's Health", ticks: ['Oral Pill Cycle (15–49F · 3 Packets Weighted)', 'Medroxyprogesterone Injection Given', 'Cervical Cancer Screening (HIV-neg 30–50y)', 'IUCD Inserted (15–49F)'] },
+      { id: 'immunisation', label: 'Immunisation (EPI)', ticks: ['Hexavalent 3rd Dose (<12m)', 'PCV 3rd Dose (<12m)', 'Measles/Rubella 1st Dose (<12m)', 'Fully Immunised Under 1 Year (once per patient)'] },
+      { id: 'htc', label: 'HIV / HTC & TB', ticks: ['HIV Testing Services (HTS) Tested', 'CD4 Newly Diagnosed (once per patient)', 'TB Symptom Screened (5+ yrs)', 'PrEP Initiated'] },
+      { id: 'ccmdd', label: 'CCMDD Pick-Up', ticks: ['CCMDD New Enrolment (once per patient)', 'CCMDD Script Renewal', 'Collecting From External Pick-Up Point'] },
+      { id: 'mental_health', label: 'Mental Health', ticks: ['Mental Health Visit (18+ yrs · excludes epilepsy-only)', 'Mental Health New Client Treated', 'Suicide Attempt Intervention (18+ yrs)'] },
+      { id: 'child_nutrition', label: 'Child & Nutrition', ticks: ['Vitamin A Supplementation (12–59 months)', 'Deworming (12–59 months)', 'Moderate Acute Malnutrition (MAM) New (<5y)', 'Diarrhoea with Dehydration New (<5y)'] },
+      { id: 'acute_care', label: 'Acute Care', ticks: ['Acute PHC Consultation (Nurse)', 'TB Symptom Screen (5+ yrs)', 'STI Syndrome Treated'] },
+      { id: 'follow_up', label: 'Follow-Up Review', ticks: ['Chronic Treatment Follow-Up', 'Blood Test Result Review', 'Medication Adherence Check'] },
+      { id: 'annual_wellness', label: 'Annual Wellness', ticks: ['Step 3 auto-skipped for Annual Wellness (auto-emits Nurse + Demo Headcount)'] },
+      { id: 'specialist', label: 'Specialist Referral', ticks: ['Medical Officer / District Hospital Referral Logged', 'Urgent Stabilisation Summary Attached'] },
+      { id: 'rehabilitation', label: 'Rehabilitation', ticks: ['Allied / Physio Follow-Up Session', 'Assistive Device Review'] },
+      { id: 'oral_health', label: 'Oral / Dental Health', ticks: ['Primary Oral Health Screening', 'Preventive Dental Referral'] },
+      { id: 'eye_care', label: 'Eye Care', ticks: ['Visual Acuity Screening', 'Diabetic Retinopathy Referral'] },
+    ];
+
+    let selectedCat = 'chronic_care';
+    let glucoseFasting = false;
+    const meds = ['Amlodipine 5mg · Tablet · OD · 28 days (Next collection: 2027-01-06 SAST)'];
+
+    function renderCategories() {
+      const grid = document.getElementById('enc-cat-grid');
+      grid.innerHTML = DOH_CATEGORIES.map((c) =>
+        `<button type="button" class="cat-chip ${c.id === selectedCat ? 'sel' : ''}" onclick="pickCategory('${c.id}')">${c.id === selectedCat ? '✓ ' : ''}${c.label}</button>`
+      ).join('');
+      const active = DOH_CATEGORIES.find((c) => c.id === selectedCat);
+      document.getElementById('enc-active-cat-pill').textContent = 'Selected: ' + active.label;
+      document.getElementById('etic-panel-title').textContent = active.label + ' — e-TIC Checklist';
+      document.getElementById('etic-checklist').innerHTML = active.ticks.map((t, i) =>
+        `<label class="tick-item ${i < 3 ? 'checked' : ''}"><input type="checkbox" ${i < 3 ? 'checked' : ''} onchange="this.parentElement.classList.toggle('checked', this.checked)" /><span>${t}</span></label>`
+      ).join('');
+    }
+    window.pickCategory = function(id) { selectedCat = id; renderCategories(); };
+
+    function evaluateVitals() {
+      const sys = Number(document.getElementById('v-sys').value);
+      const dia = Number(document.getElementById('v-dia').value);
+      const glu = Number(document.getElementById('v-glu').value);
+      const wt = Number(document.getElementById('v-wt').value);
+      const ht = Number(document.getElementById('v-ht').value);
+      const temp = Number(document.getElementById('v-temp').value);
+      const spo2 = Number(document.getElementById('v-spo2').value);
+
+      const crises = [];
+
+      // BP
+      let bpState = 'normal', bpLabel = 'NORMAL';
+      if (sys >= 180 || dia >= 120 || sys < 80) { bpState = 'crisis'; bpLabel = 'CRISIS'; crises.push(`Severe BP (${sys}/${dia} mmHg)`); }
+      else if (sys >= 140 || dia >= 90) { bpState = 'elevated'; bpLabel = 'ELEVATED'; }
+      document.getElementById('vbox-bp').className = 'vital-box ' + bpState;
+      document.getElementById('badge-bp').className = 'pill ' + (bpState === 'crisis' ? 'pill-red' : bpState === 'elevated' ? 'pill-orange' : 'pill-green');
+      document.getElementById('badge-bp').textContent = bpLabel;
+
+      // Glucose (Phase A SA STG rules)
+      let gState = 'normal', gLabel = 'NORMAL';
+      if (glu < 2.8) { gState = 'crisis'; gLabel = 'CRISIS LOW'; crises.push(`Severe Hypoglycemia (${glu} mmol/L < 2.8)`); }
+      else if (!glucoseFasting && glu >= 20.0) { gState = 'crisis'; gLabel = 'CRISIS'; crises.push(`Severe Random Hyperglycemia (${glu} mmol/L ≥ 20.0)`); }
+      else if (glucoseFasting && glu >= 15.0) { gState = 'crisis'; gLabel = 'CRISIS'; crises.push(`Severe Fasting Hyperglycemia (${glu} mmol/L ≥ 15.0)`); }
+      else if ((!glucoseFasting && glu >= 11.1) || (glucoseFasting && glu >= 7.0) || glu < 3.9) { gState = 'elevated'; gLabel = 'ELEVATED'; }
+      document.getElementById('vbox-glu').className = 'vital-box ' + gState;
+      document.getElementById('badge-glu').className = 'pill ' + (gState === 'crisis' ? 'pill-red' : gState === 'elevated' ? 'pill-orange' : 'pill-green');
+      document.getElementById('badge-glu').textContent = gLabel;
+
+      // Temp & SpO2
+      let tState = 'normal', tLabel = 'NORMAL';
+      if (temp < 32.0) { tState = 'crisis'; tLabel = 'CRISIS'; crises.push(`Severe Hypothermia (${temp}°C < 32.0°C)`); }
+      else if (temp >= 39.5 || spo2 < 90) { tState = 'crisis'; tLabel = 'CRISIS'; crises.push(`Critical Temp/SpO2 (${temp}°C / ${spo2}%)`); }
+      else if (temp >= 37.8 || temp < 35.5 || spo2 < 94) { tState = 'elevated'; tLabel = 'ELEVATED'; }
+      document.getElementById('vbox-temp').className = 'vital-box ' + tState;
+      document.getElementById('badge-temp').className = 'pill ' + (tState === 'crisis' ? 'pill-red' : tState === 'elevated' ? 'pill-orange' : 'pill-green');
+      document.getElementById('badge-temp').textContent = tLabel;
+
+      // Auto BMI
+      const bmi = wt > 0 && ht > 50 ? wt / Math.pow(ht / 100, 2) : 0;
+      const bmiStr = bmi > 0 ? bmi.toFixed(1) + ' kg/m²' : '—';
+      let bState = 'normal', bLabel = 'Normal';
+      if (bmi >= 30) { bState = 'elevated'; bLabel = 'Obese'; }
+      else if (bmi >= 25) { bState = 'elevated'; bLabel = 'Overweight'; }
+      else if (bmi > 0 && bmi < 18.5) { bState = 'elevated'; bLabel = 'Underweight'; }
+      document.getElementById('v-bmi-display').textContent = bmiStr;
+      document.getElementById('vbox-bmi').className = 'vital-box ' + bState;
+      document.getElementById('badge-bmi').className = 'pill ' + (bState === 'elevated' ? 'pill-orange' : 'pill-green');
+      document.getElementById('badge-bmi').textContent = bLabel;
+
+      const banner = document.getElementById('crisis-banner');
+      if (crises.length > 0) {
+        banner.style.display = 'block';
+        document.getElementById('crisis-title').textContent = `⚠ CLINICAL CRISIS ESCALATION REQUIRED (${crises.length} Critical ${crises.length === 1 ? 'Reading' : 'Readings'})`;
+        document.getElementById('crisis-detail').textContent = crises.join(' · ') + '. Assess immediately and escalate per SA PHC Standard Treatment Guidelines.';
+      } else {
+        banner.style.display = 'none';
+      }
+      return crises;
+    }
+
+    ['v-sys','v-dia','v-glu','v-wt','v-ht','v-temp','v-spo2','v-hr','v-rr'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', evaluateVitals);
+    });
+    document.getElementById('btn-glu-random').addEventListener('click', () => {
+      glucoseFasting = false;
+      document.getElementById('btn-glu-random').style.background = '#005B60';
+      document.getElementById('btn-glu-random').style.color = '#fff';
+      document.getElementById('btn-glu-fasting').style.background = '#fff';
+      document.getElementById('btn-glu-fasting').style.color = '#526271';
+      evaluateVitals();
+    });
+    document.getElementById('btn-glu-fasting').addEventListener('click', () => {
+      glucoseFasting = true;
+      document.getElementById('btn-glu-fasting').style.background = '#005B60';
+      document.getElementById('btn-glu-fasting').style.color = '#fff';
+      document.getElementById('btn-glu-random').style.background = '#fff';
+      document.getElementById('btn-glu-random').style.color = '#526271';
+      evaluateVitals();
+    });
+
+    function renderMeds() {
+      document.getElementById('med-count-lbl').textContent = `${meds.length} medication${meds.length === 1 ? '' : 's'} staged`;
+      document.getElementById('med-list').innerHTML = meds.map((m, i) =>
+        `<div class="row-card" style="padding:0.45rem 0.65rem;margin-bottom:0.35rem;font-size:0.77rem;"><span>💊 ${m}</span><button class="btn btn-outline btn-sm" onclick="removeMed(${i})">Remove</button></div>`
+      ).join('');
+    }
+    window.removeMed = function(i) { meds.splice(i, 1); renderMeds(); };
+    document.getElementById('btn-add-med').addEventListener('click', () => {
+      const val = document.getElementById('med-select').value;
+      meds.push(val + ' (Next collection: SAST +28d)');
+      renderMeds();
+    });
+    document.getElementById('btn-save-visit').addEventListener('click', () => {
+      const crises = evaluateVitals();
+      const box = document.getElementById('visit-receipt');
+      if (crises.length > 0 && !document.getElementById('crisis-ack').checked) {
+        box.style.display = 'block';
+        box.style.background = '#FEF2F2'; box.style.borderColor = '#FECACA'; box.style.color = '#991B1B';
+        box.innerHTML = '<strong>Blocked:</strong> Please tick the CRISIS clinical escalation acknowledgment checkbox before saving.';
+        return;
+      }
+      const checked = document.querySelectorAll('#etic-checklist input:checked').length;
+      const mutId = 'mut-' + Math.random().toString(16).slice(2, 10);
+      box.style.display = 'block';
+      box.style.background = '#ECFDF5'; box.style.borderColor = '#86EFAC'; box.style.color = '#14532D';
+      box.innerHTML = `<strong>✓ Visit Committed Atomically via log_visit()</strong><br/>Idempotency Key: <code>${mutId}</code> · ${checked} e-TIC indicators tallied · Ticket <strong>A014</strong> auto-completed · Today's scheduled appointment auto-marked <strong>Attended</strong> · ${meds.length} Rx saved.`;
+    });
+    renderCategories();
+    evaluateVitals();
+    renderMeds();
+
+    // =========================================================================
+    // 3. OFFLINE-FIRST CLINIC CONTINUITY
+    // =========================================================================
+    let simOffline = false;
+    let vaultUnlocked = true;
+    let fifoSeq = 4;
+    const offlineQueue = [
+      { seq: 'SEQ #001', title: 'Offline Encounter · Chronic Care (NCDs)', meta: 'SA-0041821 · 5 e-TIC ticks · 6 vitals · Captured 10:18 SAST', status: 'queued' },
+      { seq: 'SEQ #002', title: 'Offline Encounter · Immunisation (EPI)', meta: 'SA-0042099 · 3 e-TIC ticks · Captured 10:34 SAST', status: 'queued' },
+      { seq: 'SEQ #003', title: 'Offline Encounter · Maternal Health (ANC)', meta: 'SA-0039210 · 4 e-TIC ticks · Captured 10:51 SAST', status: 'queued' },
+    ];
+    const offlineReceipts = [
+      { title: 'SA-0041702 · Acute Care Encounter', meta: 'Mutation 7c41…9f2a · Committed & e-TIC tallied', badge: 'Saved to Clinic', cls: 'pill-green' },
+    ];
+    let conflictResolved = null;
+
+    function renderOffline() {
+      const netBadge = document.getElementById('top-net-badge');
+      const netBtn = document.getElementById('btn-toggle-net');
+      if (simOffline) {
+        netBadge.textContent = '⚡ Load-Shedding Offline Mode · Vault Active';
+        netBadge.classList.add('offline');
+        netBtn.textContent = '● Reconnect Clinic Internet';
+      } else {
+        netBadge.textContent = '● Online · Realtime Sync Active';
+        netBadge.classList.remove('offline');
+        netBtn.textContent = '⚡ Simulate Load-Shedding (Go Offline)';
+      }
+
+      document.getElementById('off-vault-pill').textContent = vaultUnlocked ? 'Unlocked · 42 Patients' : 'Locked (Password Required)';
+      document.getElementById('off-vault-pill').className = 'pill ' + (vaultUnlocked ? 'pill-blue' : 'pill-orange');
+      document.getElementById('btn-toggle-vault').textContent = vaultUnlocked ? '🔒 Lock Vault' : '🔓 Unlock Vault (PBKDF2)';
+
+      document.getElementById('nav-off-badge').textContent = String(offlineQueue.length);
+      document.getElementById('off-q-pill').textContent = offlineQueue.length > 0 ? `${offlineQueue.length} Waiting · FIFO` : '0 Queued · All Synced';
+      document.getElementById('off-q-pill').className = 'pill ' + (offlineQueue.length > 0 ? 'pill-orange' : 'pill-green');
+
+      const qEl = document.getElementById('offline-queue-list');
+      if (!vaultUnlocked) {
+        qEl.innerHTML = '<div class="row-card" style="background:#FFFBEB;border-color:#FDE68A;"><span>🔒 IndexedDB Vault is locked. Unlock with your staff password (PBKDF2-SHA256 600k iters) to decrypt pending records.</span></div>';
+      } else if (offlineQueue.length === 0) {
+        qEl.innerHTML = '<div class="row-card" style="background:#ECFDF5;border-color:#86EFAC;"><span>✓ All encrypted offline records have been committed cleanly in FIFO order.</span></div>';
+      } else {
+        qEl.innerHTML = offlineQueue.map((item) =>
+          `<div class="row-card">
+            <div>
+              <div style="display:flex;align-items:center;gap:0.45rem;"><span class="pill pill-teal">${item.seq}</span><strong>${item.title}</strong></div>
+              <div class="muted" style="font-size:0.74rem;margin-top:2px;">${item.meta}</div>
+            </div>
+            <span class="pill pill-orange">Waiting to Sync</span>
+          </div>`
+        ).join('');
+      }
+
+      const cBox = document.getElementById('conflict-box');
+      if (!conflictResolved) {
+        cBox.innerHTML = `<div class="row-card" style="background:#FFFBEB;border-color:#FDE68A;flex-direction:column;align-items:stretch;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>SA-0041410 · Same-Day Clinical Conflict</strong><span class="pill pill-orange">Quarantined</span></div>
+            <div class="muted" style="font-size:0.74rem;margin-top:3px;">Offline encounter captured during outage overlaps a server visit recorded 40 min earlier. Peer PN reviewer (Sr. P. Zwane) required.</div>
+          </div>
+          <div style="display:flex;gap:0.45rem;margin-top:0.5rem;">
+            <button class="btn btn-primary btn-sm" onclick="resolveConflict('approved_as_additional')">Approve as Additional</button>
+            <button class="btn btn-outline btn-sm" onclick="resolveConflict('rejected_duplicate')">Reject Duplicate</button>
+          </div>
+        </div>`;
+      } else {
+        cBox.innerHTML = `<div class="row-card" style="background:#ECFDF5;border-color:#86EFAC;"><span>✓ Resolved by peer PN reviewer via <code>resolve_clinical_sync_conflict()</code> → <strong>${conflictResolved}</strong> (immutable audit stamped).</span></div>`;
+      }
+
+      document.getElementById('offline-receipts').innerHTML = offlineReceipts.slice(0, 4).map((r) =>
+        `<div class="row-card" style="padding:0.5rem 0.7rem;margin-bottom:0.4rem;"><div><strong style="font-size:0.8rem;">${r.title}</strong><div class="muted" style="font-size:0.72rem;">${r.meta}</div></div><span class="pill ${r.cls}">${r.badge}</span></div>`
+      ).join('');
+    }
+
+    window.resolveConflict = function(outcome) { conflictResolved = outcome; renderOffline(); };
+    document.getElementById('btn-toggle-net').addEventListener('click', () => { simOffline = !simOffline; renderOffline(); });
+    document.getElementById('btn-toggle-vault').addEventListener('click', () => { vaultUnlocked = !vaultUnlocked; renderOffline(); });
+    document.getElementById('btn-renew-lease').addEventListener('click', () => {
+      document.getElementById('off-lease-pill').textContent = 'Active · 8h 00m Renewed';
+      document.getElementById('off-lease-sub').textContent = 'Fresh ES256 JWS issued via ECDSA P-256 PoP challenge';
+    });
+    document.getElementById('btn-stage-offline').addEventListener('click', () => {
+      if (!vaultUnlocked) return;
+      offlineQueue.push({
+        seq: 'SEQ #00' + fifoSeq++,
+        title: 'Offline Encounter · Acute Care (Staged)',
+        meta: `SA-00421${fifoSeq}0 · AES-256-GCM encrypted · Captured just now`,
+        status: 'queued',
+      });
+      document.getElementById('offline-status-msg').textContent = 'Encrypted encounter added to local IndexedDB FIFO queue.';
+      renderOffline();
+    });
+    document.getElementById('btn-sync-fifo').addEventListener('click', () => {
+      const msg = document.getElementById('offline-status-msg');
+      if (simOffline) {
+        msg.innerHTML = '<span style="color:#B45309;font-weight:700;">Cannot sync while simulated load-shedding is Offline — click "Reconnect Clinic Internet" first.</span>';
+        return;
+      }
+      if (!vaultUnlocked || offlineQueue.length === 0) return;
+      const synced = offlineQueue.splice(0, offlineQueue.length);
+      synced.forEach((item) => {
+        offlineReceipts.unshift({
+          title: item.title,
+          meta: `${item.seq} · HMAC verified & committed via submit-offline-mutation`,
+          badge: 'Saved to Clinic',
+          cls: 'pill-green',
+        });
+      });
+      msg.innerHTML = `<span style="color:#15803D;font-weight:700;">✓ Synced ${synced.length} encrypted record(s) in strict FIFO order.</span>`;
+      renderOffline();
+    });
+    renderOffline();
+
+    // =========================================================================
+    // 4. INTER-CLINIC PATIENT FILE TRANSFERS
+    // =========================================================================
+    const trAudit = ['10:02 SAST · chart_viewed by Hillbrow CHC (active temporary grant)'];
+    function renderTransferAudit() {
+      document.getElementById('tr-audit-log').innerHTML = trAudit.map((a) => `<div>• ${a}</div>`).join('');
+    }
+    document.getElementById('btn-tr-lookup').addEventListener('click', () => {
+      const pnum = document.getElementById('tr-pnum').value.trim().toUpperCase();
+      const dob = document.getElementById('tr-dob').value.trim();
+      const sur = document.getElementById('tr-surname').value.trim().toLowerCase();
+      const type = document.querySelector('input[name="tr-type"]:checked').value;
+      const box = document.getElementById('tr-status-box');
+      if (pnum === 'SA-0039210' && dob === '1995-04-12' && sur === 'khumalo') {
+        box.innerHTML = `<div class="row-card" style="background:#FFFBEB;border-color:#FDE68A;margin:0;"><span><strong>✓ Blind Exact Match Verified</strong> — Single-use token minted &amp; <code>${type}</code> request sent to Chiawelo CHC + Patient Mobile App.</span></div>`;
+        document.getElementById('tr-grant-pill').className = 'pill pill-orange';
+        document.getElementById('tr-grant-pill').textContent = 'Pending Approval (' + (type === 'permanent_transfer' ? 'Home Clinic Staff' : 'Home Clinic or Patient') + ')';
+        trAudit.unshift(`Just now · blind_lookup_matched & request_submitted (${type})`);
+        renderTransferAudit();
+      } else {
+        box.innerHTML = `<div class="row-card" style="background:#FEF2F2;border-color:#FECACA;color:#991B1B;margin:0;"><span><strong>No Exact Match</strong> — Zero external directory records disclosed (try SA-0039210 / 1995-04-12 / Khumalo).</span></div>`;
+      }
+    });
+    document.getElementById('btn-tr-approve').addEventListener('click', () => {
+      const type = document.querySelector('input[name="tr-type"]:checked').value;
+      const pill = document.getElementById('tr-grant-pill');
+      pill.className = 'pill pill-green';
+      pill.textContent = type === 'permanent_transfer' ? 'Permanently Transferred → Hillbrow CHC' : 'Active Temporary Grant (14d)';
+      document.getElementById('tr-chart-area').style.opacity = '1';
+      trAudit.unshift(`Just now · request_approved (${type}) — provenance badges preserved`);
+      renderTransferAudit();
+    });
+    document.getElementById('btn-tr-revoke').addEventListener('click', () => {
+      const pill = document.getElementById('tr-grant-pill');
+      pill.className = 'pill pill-red';
+      pill.textContent = 'Access Revoked Immediately';
+      document.getElementById('tr-chart-area').style.opacity = '0.35';
+      trAudit.unshift('Just now · patient_revoked_access via revoke_patient_clinic_access()');
+      renderTransferAudit();
+    });
+    renderTransferAudit();
+
+    // =========================================================================
+    // 5. SUPER ADMIN CASCADING GEOGRAPHIC ANALYTICS
+    // =========================================================================
+    const CLINICS = [
+      { id: 'c1', name: 'Chiawelo CHC [ZA-GP-0142]', province: 'Gauteng', district: 'City of Johannesburg Metro', sub: 'Region D — Soweto', visits: 412, etic: 1120, flagged: 38, xfer: 11, hts: 68, tb: 142, pep: 3, suicide: 2 },
+      { id: 'c2', name: 'Zola Gateway Clinic [ZA-GP-0158]', province: 'Gauteng', district: 'City of Johannesburg Metro', sub: 'Region D — Soweto', visits: 326, etic: 890, flagged: 29, xfer: 6, hts: 52, tb: 118, pep: 1, suicide: 0 },
+      { id: 'c3', name: 'Alexandra 8th Ave CHC [ZA-GP-0204]', province: 'Gauteng', district: 'City of Johannesburg Metro', sub: 'Region E — Alexandra', visits: 384, etic: 1020, flagged: 31, xfer: 9, hts: 61, tb: 134, pep: 2, suicide: 1 },
+      { id: 'c4', name: 'Mamelodi West PHC [ZA-GP-0311]', province: 'Gauteng', district: 'City of Tshwane Metro', sub: 'Region 6 — Mamelodi', visits: 298, etic: 810, flagged: 24, xfer: 5, hts: 44, tb: 95, pep: 1, suicide: 1 },
+      { id: 'c5', name: 'Khayelitsha Site B CHC [ZA-WC-0088]', province: 'Western Cape', district: 'City of Cape Town Metro', sub: 'Khayelitsha Sub-district', visits: 465, etic: 1290, flagged: 41, xfer: 14, hts: 82, tb: 164, pep: 4, suicide: 2 },
+      { id: 'c6', name: 'Mitchells Plain CHC [ZA-WC-0102]', province: 'Western Cape', district: 'City of Cape Town Metro', sub: 'Mitchells Plain Sub-district', visits: 352, etic: 940, flagged: 27, xfer: 8, hts: 57, tb: 112, pep: 2, suicide: 1 },
+      { id: 'c7', name: 'Inanda CHC [ZA-KZN-0412]', province: 'KwaZulu-Natal', district: 'eThekwini Metro', sub: 'eThekwini North', visits: 390, etic: 1085, flagged: 35, xfer: 7, hts: 63, tb: 139, pep: 2, suicide: 1 },
+      { id: 'c8', name: 'Seshego Zone 4 PHC [ZA-LP-0091]', province: 'Limpopo', district: 'Capricorn District', sub: 'Polokwane', visits: 244, etic: 670, flagged: 19, xfer: 4, hts: 39, tb: 88, pep: 1, suicide: 0 },
+    ];
+
+    const geoProv = document.getElementById('geo-prov');
+    const geoDist = document.getElementById('geo-dist');
+    const geoSub = document.getElementById('geo-sub');
+    const geoClinic = document.getElementById('geo-clinic');
+
+    function populateSelect(el, items, allLabel, current) {
+      el.innerHTML = `<option value="">${allLabel}</option>` + items.map((v) => `<option value="${v.value ?? v}">${v.label ?? v}</option>`).join('');
+      el.value = items.some((v) => (v.value ?? v) === current) ? current : '';
+    }
+
+    function suppressCell(n) {
+      if (n > 0 && n < 5) return '<span class="pill pill-orange">🛡 Protected (&lt;5)</span>';
+      return String(n);
+    }
+
+    function updateGeo() {
+      const p = geoProv.value;
+      const dists = [...new Set(CLINICS.filter((c) => !p || c.province === p).map((c) => c.district))].sort();
+      populateSelect(geoDist, dists, p ? `All ${p} Districts` : 'All Districts', geoDist.value);
+      const d = geoDist.value;
+
+      const subs = [...new Set(CLINICS.filter((c) => (!p || c.province === p) && (!d || c.district === d)).map((c) => c.sub))].sort();
+      populateSelect(geoSub, subs, 'All Sub-districts', geoSub.value);
+      const s = geoSub.value;
+
+      const matching = CLINICS.filter((c) => (!p || c.province === p) && (!d || c.district === d) && (!s || c.sub === s));
+      populateSelect(geoClinic, matching.map((c) => ({ value: c.id, label: c.name })), `All Clinics in Scope (${matching.length})`, geoClinic.value);
+      const cid = geoClinic.value;
+
+      const scoped = cid ? matching.filter((c) => c.id === cid) : matching;
+      const trail = cid ? scoped[0].name : ([p, d, s].filter(Boolean).join(' › ') || 'National Network') + ` · ${scoped.length} clinic${scoped.length === 1 ? '' : 's'}`;
+      document.getElementById('geo-scope-pill').textContent = trail;
+
+      const sum = (k) => scoped.reduce((acc, c) => acc + c[k], 0);
+      const visits = sum('visits'), etic = sum('etic'), flagged = sum('flagged'), xfer = sum('xfer');
+      const hts = sum('hts'), tb = sum('tb'), pep = sum('pep'), suicide = sum('suicide');
+
+      document.getElementById('an-visits').textContent = visits.toLocaleString();
+      document.getElementById('an-visits-sub').textContent = `${Math.round(visits * 0.74).toLocaleString()} unique patients · ${scoped.length} clinic${scoped.length === 1 ? '' : 's'}`;
+      document.getElementById('an-etic').textContent = etic.toLocaleString();
+      document.getElementById('an-flagged').textContent = flagged.toLocaleString();
+      document.getElementById('an-transfers').innerHTML = suppressCell(xfer);
+
+      document.getElementById('an-etic-body').innerHTML = `
+        <tr><td>B</td><td>PHC Headcount — Seen by Nurse</td><td class="num" style="color:#005B60;">${Math.round(visits * 0.89)}</td></tr>
+        <tr><td>G4</td><td>Hypertension Screened 45+ yrs</td><td class="num" style="color:#005B60;">${Math.round(visits * 0.25)}</td></tr>
+        <tr><td>G6</td><td>Diabetes Screened 45+ yrs</td><td class="num" style="color:#005B60;">${Math.round(visits * 0.21)}</td></tr>
+        <tr><td>D4</td><td>Oral Pill Cycle (15–49F · Packets)</td><td class="num" style="color:#005B60;">${Math.round(visits * 0.14)}</td></tr>
+      `;
+      document.getElementById('an-sens-body').innerHTML = `
+        <tr><td>HIV Testing Services (HTS) — Tested</td><td class="num">${suppressCell(hts)}</td></tr>
+        <tr><td>TB Symptom Screening (5+ yrs)</td><td class="num">${suppressCell(tb)}</td></tr>
+        <tr><td>PEP Issued — Sexual Offence Case</td><td class="num">${suppressCell(pep)}</td></tr>
+        <tr><td>Suicide Attempt Intervention (&lt;18y)</td><td class="num">${suppressCell(suicide)}</td></tr>
+      `;
+    }
+
+    populateSelect(geoProv, [...new Set(CLINICS.map((c) => c.province))].sort(), 'All Provinces', 'Gauteng');
+    geoProv.addEventListener('change', () => { geoDist.value = ''; geoSub.value = ''; geoClinic.value = ''; updateGeo(); });
+    geoDist.addEventListener('change', () => { geoSub.value = ''; geoClinic.value = ''; updateGeo(); });
+    geoSub.addEventListener('change', () => { geoClinic.value = ''; updateGeo(); });
+    geoClinic.addEventListener('change', updateGeo);
+    document.getElementById('btn-geo-clear').addEventListener('click', () => { geoProv.value = ''; geoDist.value = ''; geoSub.value = ''; geoClinic.value = ''; updateGeo(); });
+    updateGeo();
+
+    // =========================================================================
+    // 6. 5-LANGUAGE PATIENT APP PREVIEW (en · zu · st · xh · af)
+    // =========================================================================
+    const PATIENT_I18N = {
+      en: {
+        greeting: 'Good morning, Lerato',
+        clinic: 'Home Clinic: Chiawelo CHC · Region D, Soweto',
+        qTitle: 'Live Clinic Queue · Called to Room 2',
+        qBody: 'Please proceed to Consultation Room 2 for your nurse check-up.',
+        cTitle: 'External Clinic File Request',
+        cBody: 'Hillbrow CHC requested 14-day Temporary Continuity access to your health record.',
+        approve: 'Approve', decline: 'Decline',
+        approvedMsg: '✓ Approved! Hillbrow CHC has 14-day temporary access (revocable anytime in Settings).',
+        declinedMsg: 'Declined. No external clinic access was granted.',
+        apptLbl: 'Next Appointment', apptVal: '18 Dec 2026 · 08:30 · Antenatal Follow-Up',
+        medLbl: 'Active Medication', medVal: 'Ferrous Sulphate 200mg — Take 1 tablet daily after meals',
+        hoursTitle: 'Home Clinic Operating Hours', badge24: '24-Hour Facility',
+        hoursBody: 'Open 24 hours daily (Mon–Sun & Public Holidays) · Cached offline',
+        emerg: 'Emergency: 10177 (Ambulance) · 112 (Mobile)',
+        tabs: ['Home', 'Check-ups', 'Medication', 'Messages', 'Settings'],
+      },
+      zu: {
+        greeting: 'Sawubona, Lerato',
+        clinic: 'Umtholampilo wakho: Chiawelo CHC · Region D, Soweto',
+        qTitle: 'Ulayini Womtholampilo · Igumbi 2',
+        qBody: 'Sicela uye eGumbini 2 ukuze ubonwe unesi wakho.',
+        cTitle: 'Isicelo Sefayela Lomunye Umtholampilo',
+        cBody: 'I-Hillbrow CHC icele ukubuka irekhodi lakho izinsuku ezingu-14 kuphela.',
+        approve: 'Vuma', decline: 'Nqaba',
+        approvedMsg: '✓ Uvumile! I-Hillbrow CHC inemvume yezinsuku ezingu-14 (ungayihoxisa noma nini).',
+        declinedMsg: 'Unqabile. Akukho mvume enikeziwe.',
+        apptLbl: 'Usuku Olulandelayo', apptVal: '18 Dis 2026 · 08:30 · Ukuhlolwa Kokukhulelwa',
+        medLbl: 'Imithi Esetshenziswayo', medVal: 'Ferrous Sulphate 200mg — Phuza iphilisi eli-1 ngosuku ngemva kokudla',
+        hoursTitle: 'Amahora Omtholampilo', badge24: 'Ivuliwe 24h',
+        hoursBody: 'Ivuliwe amahora angu-24 nsuku zonke · Igcinwe ungaxhunyiwe',
+        emerg: 'Usizo oluphuthumayo: 10177 · 112',
+        tabs: ['Ekhaya', 'Ukuhlolwa', 'Imithi', 'Imilayezo', 'Izilungiselelo'],
+      },
+      st: {
+        greeting: 'Dumela, Lerato',
+        clinic: 'Tleliniki ya hao: Chiawelo CHC · Region D, Soweto',
+        qTitle: 'Mola wa Tleliniki · Kamore ya 2',
+        qBody: 'Ka kopo e-ya Kamoreng ya 2 ho bonana le mooki wa hao.',
+        cTitle: 'Kopo ya Faele ya Tleliniki e Nngwe',
+        cBody: 'Hillbrow CHC e kopile tumello ya matsatsi a 14 ya ho sheba rekoto ya hao.',
+        approve: 'Dumela', decline: 'Hana',
+        approvedMsg: '✓ O dumetse! Hillbrow CHC e na le tumello ya matsatsi a 14 (e ka hlakolwa neng kapa neng).',
+        declinedMsg: 'O hanne. Ha ho tumello e fanweng.',
+        apptLbl: 'Kopano e Latelang', apptVal: '18 Tshitwe 2026 · 08:30 · Tlhahlobo ya Boimana',
+        medLbl: 'Meriana e Sebetsang', medVal: 'Ferrous Sulphate 200mg — Nwa pilisi e 1 ka letsatsi ka mora dijo',
+        hoursTitle: 'Dihora tsa Tleliniki', badge24: 'E Buletswe 24h',
+        hoursBody: 'E buletswe dihora tse 24 letsatsi le leng le le leng · E bolokilwe offline',
+        emerg: 'Thuso ya tshohanyetso: 10177 · 112',
+        tabs: ['Lehae', 'Ditlhahlobo', 'Meriana', 'Melaetsa', 'Diseting'],
+      },
+      xh: {
+        greeting: 'Molo, Lerato',
+        clinic: 'Ikliniki yakho: Chiawelo CHC · Region D, Soweto',
+        qTitle: 'Umgca Wekliniki · Igumbi 2',
+        qBody: 'Nceda uye kwiGumbi lesi-2 ukubonwa ngumongikazi wakho.',
+        cTitle: 'Isicelo Sefayile Yekliniki Yangaphandle',
+        cBody: 'I-Hillbrow CHC icele imvume yeentsuku ezili-14 yokujonga irekhodi lakho.',
+        approve: 'Vuma', decline: 'Yala',
+        approvedMsg: '✓ Uvumile! I-Hillbrow CHC inemvume yeentsuku ezili-14 (ungayirhoxisa nangaliphi na ixesha).',
+        declinedMsg: 'Uyalile. Akukho mvume inikiweyo.',
+        apptLbl: 'Idinga Elilandelayo', apptVal: '18 Dis 2026 · 08:30 · Uhlolo Lokukhulelwa',
+        medLbl: 'Amayeza Asebenzayo', medVal: 'Ferrous Sulphate 200mg — Sela ipilisi e-1 ngosuku emva kokutya',
+        hoursTitle: 'Iiyure Zekliniki', badge24: 'Ivuliwe 24h',
+        hoursBody: 'Ivuliwe iiyure ezingama-24 yonke imihla · Igcinwe offline',
+        emerg: 'Uncedo olungxamisekileyo: 10177 · 112',
+        tabs: ['Ekhaya', 'Uhlolo', 'Amayeza', 'Imiyalezo', 'Iisetingi'],
+      },
+      af: {
+        greeting: 'Goeiemôre, Lerato',
+        clinic: 'Tuiskliniek: Chiawelo CHC · Region D, Soweto',
+        qTitle: 'Lewendige Kliniek-tou · Kamer 2',
+        qBody: 'Beweeg asseblief na Konsultasiekamer 2 vir jou verpleegsterondersoek.',
+        cTitle: 'Eksterne Kliniek Lêerversoek',
+        cBody: 'Hillbrow CHC versoek 14-dae tydelike kontinuïteitstoegang tot jou gesondheidsrekord.',
+        approve: 'Keur goed', decline: 'Weier',
+        approvedMsg: '✓ Goedgekeur! Hillbrow CHC het 14-dae tydelike toegang (kan enige tyd herroep word).',
+        declinedMsg: 'Geweier. Geen eksterne toegang is toegestaan nie.',
+        apptLbl: 'Volgende Afspraak', apptVal: '18 Des 2026 · 08:30 · Voorgeboorte Opvolg',
+        medLbl: 'Aktiewe Medikasie', medVal: 'Ferrous Sulphate 200mg — Neem 1 tablet daagliks ná etes',
+        hoursTitle: 'Kliniek Bedryfsure', badge24: '24-Uur Fasiliteit',
+        hoursBody: 'Daagliks 24 uur oop (Ma–So & Vakansiedae) · Vanlyn gestoor',
+        emerg: 'Noodhulp: 10177 (Ambulans) · 112 (Selfoon)',
+        tabs: ['Tuis', 'Ondersoeke', 'Medikasie', 'Boodskappe', 'Instellings'],
+      },
+    };
+
+    let currentLang = 'en';
+    let consentDecision = null;
+
+    function renderPatientApp() {
+      const t = PATIENT_I18N[currentLang];
+      document.getElementById('p-greeting').textContent = t.greeting;
+      document.getElementById('p-clinic-sub').textContent = t.clinic;
+      document.getElementById('p-queue-title').textContent = t.qTitle;
+      document.getElementById('p-queue-body').textContent = t.qBody;
+      document.getElementById('p-consent-title').textContent = t.cTitle;
+      document.getElementById('p-consent-body').textContent =
+        consentDecision === 'approved' ? t.approvedMsg : consentDecision === 'declined' ? t.declinedMsg : t.cBody;
+      document.getElementById('p-consent-actions').style.display = consentDecision ? 'none' : 'flex';
+      document.getElementById('p-btn-approve').textContent = t.approve;
+      document.getElementById('p-btn-decline').textContent = t.decline;
+      document.getElementById('p-appt-lbl').textContent = t.apptLbl;
+      document.getElementById('p-appt-val').textContent = t.apptVal;
+      document.getElementById('p-med-lbl').textContent = t.medLbl;
+      document.getElementById('p-med-val').textContent = t.medVal;
+      document.getElementById('p-hours-title').textContent = t.hoursTitle;
+      document.getElementById('p-24h-badge').textContent = t.badge24;
+      document.getElementById('p-hours-body').textContent = t.hoursBody;
+      document.getElementById('p-emerg-line').textContent = t.emerg;
+      ['pt-home','pt-checkups','pt-meds','pt-msgs','pt-settings'].forEach((id, i) => {
+        document.getElementById(id).textContent = t.tabs[i];
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderPatientApp();
+      });
+    });
+    document.getElementById('p-btn-approve').addEventListener('click', () => { consentDecision = 'approved'; renderPatientApp(); });
+    document.getElementById('p-btn-decline').addEventListener('click', () => { consentDecision = 'declined'; renderPatientApp(); });
+    renderPatientApp();
+    renderTransferAudit();
+  </script>
+</body>
+</html>

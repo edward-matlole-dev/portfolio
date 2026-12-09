@@ -52,6 +52,14 @@ export type EngineeringTradeOff = {
   rationale: string
 }
 
+export type ProjectInteractiveDemo = {
+  title: string
+  subtitle: string
+  src: string
+  urlLabel: string
+  badge?: string
+}
+
 export type Project = {
   slug: string
   title: string
@@ -70,6 +78,7 @@ export type Project = {
   techStack: string[]
   metrics: ProjectMetric[]
   links: ProjectLink[]
+  interactiveDemo?: ProjectInteractiveDemo
   screenshots: ProjectScreenshot[]
   caseStudySections: CaseStudySection[]
   tradeOffs: EngineeringTradeOff[]
@@ -135,6 +144,11 @@ export const PROJECTS: readonly Project[] = [
     ],
     links: [
       {
+        label: 'Open Full-Screen Interactive Demo',
+        href: '/demos/sa-health-plus-showcase.html',
+        external: true,
+      },
+      {
         label: 'View GitHub Repository',
         href: 'https://github.com/edward-matlole-dev/sa-health-plus',
         external: true,
@@ -145,6 +159,14 @@ export const PROJECTS: readonly Project[] = [
         external: true,
       },
     ],
+    interactiveDemo: {
+      title: 'Interactive SA Health+ System Showcase',
+      subtitle:
+        'Click through all 6 real implemented workflows—Reception & Queue, 15-Category Clinical Encounter with live BMI & CRISIS alerts, Offline ES256/AES-256-GCM Sync Vault, Blind-Token Inter-Clinic Transfers, Cascading Geographic Analytics (<5 suppressed), and the 5-Language Patient Mobile App.',
+      src: '/demos/sa-health-plus-showcase.html',
+      urlLabel: 'sa-health-plus.demo / interactive-showcase',
+      badge: '6 Interactive Workflows · Synthetic Data Only',
+    },
     screenshots: [
       {
         title: '7-Step Clinical Encounter & Vital CRISIS Escalation',
