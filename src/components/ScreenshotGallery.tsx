@@ -69,15 +69,15 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Inspect ${shot.title}`}
-                className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[#07111b] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+                className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-subtle)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
               >
                 <Image
                   src={shot.src}
                   alt={`${shot.title} — ${shot.placeholderTag}`}
-                  width={1200}
-                  height={750}
+                  width={1440}
+                  height={900}
                   unoptimized
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
                 />
                 <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-teal-300 backdrop-blur-xs transition-colors group-hover:bg-teal-600 group-hover:text-white">
                   <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">

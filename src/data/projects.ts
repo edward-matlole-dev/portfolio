@@ -172,28 +172,28 @@ export const PROJECTS: readonly Project[] = [
         title: '7-Step Clinical Encounter & Vital CRISIS Escalation',
         caption:
           'Real-time SA STG vital flagging (including severe random hyperglycemia >= 20.0 mmol/L, hypoglycemia < 2.8 mmol/L, and hypothermia < 32.0 C), automatic BMI badge, and explicit escalation acknowledgment before atomic log_visit() save.',
-        src: '/images/projects/sa-health-plus/clinical-encounter.svg',
+        src: '/images/projects/sa-health-plus/clinical-encounter.png',
         placeholderTag: 'Staff Portal · /portal/encounter',
       },
       {
         title: 'Super Admin Cascading Geographic Analytics & e-TIC',
         caption:
           'Shared Province -> District -> Sub-district / Local Municipality -> Clinic filter bar driving Daily/Weekly/Monthly 116-indicator e-TIC registers and 5 disclosure-controlled (< 5 suppressed) management reports.',
-        src: '/images/projects/sa-health-plus/geographic-analytics.svg',
+        src: '/images/projects/sa-health-plus/geographic-analytics.png',
         placeholderTag: 'Staff Portal · /portal/analytics',
       },
       {
         title: 'Encrypted Offline Vault, 8-Hour ES256 Pass & Conflict Queue',
         caption:
           'Workstation ECDSA P-256 enrollment, PBKDF2 + AES-256-GCM IndexedDB vault lock/unlock, offline clinical capture, FIFO sync telemetry, and Senior Nurse peer conflict resolution.',
-        src: '/images/projects/sa-health-plus/offline-vault-sync.svg',
+        src: '/images/projects/sa-health-plus/offline-vault-sync.png',
         placeholderTag: 'Staff Portal · /portal/offline',
       },
       {
         title: '5-Language Patient Mobile App & POPIA Consent Card',
         caption:
           'Expo SDK 58 app in English, isiZulu, Sesotho, isiXhosa, and Afrikaans featuring live room-call alerts, offline home clinic hours, and one-tap approval/revocation of inter-clinic file requests.',
-        src: '/images/projects/sa-health-plus/patient-app-popia.svg',
+        src: '/images/projects/sa-health-plus/patient-app-popia.png',
         placeholderTag: 'Patient Expo App · Home & Settings',
       },
     ],
