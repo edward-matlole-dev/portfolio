@@ -1,0 +1,102 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 8396 >>
+stream
+0.060 0.460 0.430 rg 0.00 831.89 595.28 10.00 re f
+BT /F2 18.0 Tf 0.060 0.090 0.160 rg 46.00 796.00 Td (MATLOLE EDWARD RABOPAPE) Tj ET
+BT /F2 10.2 Tf 0.060 0.460 0.430 rg 46.00 780.00 Td (IT Graduate | Security, Network & Full-Stack Systems Builder) Tj ET
+BT /F1 8.6 Tf 0.280 0.340 0.420 rg 46.00 767.00 Td (Johannesburg, South Africa  |  edwardmatlole1221@gmail.com  |  github.com/edward-matlole-dev) Tj ET
+BT /F1 8.0 Tf 0.400 0.460 0.540 rg 46.00 756.00 Td (LinkedIn: linkedin.com/in/rabopape-matlole-edward-85524b358  |  Public Web Edition \(phone & street address omitted for privacy\)) Tj ET
+BT /F2 9.5 Tf 0.060 0.460 0.430 rg 46.00 738.00 Td (PROFESSIONAL PROFILE) Tj ET
+0.060 0.460 0.430 RG 0.90 w 46.00 734.00 m 549.28 734.00 l S
+BT /F1 8.7 Tf 0.150 0.200 0.270 rg 46.00 722.00 Td (BSc IT graduate \(Richfield Graduate Institute of Technology, Johannesburg\) focused on building resilient) Tj ET
+BT /F1 8.7 Tf 0.150 0.200 0.270 rg 46.00 710.60 Td (full-stack systems, hardened PostgreSQL databases, and segmented network security environments. Proven delivery) Tj ET
+BT /F1 8.7 Tf 0.150 0.200 0.270 rg 46.00 699.20 Td (of defense-in-depth access controls, cryptographic offline continuity, POPIA privacy safeguards, and hands-on) Tj ET
+BT /F1 8.7 Tf 0.150 0.200 0.270 rg 46.00 687.80 Td (hardware/network troubleshooting.) Tj ET
+BT /F2 9.5 Tf 0.060 0.460 0.430 rg 46.00 666.40 Td (CORE TECHNICAL COMPETENCIES) Tj ET
+0.060 0.460 0.430 RG 0.90 w 46.00 662.40 m 549.28 662.40 l S
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 650.40 Td (- Full-Stack & Offline-First: TypeScript, Next.js 16 \(App Router\), React 19, React Native / Expo SDK 58,) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 639.20 Td (  Tailwind CSS, IndexedDB, Web Crypto API \(ECDSA P-256, AES-256-GCM, PBKDF2\), Java \(NetBeans, JDBC, Runnable) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 628.00 Td (  JAR\).) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 616.80 Td (- Database & App Security: PostgreSQL 17, Supabase RLS & Realtime, Deno Edge Functions, MySQL \(MySQL Workbench\),) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 605.60 Td (  Nonce CSP, POPIA consent & <5 small-cell disclosure control, GitHub Actions CI.) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 594.40 Td (- Systems & Networking: Oracle VirtualBox multi-VM labs, pfSense firewall/routing, Kali Linux, Ubuntu Server,) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 583.20 Td (  Nmap, Wireshark, UFW/iptables, TCP/IP subnetting, workstation hardware diagnostics.) Tj ET
+BT /F2 9.5 Tf 0.060 0.460 0.430 rg 46.00 562.00 Td (FEATURED SYSTEMS & ENGINEERING PROJECTS) Tj ET
+0.060 0.460 0.430 RG 0.90 w 46.00 558.00 m 549.28 558.00 l S
+BT /F2 9.2 Tf 0.060 0.090 0.160 rg 46.00 546.00 Td (SA Health+ - Offline-First Primary Health Care Platform \(2026\)) Tj ET
+BT /F1 7.8 Tf 0.060 0.460 0.430 rg 384.28 546.00 Td (github.com/edward-matlole-dev/sa-health-plus) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 534.50 Td (- Architected two role-separated apps \(Next.js 16 Staff Portal with 21 routes + 5-language Expo SDK 58 Patient) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 523.30 Td (  App with 13 screens\) on PostgreSQL 17 across 68 SQL migrations, 37/37 RLS tables, 38 client RPCs, and 11 Deno) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 512.10 Td (  Edge Functions.) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 500.90 Td (- Engineered load-shedding offline continuity using non-extractable ECDSA P-256 device keys, 8-hour ES256) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 489.70 Td (  leases, PBKDF2 \(600k\) + AES-256-GCM encrypted IndexedDB vaults, FIFO sync, and Senior Nurse peer conflict) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 478.50 Td (  review.) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 467.30 Td (- Implemented POPIA blind-token inter-clinic transfers, automated 116 DoH e-TIC indicators \(89/89 SA STG vitals) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 456.10 Td (  parity\), cascading 9-province / 52-district analytics \(<500ms, <5 suppression\), and 14/14 automated live-DB) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 444.90 Td (  test suites.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.160 rg 46.00 429.70 Td (Pharmacy Inventory Management System \(PIMS\) - Java & MySQL) Tj ET
+BT /F1 7.8 Tf 0.060 0.460 0.430 rg 355.28 429.70 Td (github.com/edward-matlole-dev/SmartPantryManager) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 418.20 Td (- Built a Java desktop application in NetBeans backed by a normalized MySQL schema \(pims_db, MySQL Workbench\)) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 407.00 Td (  over parameterized JDBC PreparedStatement queries and packaged as a standalone runnable JAR.) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 395.80 Td (- Delivered role-aware authentication, medication stock & batch tracking, FEFO expiry monitoring, low-stock) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 384.60 Td (  alerts, supplier/procurement records, prescription dispensing logs, and inventory reporting.) Tj ET
+BT /F2 9.2 Tf 0.060 0.090 0.160 rg 46.00 369.40 Td (VirtualBox Ethical Hacking & Network Lab \(2025 - Present\)) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 357.90 Td (- Provisioned an isolated multi-VM Oracle VirtualBox sandbox using Internal Network / Host-Only adapters routed) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 346.70 Td (  via pfSense \(inter-subnet routing & stateful firewall policies\) with zero host LAN leakage.) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 335.50 Td (- Conducted Nmap enumeration, Wireshark PCAP inspection, OWASP Top 10 testing \(SQLi, XSS, broken auth\) against) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 324.30 Td (  Metasploitable & DVWA from Kali Linux, and verified firewall/SSH hardening on Ubuntu.) Tj ET
+BT /F2 9.5 Tf 0.060 0.460 0.430 rg 46.00 303.10 Td (EDUCATION & CERTIFICATIONS) Tj ET
+0.060 0.460 0.430 RG 0.90 w 46.00 299.10 m 549.28 299.10 l S
+BT /F2 9.1 Tf 0.060 0.090 0.160 rg 46.00 287.10 Td (Bachelor of Science in Information Technology \(BSc IT\) - NQF Level 7) Tj ET
+BT /F1 8.0 Tf 0.350 0.410 0.500 rg 415.28 287.10 Td (2024 - Dec 2026 \(Grad: Jun 2027\)) Tj ET
+BT /F1 8.4 Tf 0.060 0.460 0.430 rg 46.00 275.70 Td (Richfield Graduate Institute of Technology - Newtown Campus, Johannesburg \(SAQA ID 122369\)) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 264.50 Td (- Emerging Technology major \(67.50% overall average\). Key modules: Cyber Security \(81%, highest mark\),) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 253.30 Td (  Programming 512 \(78%\), Cloud Computing \(74%\), Programming 621 \(72%\), Data Manipulation & Visualisation \(71%\),) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 242.10 Td (  ML \(69%\), AI \(68%\).) Tj ET
+BT /F2 9.1 Tf 0.060 0.090 0.160 rg 46.00 228.90 Td (CompTIA A+ & CompTIA Network+ \(N10-009\) - Certification Track) Tj ET
+BT /F2 8.0 Tf 0.060 0.460 0.430 rg 497.28 228.90 Td (In Progress) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 217.70 Td (- Self-directed exam and VirtualBox multi-subnet lab preparation across hardware/OS troubleshooting, subnetting,) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 206.50 Td (  routing/switching, network security, and fault isolation.) Tj ET
+BT /F2 9.5 Tf 0.060 0.460 0.430 rg 46.00 185.30 Td (INDUSTRY EXPERIENCE) Tj ET
+0.060 0.460 0.430 RG 0.90 w 46.00 181.30 m 549.28 181.30 l S
+BT /F2 9.1 Tf 0.060 0.090 0.160 rg 46.00 169.30 Td (IT Support Assistant \(Vacation Work\) - Buhler Group \(Honeydew, Johannesburg\)) Tj ET
+BT /F1 8.0 Tf 0.350 0.410 0.500 rg 507.28 169.30 Td (Dec 2024) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 158.10 Td (- Isolated component-level hardware faults in faulty desktops using systematic root-cause troubleshooting,) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 146.90 Td (  performed repairs/upgrades, and gained enterprise server-room and network architecture exposure.) Tj ET
+BT /F2 9.1 Tf 0.060 0.090 0.160 rg 46.00 133.70 Td (Operation Assistant \(Stock Taking\) - Buhler Group \(Honeydew, Johannesburg\)) Tj ET
+BT /F1 8.0 Tf 0.350 0.410 0.500 rg 507.28 133.70 Td (Oct 2022) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 122.50 Td (- Captured and reconciled annual warehouse stock records with high data accuracy, verifying physical assets and) Tj ET
+BT /F1 8.6 Tf 0.180 0.230 0.300 rg 50.00 111.30 Td (  flagging inventory discrepancies with operations teams.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000263 00000 n 
+0000000360 00000 n 
+0000000462 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+8909
+%%EOF

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <pattern id="gv2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e3348" stroke-width="0.8" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="#07111b"/>
+  <rect width="1200" height="750" fill="url(#gv2)"/>
+
+  <text x="56" y="60" fill="#5eead4" font-size="12" font-family="monospace" font-weight="700">VIRTUALBOX SECURITY LAB · OFFENSIVE-TO-DEFENSIVE VERIFICATION LOOP</text>
+  <text x="56" y="92" fill="#f8fafc" font-size="24" font-family="sans-serif" font-weight="800">Repeatable Recon, Packet Capture, AppSec Testing &amp; Firewall Hardening</text>
+
+  <!-- 4 Steps -->
+  <g>
+    <!-- Step 1 -->
+    <rect x="56" y="136" width="256" height="256" rx="16" fill="#0d1b2a" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="76" y="156" width="110" height="24" rx="6" fill="#0369a1" fill-opacity="0.35"/>
+    <text x="131" y="172" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="monospace" font-weight="700">STAGE 01</text>
+    <text x="76" y="210" fill="#f8fafc" font-size="17" font-family="sans-serif" font-weight="800">Recon &amp; Mapping</text>
+    <text x="76" y="236" fill="#7dd3fc" font-size="11.5" font-family="monospace">Kali Linux · Nmap</text>
+    <text x="76" y="268" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">Discover hosts, open ports,</text>
+    <text x="76" y="288" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">service banners &amp; subnet</text>
+    <text x="76" y="308" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">reachability across pfSense.</text>
+    <rect x="76" y="336" width="216" height="34" rx="8" fill="#07111b" stroke="#1e3348"/>
+    <text x="88" y="357" fill="#5eead4" font-size="10.5" font-family="monospace">$ nmap -sV -sC &lt;lab-target&gt;</text>
+
+    <path d="M 314 264 L 338 264" stroke="#14b8a6" stroke-width="2.5"/>
+    <polygon points="338,258 348,264 338,270" fill="#14b8a6"/>
+
+    <!-- Step 2 -->
+    <rect x="350" y="136" width="256" height="256" rx="16" fill="#0d1b2a" stroke="#14b8a6" stroke-width="1.5"/>
+    <rect x="370" y="156" width="110" height="24" rx="6" fill="#0f766e" fill-opacity="0.35"/>
+    <text x="425" y="172" text-anchor="middle" fill="#5eead4" font-size="11" font-family="monospace" font-weight="700">STAGE 02</text>
+    <text x="370" y="210" fill="#f8fafc" font-size="17" font-family="sans-serif" font-weight="800">Packet Inspection</text>
+    <text x="370" y="236" fill="#5eead4" font-size="11.5" font-family="monospace">Wireshark · PCAP</text>
+    <text x="370" y="268" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">Inspect TCP handshakes,</text>
+    <text x="370" y="288" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">HTTP vs. TLS traffic, DNS</text>
+    <text x="370" y="308" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">queries &amp; dropped frames.</text>
+    <rect x="370" y="336" width="216" height="34" rx="8" fill="#07111b" stroke="#1e3348"/>
+    <text x="382" y="357" fill="#7dd3fc" font-size="10.5" font-family="monospace">tcp.flags.syn==1 || http</text>
+
+    <path d="M 608 264 L 632 264" stroke="#14b8a6" stroke-width="2.5"/>
+    <polygon points="632,258 642,264 632,270" fill="#14b8a6"/>
+
+    <!-- Step 3 -->
+    <rect x="644" y="136" width="256" height="256" rx="16" fill="#0d1b2a" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="664" y="156" width="110" height="24" rx="6" fill="#b45309" fill-opacity="0.35"/>
+    <text x="719" y="172" text-anchor="middle" fill="#fcd34d" font-size="11" font-family="monospace" font-weight="700">STAGE 03</text>
+    <text x="664" y="210" fill="#f8fafc" font-size="17" font-family="sans-serif" font-weight="800">Vulnerability Test</text>
+    <text x="664" y="236" fill="#fcd34d" font-size="11.5" font-family="monospace">DVWA · Metasploitable</text>
+    <text x="664" y="268" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">Reproduce OWASP Top 10</text>
+    <text x="664" y="288" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">(SQLi, XSS, broken auth)</text>
+    <text x="664" y="308" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">&amp; service misconfigs safely.</text>
+    <rect x="664" y="336" width="216" height="34" rx="8" fill="#07111b" stroke="#1e3348"/>
+    <text x="676" y="357" fill="#fcd34d" font-size="10.5" font-family="monospace">Isolated Target Subnet</text>
+
+    <path d="M 902 264 L 926 264" stroke="#14b8a6" stroke-width="2.5"/>
+    <polygon points="926,258 936,264 926,270" fill="#14b8a6"/>
+
+    <!-- Step 4 -->
+    <rect x="938" y="136" width="206" height="256" rx="16" fill="#0d1b2a" stroke="#14b8a6" stroke-width="1.5"/>
+    <rect x="956" y="156" width="110" height="24" rx="6" fill="#0f766e" fill-opacity="0.35"/>
+    <text x="1011" y="172" text-anchor="middle" fill="#5eead4" font-size="11" font-family="monospace" font-weight="700">STAGE 04</text>
+    <text x="956" y="210" fill="#f8fafc" font-size="17" font-family="sans-serif" font-weight="800">Harden &amp; Verify</text>
+    <text x="956" y="236" fill="#5eead4" font-size="11.5" font-family="monospace">pfSense · Ubuntu</text>
+    <text x="956" y="268" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">Tighten firewall rules,</text>
+    <text x="956" y="288" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">SSH config &amp; re-scan to</text>
+    <text x="956" y="308" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">confirm mitigation.</text>
+    <rect x="956" y="336" width="170" height="34" rx="8" fill="#07111b" stroke="#14b8a6"/>
+    <text x="968" y="357" fill="#5eead4" font-size="10.5" font-family="monospace">Re-verify · Snapshot</text>
+  </g>
+
+  <!-- Bottom Evidence Panels -->
+  <rect x="56" y="424" width="532" height="278" rx="16" fill="#0d1b2a" stroke="#1e3348"/>
+  <text x="82" y="458" fill="#7dd3fc" font-size="11.5" font-family="monospace" font-weight="700">COMPTIA NETWORK+ (N10-009) &amp; A+ LAB ALIGNMENT</text>
+  <text x="82" y="486" fill="#f8fafc" font-size="18" font-family="sans-serif" font-weight="700">Practical Fault Isolation &amp; Network Defense</text>
+  <g font-family="sans-serif" font-size="13" fill="#cbd5e1">
+    <text x="82" y="524">• Subnetting, static routing, gateway diagnostics &amp; VLAN segmentation</text>
+    <text x="82" y="554">• Stateful pfSense allow/deny firewall policy design &amp; verification</text>
+    <text x="82" y="584">• Packet-level verification comparing open vs. blocked ports in Wireshark</text>
+    <text x="82" y="614">• Linux service administration, SSH hardening &amp; auth log auditing</text>
+    <text x="82" y="644">• Repeatable VM snapshot rollback for clean before/after testing</text>
+  </g>
+  <text x="82" y="680" fill="#64748b" font-size="11" font-family="monospace">Zero production systems touched · 100% authorized local lab</text>
+
+  <rect x="612" y="424" width="532" height="278" rx="16" fill="#0d1b2a" stroke="#1e3348"/>
+  <text x="638" y="458" fill="#5eead4" font-size="11.5" font-family="monospace" font-weight="700">OWASP TOP 10 &amp; HOST HARDENING MATRIX</text>
+  <text x="638" y="486" fill="#f8fafc" font-size="18" font-family="sans-serif" font-weight="700">Bridging Offensive Discovery to Engineering Fixes</text>
+
+  <g font-family="monospace" font-size="11.5">
+    <rect x="638" y="508" width="480" height="44" rx="8" fill="#102030" stroke="#1e3348"/>
+    <text x="654" y="535" fill="#fcd34d" font-weight="700">DVWA SQL Injection</text>
+    <text x="860" y="535" fill="#5eead4">→ Parameterized queries</text>
+
+    <rect x="638" y="562" width="480" height="44" rx="8" fill="#102030" stroke="#1e3348"/>
+    <text x="654" y="589" fill="#fcd34d" font-weight="700">DVWA XSS &amp; Auth Flaws</text>
+    <text x="860" y="589" fill="#5eead4">→ Encoding &amp; Nonce CSP</text>
+
+    <rect x="638" y="616" width="480" height="44" rx="8" fill="#102030" stroke="#1e3348"/>
+    <text x="654" y="643" fill="#fcd34d" font-weight="700">Exposed Services</text>
+    <text x="860" y="643" fill="#5eead4">→ pfSense + UFW least-priv</text>
+  </g>
+</svg>

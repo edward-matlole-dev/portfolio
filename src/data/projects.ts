@@ -13,7 +13,11 @@ export type ProjectCategory =
   | 'Database & Backend'
   | 'Security & Networking'
 
-export type ProjectStatus = 'Production-Grade Capstone' | 'Template · Expanding Soon' | 'Active Lab'
+export type ProjectStatus =
+  | 'Production-Grade Capstone'
+  | 'Completed Desktop System'
+  | 'Active Lab'
+  | 'Template · Expanding Soon'
 
 export type ProjectMetric = {
   value: string
@@ -146,24 +150,28 @@ export const PROJECTS: readonly Project[] = [
         title: '7-Step Clinical Encounter & Vital CRISIS Escalation',
         caption:
           'Real-time SA STG vital flagging (including severe random hyperglycemia >= 20.0 mmol/L, hypoglycemia < 2.8 mmol/L, and hypothermia < 32.0 C), automatic BMI badge, and explicit escalation acknowledgment before atomic log_visit() save.',
+        src: '/images/projects/sa-health-plus/clinical-encounter.svg',
         placeholderTag: 'Staff Portal · /portal/encounter',
       },
       {
         title: 'Super Admin Cascading Geographic Analytics & e-TIC',
         caption:
           'Shared Province -> District -> Sub-district / Local Municipality -> Clinic filter bar driving Daily/Weekly/Monthly 116-indicator e-TIC registers and 5 disclosure-controlled (< 5 suppressed) management reports.',
+        src: '/images/projects/sa-health-plus/geographic-analytics.svg',
         placeholderTag: 'Staff Portal · /portal/analytics',
       },
       {
         title: 'Encrypted Offline Vault, 8-Hour ES256 Pass & Conflict Queue',
         caption:
           'Workstation ECDSA P-256 enrollment, PBKDF2 + AES-256-GCM IndexedDB vault lock/unlock, offline clinical capture, FIFO sync telemetry, and Senior Nurse peer conflict resolution.',
+        src: '/images/projects/sa-health-plus/offline-vault-sync.svg',
         placeholderTag: 'Staff Portal · /portal/offline',
       },
       {
         title: '5-Language Patient Mobile App & POPIA Consent Card',
         caption:
           'Expo SDK 58 app in English, isiZulu, Sesotho, isiXhosa, and Afrikaans featuring live room-call alerts, offline home clinic hours, and one-tap approval/revocation of inter-clinic file requests.',
+        src: '/images/projects/sa-health-plus/patient-app-popia.svg',
         placeholderTag: 'Patient Expo App · Home & Settings',
       },
     ],
@@ -247,104 +255,180 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'pharmacy-inventory-system',
-    title: 'Pharmacy Inventory Management System',
+    title: 'Pharmacy Inventory Management System (PIMS)',
     tagline: 'Relational Stock Control, Expiry Tracking & Dispensing Audit (Java & MySQL)',
-    status: 'Template · Expanding Soon',
-    period: 'Template Slot',
-    role: 'Developer · Database & Application Design',
+    status: 'Completed Desktop System',
+    period: 'BSc IT · Java & MySQL',
+    role: 'Lead Developer · Database & Application Design',
     category: 'Database & Backend',
     featured: false,
-    isTemplate: true,
+    isTemplate: false,
     summary:
-      'Template project slot ready for full case study details: a Java and MySQL inventory management application focused on normalized relational schema design, batch expiry tracking, low-stock threshold alerts, and dispensing audit logs.',
+      'A standalone Java desktop inventory management system built in NetBeans and backed by a normalized MySQL database (pims_db) via JDBC—delivering role-aware operator authentication, batch expiry monitoring, low-stock alerts, supplier procurement records, dispensing logs, and portable runnable JAR packaging.',
     problem:
-      '[Template — replace with your exact project brief] Manual stock ledgers make it difficult for small dispensaries to track batch expiry dates, reorder thresholds, and supplier deliveries without stockouts or wastage.',
+      'Small dispensaries and stockrooms that rely on manual stock books or disconnected spreadsheets struggle to track batch-level expiry dates, catch low-stock thresholds before stockouts occur, reconcile supplier deliveries, and maintain a reliable dispensing audit trail across multiple staff members.',
     solution:
-      '[Template — replace with your implementation details] Designed a normalized MySQL database paired with a structured Java application supporting CRUD stock operations, batch-level FEFO (First-Expired, First-Out) tracking, low-stock alerts, and transactional dispensing updates.',
+      'Engineered a structured Java desktop application in NetBeans paired with a normalized relational MySQL schema (pims_db, modelled and administered in MySQL Workbench) over JDBC. The system enforces role-aware access, monitors medication stock and batch expiry dates with low-stock alerts, tracks supplier procurement and prescription dispensing logs, generates inventory reports, and compiles into a standalone runnable JAR for straightforward desktop deployment.',
     architectureHighlights: [
-      'Normalized MySQL relational schema (products, batches, suppliers, stock_movements, dispensing_logs) with foreign-key integrity constraints.',
-      'Java OOP service and DAO layer separating business validation from parameterized JDBC SQL queries.',
-      'Batch expiry monitoring and automated reorder-level reporting views.',
+      'Relational MySQL schema (pims_db) modelled in MySQL Workbench with normalized tables and foreign-key constraints across medications, stock batches, suppliers, procurement records, dispensing logs, and operator accounts.',
+      'Layered Java OOP desktop architecture built in NetBeans separating UI forms, business validation rules, and JDBC data-access logic.',
+      'Dedicated batch expiry monitoring and low-stock threshold alerts supporting First-Expired, First-Out (FEFO) stock visibility and proactive restocking.',
+      'End-to-end procurement and prescription dispensing workflows feeding structured inventory summary reports.',
+      'Packaged as a self-contained runnable JAR archive so the client can be distributed and launched cleanly on desktop workstations with a Java runtime and MySQL connection.',
     ],
     securityControls: [
-      'Parameterized PreparedStatement queries to eliminate SQL injection vectors.',
-      'Role-scoped operator authentication and audit trail logging for stock adjustments.',
-      'Transactional stock deduction preventing negative inventory race conditions.',
+      'Role-aware operator authentication gating administrative inventory and user actions from routine dispensing operations.',
+      'Parameterized JDBC PreparedStatement queries across data-access operations to prevent SQL injection.',
+      'Database-level foreign-key integrity and transactional stock deductions preventing orphaned dispensing records or inconsistent negative balances.',
+      'Structured prescription/dispensing logging creating an auditable record of stock deductions and supplier replenishments.',
     ],
-    techStack: ['Java', 'MySQL', 'JDBC', 'SQL Schema Design', 'OOP'],
+    techStack: [
+      'Java',
+      'NetBeans IDE',
+      'MySQL (pims_db)',
+      'JDBC',
+      'MySQL Workbench',
+      'Runnable JAR Packaging',
+      'SQL Schema Design',
+      'OOP',
+    ],
     metrics: [
-      { value: 'Template', label: 'Slot Status', detail: 'Edit src/data/projects.ts to populate live metrics' },
-      { value: 'MySQL', label: 'Relational Engine', detail: 'Normalized schema + FK constraints' },
-      { value: 'FEFO', label: 'Inventory Policy', detail: 'Batch expiry & low-stock tracking' },
+      { value: 'Java + MySQL', label: 'Core Desktop Stack', detail: 'NetBeans · JDBC · MySQL Workbench' },
+      { value: 'pims_db', label: 'Relational Schema', detail: 'Normalized FK-enforced tables' },
+      { value: '6 Modules', label: 'Operational Coverage', detail: 'Auth · Stock · Expiry · Suppliers · Dispensing · Reports' },
+      { value: 'FEFO', label: 'Expiry Awareness', detail: 'Batch expiry & low-stock alerts' },
+      { value: 'JDBC', label: 'SQL Hardening', detail: 'Parameterized PreparedStatement queries' },
+      { value: 'JAR', label: 'Portable Packaging', detail: 'Standalone runnable desktop archive' },
     ],
     links: [
       {
-        label: 'GitHub Profile',
-        href: 'https://github.com/edward-matlole-dev',
+        label: 'View GitHub Repository',
+        href: 'https://github.com/edward-matlole-dev/SmartPantryManager',
         external: true,
       },
     ],
     screenshots: [
       {
-        title: 'Inventory Dashboard & Expiry Alerts',
-        caption: 'Drop screenshots into /public/images/projects/ and reference them in src/data/projects.ts.',
-        placeholderTag: 'Screenshot Slot · Add When Ready',
+        title: 'pims_db Relational Schema & JDBC Data-Access Architecture',
+        caption:
+          'Architectural overview showing how NetBeans Java desktop modules communicate through a parameterized JDBC DAO layer into the normalized MySQL pims_db schema and build into a standalone runnable JAR.',
+        src: '/images/projects/pims/pims-schema-architecture.svg',
+        placeholderTag: 'Architecture · Java + MySQL (pims_db)',
+      },
+      {
+        title: 'Medication Stock, Batch Expiry & Low-Stock Alert View',
+        caption:
+          'Conceptual desktop interface preview illustrating role-aware navigation, FEFO batch expiry monitoring, low-stock threshold alerts, supplier procurement records, and dispensing audit logging.',
+        src: '/images/projects/pims/pims-inventory-alerts.svg',
+        placeholderTag: 'Desktop UI · Stock & Expiry Control',
       },
     ],
     caseStudySections: [
       {
-        id: 'template-overview',
-        eyebrow: 'How To Fill This Template',
-        title: 'Ready for Your Real Implementation Notes & Repo Link',
+        id: 'pims-relational-schema',
+        eyebrow: 'Database Engineering',
+        title: 'Normalized MySQL Schema (pims_db) & Referential Integrity',
         summary:
-          'Open src/data/projects.ts, find slug "pharmacy-inventory-system", set isTemplate: false, and replace these placeholder notes with your exact schema, screenshots, and GitHub link.',
+          'Designed in MySQL Workbench to keep medication definitions, batch quantities, supplier deliveries, and dispensing events cleanly decoupled yet strictly linked by foreign keys.',
         bullets: [
-          'Document your exact ER diagram tables, primary/foreign keys, and stored procedures or triggers.',
-          'Add concrete metrics (e.g., number of tables, test cases, batch queries, or sample inventory volume).',
-          'Link your public GitHub repository and add UI screenshots to public/images/projects/.',
+          'Separates master medication catalog records from individual batch rows so multiple expiry dates and unit lots for the same medicine are tracked accurately without overwriting stock history.',
+          'Connects supplier and procurement records directly to inbound stock movements, simplifying stock-take reconciliation and supplier traceability.',
+          'Enforces primary/foreign keys and data types inside MySQL rather than relying solely on client-side form checks.',
+        ],
+      },
+      {
+        id: 'pims-stock-dispensing',
+        eyebrow: 'Operational Workflows',
+        title: 'Expiry Monitoring, Low-Stock Alerts & Dispensing Audit Trail',
+        summary:
+          'Covers the full stock lifecycle from supplier intake to patient dispensing while surfacing perishable and low-stock risks early.',
+        bullets: [
+          'Role-aware authentication controls access to inventory configuration, supplier intake, dispensing, and reporting views.',
+          'Expiry monitoring highlights approaching batch expirations alongside low-stock alerts so operators prioritize near-expiry batches and reorder before stockouts.',
+          'Prescription and dispensing logging records stock deductions alongside reporting views for periodic stock audits.',
+        ],
+      },
+      {
+        id: 'pims-netbeans-packaging',
+        eyebrow: 'Application Delivery',
+        title: 'NetBeans Layered Architecture, JDBC Layer & Runnable JAR',
+        summary:
+          'Structured for maintainability in NetBeans and straightforward desktop deployment without requiring heavy application servers.',
+        bullets: [
+          'Encapsulates MySQL JDBC connectivity and PreparedStatement SQL commands cleanly outside UI event handlers to reduce duplication and eliminate string-concatenated SQL.',
+          'Compiles and bundles into a standalone runnable JAR file for predictable execution across desktop environments connected to MySQL.',
         ],
       },
     ],
     tradeOffs: [
       {
-        decision: 'Parameterized JDBC DAO layer over raw concatenated SQL',
-        alternative: 'Inline SQL string building inside UI controllers',
+        decision: 'Parameterized JDBC DAO layer over heavy ORM frameworks (e.g. Hibernate)',
+        alternative: 'Full JPA/Hibernate ORM stack with automatic schema generation',
         rationale:
-          'Keeps database access testable, maintainable, and resistant to SQL injection while remaining lightweight without heavy ORM overhead.',
+          'Direct JDBC with PreparedStatement keeps SQL transparent, lightweight, easy to inspect alongside MySQL Workbench, and fast to package in a standalone runnable JAR.',
+      },
+      {
+        decision: 'Normalized relational MySQL (pims_db) over flat-file or embedded storage',
+        alternative: 'CSV/JSON local files or single-file desktop storage',
+        rationale:
+          'Enables foreign-key referential integrity, multi-table reporting queries across batches/suppliers/dispensing logs, and transactional updates that prevent stock drift.',
+      },
+      {
+        decision: 'Standalone runnable JAR desktop client over cloud-only web deployment',
+        alternative: 'Hosted multi-tier web application requiring continuous internet access',
+        rationale:
+          'Matches local dispensary workstation workflows where predictable desktop startup and local/LAN MySQL connectivity eliminate hosting overhead.',
       },
     ],
   },
   {
     slug: 'virtualbox-network-security-lab',
     title: 'VirtualBox Ethical Hacking & Network Lab',
-    tagline: 'Segmented Multi-VM Network Topology, Packet Analysis & Defensive Hardening',
-    status: 'Template · Expanding Soon',
-    period: 'Template Slot',
+    tagline: 'Segmented Multi-VM Topology, pfSense Firewalling, Packet Inspection & AppSec Testing',
+    status: 'Active Lab',
+    period: '2025 – Present',
     role: 'Security & Network Lab Engineer',
     category: 'Security & Networking',
     featured: false,
-    isTemplate: true,
+    isTemplate: false,
     summary:
-      'Template project slot ready for your hands-on lab write-ups: an isolated VirtualBox virtual network designed to practice CompTIA Network+ (N10-009) subnetting, firewall rules, Wireshark packet inspection, and ethical vulnerability assessment.',
+      'An isolated multi-VM Oracle VirtualBox lab anchored by a pfSense virtual firewall/router, Kali Linux auditing workstation, hardened Ubuntu host, and intentionally vulnerable Metasploitable & DVWA targets—built to practice CompTIA Network+ (N10-009) segmentation, packet analysis, OWASP Top 10 testing, and defensive remediation safely.',
     problem:
-      '[Template — replace with your lab objectives] Building real diagnostic skill in networking and cybersecurity requires hands-on traffic analysis, firewall misconfiguration testing, and controlled vulnerability scanning without touching production networks.',
+      'Developing practical fluency in subnetting, firewall rule enforcement, packet analysis, and vulnerability assessment requires hands-on testing against real services and misconfigurations—which cannot be done safely on production or shared home/campus networks without strict containment.',
     solution:
-      '[Template — replace with your exact VM topology] Provisioned an isolated multi-VM VirtualBox environment (internal/host-only subnets, Linux server targets, security analysis workstation) to test routing, DNS/DHCP troubleshooting, Wireshark packet captures, Nmap service enumeration, and defensive hardening.',
+      'Architected a fully isolated multi-VM environment inside Oracle VirtualBox using Internal Network and Host-Only adapters routed through a dedicated pfSense firewall/router. Traffic between the Kali Linux auditing workstation, hardened Ubuntu host, and vulnerable Metasploitable / DVWA targets is segmented, inspected with Wireshark and Nmap, exploited strictly within sandbox boundaries, and verified after firewall and host-level remediation.',
     architectureHighlights: [
-      'Isolated VirtualBox internal network segments preventing lab traffic from leaking onto host/LAN interfaces.',
-      'Multi-host VM topology supporting subnetting, static routing, firewall rule verification, and log analysis.',
-      'Repeatable VM snapshot workflow for clean before/after defensive hardening comparisons.',
+      'Strict Oracle VirtualBox Internal Network and Host-Only segmentation keeps all scanning, exploitation, and test traffic completely contained away from the host machine and external LAN.',
+      'pfSense virtual firewall/router enforces inter-VLAN and inter-subnet routing policies, stateful packet filtering, and controlled egress/ingress rules between lab zones.',
+      'Kali Linux auditing node runs structured reconnaissance (Nmap), service/vulnerability enumeration, web application testing, and live packet capture (Wireshark).',
+      'Hardened Ubuntu Server / Workstation acts as a realistic Linux service host for SSH configuration, local firewall validation, and system/auth log review.',
+      'Metasploitable and DVWA (Damn Vulnerable Web Application) provide repeatable, intentionally vulnerable targets for practicing OWASP Top 10 discovery and verifying defensive fixes.',
     ],
     securityControls: [
-      'Strict host-only / internal-network isolation so all offensive testing remains 100% authorized and sandboxed.',
-      'SSH key-based authentication, UFW/iptables firewall rule verification, and minimal exposed service attack surface.',
-      'Packet-level verification in Wireshark confirming TLS encryption and blocked unauthorized ports.',
+      'Zero accidental traffic leakage: target VMs sit exclusively on VirtualBox Internal Networks behind pfSense with no bridged exposure to the host LAN.',
+      'Explicit pfSense firewall rules restrict inter-subnet reachability by protocol and port, enabling before/after verification of least-privilege network segmentation.',
+      'Host hardening exercises on Ubuntu verify SSH configuration, minimized listening services, firewall rules (UFW/iptables), and log visibility.',
+      'VM snapshots before every lab exercise enable clean, deterministic rollback and repeatable verification of remediation steps.',
     ],
-    techStack: ['VirtualBox', 'Linux', 'Wireshark', 'Nmap', 'TCP/IP & Subnetting', 'Firewalls (UFW / iptables)'],
+    techStack: [
+      'Oracle VirtualBox',
+      'pfSense Firewall / Router',
+      'Kali Linux',
+      'Ubuntu Server / Workstation',
+      'Metasploitable',
+      'DVWA (OWASP Top 10)',
+      'Nmap',
+      'Wireshark',
+      'TCP/IP & Subnetting',
+      'UFW / iptables',
+    ],
     metrics: [
-      { value: 'Template', label: 'Slot Status', detail: 'Edit src/data/projects.ts to add lab write-ups' },
-      { value: 'N10-009', label: 'Aligned Track', detail: 'CompTIA Network+ & A+ hands-on prep' },
-      { value: '100%', label: 'Isolated Sandbox', detail: 'Internal virtual subnets & VM snapshots' },
+      { value: '4+ VMs', label: 'Segmented Topology', detail: 'pfSense · Kali · Ubuntu · Metasploitable / DVWA' },
+      { value: '100%', label: 'Isolated Sandbox', detail: 'Internal & Host-Only VirtualBox adapters' },
+      { value: 'pfSense', label: 'Firewall & Routing', detail: 'Inter-subnet policies & traffic control' },
+      { value: 'N10-009', label: 'CompTIA Alignment', detail: 'Network+ & A+ hands-on lab practice' },
+      { value: 'OWASP', label: 'Web AppSec Scope', detail: 'SQLi, XSS & broken auth in DVWA' },
+      { value: 'PCAP', label: 'Traffic Verification', detail: 'Wireshark & Nmap before/after checks' },
     ],
     links: [
       {
@@ -355,31 +439,76 @@ export const PROJECTS: readonly Project[] = [
     ],
     screenshots: [
       {
-        title: 'VirtualBox Subnet Topology & Wireshark Capture',
-        caption: 'Add topology diagrams and annotated packet captures to /public/images/projects/ as you complete each lab.',
-        placeholderTag: 'Lab Topology Slot · Add When Ready',
+        title: 'Segmented VirtualBox Multi-VM Network Topology',
+        caption:
+          'Isolated VirtualBox topology diagram illustrating the pfSense firewall/router gateway, Audit Subnet (Kali Linux), Hardened Target Subnet (Ubuntu), and Vulnerable Practice Zone (Metasploitable & DVWA) with zero host LAN leakage.',
+        src: '/images/projects/virtualbox-lab/network-topology.svg',
+        placeholderTag: 'Topology · pfSense + VirtualBox Internal Networks',
+      },
+      {
+        title: 'Reconnaissance, Packet Inspection & Firewall Remediation Loop',
+        caption:
+          'Four-stage hands-on workflow linking Nmap discovery, Wireshark packet inspection, controlled OWASP Top 10 testing on DVWA/Metasploitable, and verified pfSense/UFW hardening with VM snapshot rollback.',
+        src: '/images/projects/virtualbox-lab/packet-firewall-workflow.svg',
+        placeholderTag: 'Methodology · Nmap · Wireshark · pfSense',
       },
     ],
     caseStudySections: [
       {
-        id: 'lab-template-guide',
-        eyebrow: 'How To Fill This Template',
-        title: 'Document Your Top 3 Hands-On Network & Security Labs',
+        id: 'lab-pfsense-segmentation',
+        eyebrow: 'Network Architecture & Routing',
+        title: 'pfSense Virtual Gateway & VirtualBox Internal Segmentation',
         summary:
-          'As you complete CompTIA A+ and Network+ (N10-009) labs, update this entry in src/data/projects.ts with real topologies, troubleshooting playbooks, and remediation findings.',
+          'Replicates enterprise-style zone separation on a single workstation using Oracle VirtualBox Internal Networks and a dedicated pfSense router/firewall.',
         bullets: [
-          'Lab 1 idea: Multi-subnet routing, DHCP/DNS fault injection, and systematic OSI-layer troubleshooting.',
-          'Lab 2 idea: Port/service discovery with Nmap, packet inspection in Wireshark, and closing exposed services with UFW.',
-          'Lab 3 idea: Hardening a Linux web/database VM (SSH keys, fail2ban, least-privilege permissions, log review).',
+          'Routes traffic between distinct virtual subnets (Auditing/LAN vs. Target/DMZ segments) through pfSense rather than placing all VMs on a flat bridged network.',
+          'Provides hands-on practice configuring static addressing, subnet masks, default gateways, stateful firewall rules, and inter-subnet allow/deny policies aligned with CompTIA Network+ (N10-009).',
+          'Maintains strict isolation from the host operating system and external Wi-Fi/LAN via Internal Network and Host-Only adapters.',
+        ],
+      },
+      {
+        id: 'lab-recon-packets',
+        eyebrow: 'Traffic Analysis & Enumeration',
+        title: 'Kali Linux Auditing with Nmap & Wireshark Packet Captures',
+        summary:
+          'Pairs active service discovery with packet-level inspection to verify exactly what crosses the wire before and after firewall rules change.',
+        bullets: [
+          'Uses Nmap from Kali Linux to identify open TCP/UDP ports, exposed service banners, and host reachability across pfSense firewall boundaries.',
+          'Captures and filters live traffic in Wireshark to inspect TCP handshakes, cleartext vs. encrypted payloads, HTTP request/response flows, and dropped/rejected packets.',
+          'Validates that closing a port or tightening a pfSense/UFW rule produces the expected network behavior at both the scanner and packet layers.',
+        ],
+      },
+      {
+        id: 'lab-owasp-hardening',
+        eyebrow: 'Offensive Practice & Defensive Remediation',
+        title: 'Controlled Vulnerability Testing (Metasploitable & DVWA) vs. Hardened Ubuntu',
+        summary:
+          'Contrasts intentionally vulnerable services against a hardened Linux host to connect offensive findings directly to practical remediation.',
+        bullets: [
+          'Practices identifying common service misconfigurations on Metasploitable and OWASP Top 10 flaws (SQL injection, XSS, broken authentication) on DVWA strictly inside the isolated lab.',
+          'Uses the Ubuntu Server/Workstation node to practice defensive configuration: tightening SSH access, reviewing authentication/service logs, and validating firewall policies.',
+          'Leverages VirtualBox snapshots to reset targets cleanly after each experiment for repeatable testing.',
         ],
       },
     ],
     tradeOffs: [
       {
-        decision: 'Isolated VirtualBox internal networks with snapshots over cloud VMs',
-        alternative: 'Paid cloud lab instances',
+        decision: 'VirtualBox Internal Networks behind pfSense over Bridged Networking',
+        alternative: 'Placing all lab VMs on a bridged adapter on the host LAN',
         rationale:
-          'Zero ongoing cloud cost, instant snapshot rollback after configuration experiments, and complete containment for security testing.',
+          'Guarantees intentionally vulnerable targets (Metasploitable, DVWA) and active scans (Nmap) are never exposed to or able to affect external networks.',
+      },
+      {
+        decision: 'Local multi-VM VirtualBox sandbox with snapshots over paid cloud lab VMs',
+        alternative: 'Running recurring cloud-hosted VM instances',
+        rationale:
+          'Zero ongoing infrastructure cost, full offline availability for CompTIA A+/Network+ study, and instant snapshot rollback between hardening experiments.',
+      },
+      {
+        decision: 'Pairing vulnerable targets (Metasploitable/DVWA) with a hardened Ubuntu node',
+        alternative: 'Testing exclusively against pre-built vulnerable images',
+        rationale:
+          'Comparing vulnerable defaults against a manually configured Ubuntu server reinforces both offensive recognition and real-world Linux defensive administration.',
       },
     ],
   },

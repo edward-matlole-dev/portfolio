@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <pattern id="gp2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e3348" stroke-width="0.8" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="#07111b"/>
+  <rect width="1200" height="750" fill="url(#gp2)"/>
+
+  <!-- Desktop App Frame -->
+  <rect x="44" y="34" width="1112" height="682" rx="16" fill="#0d1b2a" stroke="#243b53" stroke-width="1.5"/>
+  <rect x="44" y="34" width="1112" height="44" rx="16" fill="#102234"/>
+  <rect x="44" y="60" width="1112" height="18" fill="#102234"/>
+  <line x1="44" y1="78" x2="1156" y2="78" stroke="#1e3348"/>
+  <text x="70" y="61" fill="#f8fafc" font-size="13" font-family="monospace" font-weight="700">PIMS.jar — Pharmacy Inventory Management System (MySQL · pims_db)</text>
+  <rect x="938" y="44" width="194" height="24" rx="6" fill="#0f766e" fill-opacity="0.28" stroke="#14b8a6"/>
+  <text x="1035" y="60" text-anchor="middle" fill="#5eead4" font-size="11" font-family="monospace" font-weight="700">Role: Pharmacist · Connected</text>
+
+  <!-- Left Navigation Sidebar -->
+  <rect x="44" y="78" width="224" height="638" fill="#0b1623"/>
+  <line x1="268" y1="78" x2="268" y2="716" stroke="#1e3348"/>
+  <g font-family="sans-serif" font-size="13" font-weight="600">
+    <rect x="62" y="104" width="188" height="38" rx="8" fill="#0f766e"/>
+    <text x="80" y="128" fill="#ffffff">Inventory &amp; Batches</text>
+
+    <rect x="62" y="152" width="188" height="38" rx="8" fill="#102030" stroke="#1e3348"/>
+    <text x="80" y="176" fill="#cbd5e1">Expiry &amp; Alerts</text>
+
+    <rect x="62" y="200" width="188" height="38" rx="8" fill="#102030" stroke="#1e3348"/>
+    <text x="80" y="224" fill="#cbd5e1">Suppliers &amp; Orders</text>
+
+    <rect x="62" y="248" width="188" height="38" rx="8" fill="#102030" stroke="#1e3348"/>
+    <text x="80" y="272" fill="#cbd5e1">Dispensing Logs</text>
+
+    <rect x="62" y="296" width="188" height="38" rx="8" fill="#102030" stroke="#1e3348"/>
+    <text x="80" y="320" fill="#cbd5e1">Inventory Reports</text>
+
+    <rect x="62" y="344" width="188" height="38" rx="8" fill="#102030" stroke="#1e3348"/>
+    <text x="80" y="368" fill="#cbd5e1">User Access Roles</text>
+  </g>
+
+  <rect x="62" y="592" width="188" height="98" rx="10" fill="#102030" stroke="#1e3348"/>
+  <text x="76" y="616" fill="#7dd3fc" font-size="10.5" font-family="monospace" font-weight="700">JDBC STATUS</text>
+  <text x="76" y="638" fill="#e2e8f0" font-size="11.5" font-family="monospace">DB: pims_db</text>
+  <text x="76" y="656" fill="#94a3b8" font-size="11" font-family="monospace">PreparedStatement</text>
+  <text x="76" y="674" fill="#5eead4" font-size="11" font-family="monospace">Runnable JAR Build</text>
+
+  <!-- Main Workspace -->
+  <text x="296" y="114" fill="#5eead4" font-size="11" font-family="monospace" font-weight="700">CONCEPTUAL DESKTOP WORKFLOW PREVIEW (ILLUSTRATIVE DEMO ITEMS)</text>
+  <text x="296" y="142" fill="#f8fafc" font-size="22" font-family="sans-serif" font-weight="800">FEFO Batch Expiry Monitor &amp; Stock Control</text>
+
+  <!-- Alert Summary Cards -->
+  <rect x="296" y="164" width="268" height="84" rx="12" fill="#102030" stroke="#14b8a6"/>
+  <text x="316" y="188" fill="#94a3b8" font-size="10.5" font-family="monospace">BATCH TRACKING POLICY</text>
+  <text x="316" y="216" fill="#5eead4" font-size="20" font-family="monospace" font-weight="800">FEFO Ordered</text>
+  <text x="316" y="236" fill="#cbd5e1" font-size="11.5" font-family="sans-serif">Earliest expiry surfaced first</text>
+
+  <rect x="582" y="164" width="268" height="84" rx="12" fill="#2b1e0c" stroke="#f59e0b"/>
+  <text x="602" y="188" fill="#fcd34d" font-size="10.5" font-family="monospace">EXPIRY THRESHOLD ALERT</text>
+  <text x="602" y="216" fill="#fde68a" font-size="20" font-family="monospace" font-weight="800">Near-Expiry Flag</text>
+  <text x="602" y="236" fill="#fef3c7" font-size="11.5" font-family="sans-serif">Highlights batches approaching expiry</text>
+
+  <rect x="868" y="164" width="262" height="84" rx="12" fill="#2b0f18" stroke="#f43f5e"/>
+  <text x="888" y="188" fill="#fda4af" font-size="10.5" font-family="monospace">REORDER THRESHOLD</text>
+  <text x="888" y="216" fill="#fecdd3" font-size="20" font-family="monospace" font-weight="800">Low-Stock Alert</text>
+  <text x="888" y="236" fill="#ffe4e6" font-size="11.5" font-family="sans-serif">Flags items below minimum qty</text>
+
+  <!-- Batch Table -->
+  <rect x="296" y="268" width="834" height="292" rx="14" fill="#102030" stroke="#1e3348"/>
+  <rect x="296" y="268" width="834" height="40" rx="14" fill="#132538"/>
+  <g font-family="monospace" font-size="11" font-weight="700" fill="#94a3b8">
+    <text x="316" y="293">MEDICATION</text>
+    <text x="530" y="293">BATCH LOT</text>
+    <text x="668" y="293">EXPIRY DATE</text>
+    <text x="816" y="293">ON HAND</text>
+    <text x="942" y="293">ALERT STATUS</text>
+  </g>
+
+  <g font-family="monospace" font-size="12">
+    <!-- Row 1 -->
+    <line x1="296" y1="364" x2="1130" y2="364" stroke="#1e3348"/>
+    <text x="316" y="340" fill="#f8fafc" font-family="sans-serif" font-weight="600">Amoxicillin 500mg Caps</text>
+    <text x="530" y="340" fill="#cbd5e1">B-2026-014</text>
+    <text x="668" y="340" fill="#fcd34d">Near Expiry</text>
+    <text x="816" y="340" fill="#f8fafc">Sample Lot</text>
+    <rect x="942" y="322" width="144" height="24" rx="6" fill="#b45309" fill-opacity="0.35" stroke="#f59e0b"/>
+    <text x="1014" y="338" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700">EXPIRING SOON</text>
+
+    <!-- Row 2 -->
+    <line x1="296" y1="422" x2="1130" y2="422" stroke="#1e3348"/>
+    <text x="316" y="398" fill="#f8fafc" font-family="sans-serif" font-weight="600">Paracetamol 500mg Tabs</text>
+    <text x="530" y="398" fill="#cbd5e1">B-2026-089</text>
+    <text x="668" y="398" fill="#cbd5e1">Valid Lot</text>
+    <text x="816" y="398" fill="#fda4af">Below Min</text>
+    <rect x="942" y="380" width="144" height="24" rx="6" fill="#9f1239" fill-opacity="0.35" stroke="#f43f5e"/>
+    <text x="1014" y="396" text-anchor="middle" fill="#fda4af" font-size="10.5" font-weight="700">LOW STOCK</text>
+
+    <!-- Row 3 -->
+    <line x1="296" y1="480" x2="1130" y2="480" stroke="#1e3348"/>
+    <text x="316" y="456" fill="#f8fafc" font-family="sans-serif" font-weight="600">Metformin 850mg Tabs</text>
+    <text x="530" y="456" fill="#cbd5e1">B-2027-022</text>
+    <text x="668" y="456" fill="#5eead4">Valid Lot</text>
+    <text x="816" y="456" fill="#f8fafc">In Stock</text>
+    <rect x="942" y="438" width="144" height="24" rx="6" fill="#0f766e" fill-opacity="0.3" stroke="#14b8a6"/>
+    <text x="1014" y="454" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="700">HEALTHY</text>
+
+    <!-- Row 4 -->
+    <text x="316" y="516" fill="#f8fafc" font-family="sans-serif" font-weight="600">Amlodipine 5mg Tabs</text>
+    <text x="530" y="516" fill="#cbd5e1">B-2027-105</text>
+    <text x="668" y="516" fill="#5eead4">Valid Lot</text>
+    <text x="816" y="516" fill="#f8fafc">In Stock</text>
+    <rect x="942" y="498" width="144" height="24" rx="6" fill="#0f766e" fill-opacity="0.3" stroke="#14b8a6"/>
+    <text x="1014" y="514" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="700">HEALTHY</text>
+  </g>
+
+  <!-- Bottom Action Strip -->
+  <rect x="296" y="582" width="408" height="106" rx="12" fill="#102030" stroke="#1e3348"/>
+  <text x="316" y="608" fill="#7dd3fc" font-size="11" font-family="monospace" font-weight="700">SUPPLIER PROCUREMENT MODULE</text>
+  <text x="316" y="632" fill="#f8fafc" font-size="13" font-family="sans-serif" font-weight="600">Record inbound deliveries &amp; batch expiry dates</text>
+  <text x="316" y="656" fill="#94a3b8" font-size="11.5" font-family="sans-serif">Links every restock lot to its supplier in MySQL pims_db.</text>
+
+  <rect x="722" y="582" width="408" height="106" rx="12" fill="#102030" stroke="#1e3348"/>
+  <text x="742" y="608" fill="#5eead4" font-size="11" font-family="monospace" font-weight="700">PRESCRIPTION DISPENSING AUDIT</text>
+  <text x="742" y="632" fill="#f8fafc" font-size="13" font-family="sans-serif" font-weight="600">Transactional deduction with operator attribution</text>
+  <text x="742" y="656" fill="#94a3b8" font-size="11.5" font-family="sans-serif">Prevents negative balances &amp; feeds summary reports.</text>
+</svg>

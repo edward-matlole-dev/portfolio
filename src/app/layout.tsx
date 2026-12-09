@@ -18,23 +18,66 @@ const monoFont = JetBrains_Mono({
   display: 'swap',
 })
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ||
+  'https://edward-matlole-dev.github.io/portfolio'
+
+const SITE_TITLE = `${PROFILE.name} — Security, Network & Full-Stack Systems Portfolio`
+const SITE_DESCRIPTION =
+  'Portfolio of Matlole Edward Rabopape — BSc IT graduate in Johannesburg, South Africa building offline-first full-stack systems, RLS-hardened PostgreSQL backends, Java/MySQL applications, and isolated VirtualBox security labs. Featuring SA Health+.'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${PROFILE.name} — Security, Network & Full-Stack Systems Portfolio`,
+    default: SITE_TITLE,
     template: `%s · ${PROFILE.shortName}`,
   },
-  description:
-    'Portfolio of Matlole Edward Rabopape — BSc IT graduate in Johannesburg, South Africa building offline-first full-stack systems, RLS-hardened PostgreSQL backends, and secure network labs. Featuring SA Health+.',
+  description: SITE_DESCRIPTION,
+  applicationName: `${PROFILE.shortName} Portfolio`,
+  authors: [{ name: PROFILE.name, url: PROFILE.githubUrl }],
+  creator: PROFILE.name,
+  alternates: {
+    canonical: '/',
+  },
   keywords: [
     'Matlole Edward Rabopape',
     'SA Health+',
+    'Pharmacy Inventory Management System',
+    'VirtualBox Security Lab',
     'Full-Stack Systems Engineer',
     'PostgreSQL RLS',
     'Next.js',
     'Expo React Native',
+    'CompTIA Network+',
     'South Africa IT Graduate',
     'Cyber Security',
   ],
+  openGraph: {
+    type: 'website',
+    locale: 'en_ZA',
+    url: '/',
+    siteName: `${PROFILE.name} · Portfolio`,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: `${PROFILE.name} — Security, Network & Full-Stack Systems Portfolio`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 }
 
 const THEME_INIT_SCRIPT = `

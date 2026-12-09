@@ -58,16 +58,18 @@ npm run dev        # Local dev server -> http://localhost:3000
 ## 2. Completed vs. Pending Items
 
 ### Completed
-- **Owner Profile (`src/data/profile.ts`):** Verified details for **Matlole Edward Rabopape** (Johannesburg, South Africa; Richfield BSc IT completed Dec 2026 / graduation June 2027, 67.50% avg, 81% Cyber Security, 78% Programming 512, 74% Cloud Computing, 71% Data Manipulation & Visualisation; **CompTIA A+ & Network+ (N10-009) — In Progress**; Bühler Group vacation work & stock-taking experience; `edwardmatlole1221@gmail.com`, LinkedIn, GitHub — phone number intentionally omitted for public privacy).
-- **Flagship Featured Case Study (`sa-health-plus` in `src/data/projects.ts`):** Grounded 100% in the verified `sa-health-plus` baseline (`68` SQL migrations, `37/37` RLS tables + `private.offline_hmac_keys`, `38` client RPCs / `60` `SECURITY DEFINER` functions, `11` Deno Edge Functions, `21` Staff Portal routes, `13` Expo screens across `5` SA languages, `15` DoH categories / `116` e-TIC / `89/89` SA STG vitals parity, ES256 8h leases + PBKDF2/AES-256-GCM vault, blind-token inter-clinic transfers, cascading NDoH geographic analytics with `< 5` suppression, and `14/14` automated backend test suites).
-- **UI & Build Verification:** Light/Dark theme toggle, responsive mobile-first layout, category-filterable project grid, static-generated `/projects/[slug]/` case study pages, and clean `tsc` / `eslint` / `next build` static export.
+- **Owner Profile (`src/data/profile.ts`):** Verified details for **Matlole Edward Rabopape** (Johannesburg, South Africa; Richfield BSc IT completed Dec 2026 / graduation June 2027, 67.50% avg, 81% Cyber Security, 78% Programming 512, 74% Cloud Computing, 71% Data Manipulation & Visualisation; **CompTIA A+ & Network+ (N10-009) — In Progress**; Bühler Group vacation work & stock-taking experience; `edwardmatlole1221@gmail.com`, LinkedIn, GitHub — phone number & street address intentionally omitted for public privacy).
+- **All 3 Full Technical Case Studies (`src/data/projects.ts`):**
+  - `sa-health-plus`: 100% verified baseline (`68` SQL migrations, `37/37` RLS tables + `private.offline_hmac_keys`, `38` client RPCs / `60` `SECURITY DEFINER` functions, `11` Deno Edge Functions, `21` Staff Portal routes, `13` Expo screens across `5` SA languages, `15` DoH categories / `116` e-TIC / `89/89` SA STG vitals parity, ES256 8h leases + PBKDF2/AES-256-GCM vault, blind-token inter-clinic transfers, cascading NDoH geographic analytics with `< 5` suppression, and `14/14` automated backend test suites).
+  - `pharmacy-inventory-system` (**PIMS**): Java (NetBeans) + MySQL (`pims_db`, MySQL Workbench) + JDBC (`PreparedStatement`) + runnable JAR packaging, linked to `https://github.com/edward-matlole-dev/SmartPantryManager` with zero fabricated metrics.
+  - `virtualbox-network-security-lab`: Oracle VirtualBox Internal/Host-Only isolated sandbox with pfSense firewall/router, Kali Linux (`Nmap`, `Wireshark`), hardened Ubuntu, Metasploitable & DVWA (OWASP Top 10), plus dedicated inline SVG network topology diagram (`src/components/VirtualBoxTopologyDiagram.tsx`).
+- **Screenshot Gallery & Lightbox (`src/components/ScreenshotGallery.tsx` + `public/images/projects/`):** Responsive click-to-zoom lightbox modal with keyboard navigation and 8 bespoke SVG architectural/UI preview visuals ready to swap with live PNG captures anytime.
+- **CV Download, OG Social Card & Favicon:** Privacy-safe public PDF CV (`public/Matlole_Edward_Rabopape_CV.pdf`) wired to Hero, Contact, and Footer; static 1200×630 Open Graph preview (`public/og-image.png`) + Open Graph/Twitter metadata with `NEXT_PUBLIC_SITE_URL` override in `src/app/layout.tsx` and `src/app/projects/[slug]/page.tsx`; custom `MR` SVG & ICO favicons (`src/app/icon.svg`, `src/app/favicon.ico`).
+- **Deployment Guide & Build Verification:** Updated `README.md` with Vercel, Netlify, and GitHub Pages (`./out`) guides; verified clean `tsc`, `eslint`, and `next build` static export.
 
-### Ready to Expand Next
-1. **Populate Template Slot 1 (`pharmacy-inventory-system` in `src/data/projects.ts`):** Replace placeholder problem/solution/metrics with your real Java & MySQL schema, repo link, screenshots, and set `isTemplate: false`.
-2. **Populate Template Slot 2 (`virtualbox-network-security-lab` in `src/data/projects.ts`):** Add your real VirtualBox multi-subnet lab topologies, Wireshark/Nmap/UFW findings aligned with CompTIA A+ & Network+ (N10-009), diagrams, and set `isTemplate: false`.
-3. **Add Real UI Screenshots:** Save screenshots under `public/images/projects/` (e.g., SA Health+ Encounter/Analytics/Offline/Patient App captures) and render `<img src={shot.src} ... />` inside `src/app/projects/[slug]/page.tsx` when `shot.src` is provided.
-4. **Optional CV Download / Polish:** Optionally add a public, phone-redacted PDF CV under `public/` if desired, plus Open Graph preview image (`public/og-image.png`).
-5. **Publish Online (Free):** Create a GitHub repo for `portfolio`, push `main`, and deploy to **Vercel** (recommended), **Netlify**, or **GitHub Pages** (`./out`).
+### Ready Next (Deployment & Optional Swaps)
+1. **Publish Online (Free):** Create the GitHub repository, push `main`, and connect to **Vercel** (recommended), **Netlify**, or **GitHub Pages** (`./out`) with `NEXT_PUBLIC_SITE_URL` set.
+2. **Optional Asset Swaps:** Replace `public/Matlole_Edward_Rabopape_CV.pdf` with your own phone/address-redacted CV PDF export or drop live PNG captures into `public/images/projects/` whenever ready.
 
 ---
 

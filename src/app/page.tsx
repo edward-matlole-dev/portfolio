@@ -48,6 +48,16 @@ export default function HomePage() {
               >
                 View All Projects
               </Link>
+              <a
+                href={PROFILE.cvUrl}
+                download={PROFILE.cvFilename}
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                </svg>
+                Download CV (PDF)
+              </a>
               <Link
                 href="/#contact"
                 className="inline-flex items-center rounded-xl border border-transparent px-4 py-3 text-sm font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
@@ -314,6 +324,19 @@ export default function HomePage() {
                 >
                   <span>{PROFILE.email}</span>
                   <span className="font-mono text-xs opacity-90">Email →</span>
+                </a>
+                <a
+                  href={PROFILE.cvUrl}
+                  download={PROFILE.cvFilename}
+                  className="flex items-center justify-between rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-4 py-3 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                    </svg>
+                    Download CV (Public PDF)
+                  </span>
+                  <span className="font-mono text-xs">PDF ↓</span>
                 </a>
                 <a
                   href={PROFILE.linkedinUrl}

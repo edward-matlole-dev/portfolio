@@ -31,6 +31,13 @@ export function Footer() {
           >
             LinkedIn
           </a>
+          <a
+            href={PROFILE.cvUrl}
+            download={PROFILE.cvFilename}
+            className="transition-colors hover:text-[var(--accent)]"
+          >
+            CV (PDF)
+          </a>
           <Link href="/projects/sa-health-plus/" className="transition-colors hover:text-[var(--accent)]">
             SA Health+
           </Link>

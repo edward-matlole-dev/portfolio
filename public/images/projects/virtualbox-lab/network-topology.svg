@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <pattern id="gv1" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e3348" stroke-width="0.8" opacity="0.45"/>
+    </pattern>
+    <linearGradient id="pfgrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="#07111b"/>
+  <rect width="1200" height="750" fill="url(#gv1)"/>
+
+  <text x="48" y="52" fill="#5eead4" font-size="12" font-family="monospace" font-weight="700">ORACLE VIRTUALBOX · ISOLATED MULTI-VM ETHICAL HACKING &amp; NETWORK LAB TOPOLOGY</text>
+  <text x="48" y="84" fill="#f8fafc" font-size="24" font-family="sans-serif" font-weight="800">Segmented Internal Subnets Routed Through pfSense Firewall</text>
+
+  <!-- Outer Sandbox Boundary -->
+  <rect x="44" y="108" width="1112" height="602" rx="20" fill="#0b1623" fill-opacity="0.85" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="8 6"/>
+  <text x="70" y="138" fill="#5eead4" font-size="11.5" font-family="monospace" font-weight="700">
+    SANDBOX CONTAINMENT BOUNDARY · INTERNAL NETWORK &amp; HOST-ONLY ADAPTERS (ZERO HOST LAN LEAKAGE)
+  </text>
+
+  <!-- Host Workstation -->
+  <rect x="380" y="158" width="440" height="76" rx="14" fill="#102234" stroke="#334155" stroke-width="1.4"/>
+  <text x="600" y="190" text-anchor="middle" fill="#f8fafc" font-size="16" font-family="sans-serif" font-weight="700">Host Machine · Oracle VirtualBox Hypervisor</text>
+  <text x="600" y="214" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="monospace">VM Snapshots · Clean Rollback · Strictly Isolated From Targets</text>
+
+  <!-- Connector Host -> pfSense -->
+  <line x1="600" y1="234" x2="600" y2="282" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <rect x="478" y="245" width="244" height="24" rx="6" fill="#07111b" stroke="#0369a1"/>
+  <text x="600" y="261" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-family="monospace">Host-Only Admin / Controlled Gateway</text>
+
+  <!-- pfSense Router / Firewall -->
+  <rect x="330" y="282" width="540" height="106" rx="16" fill="url(#pfgrad)"/>
+  <rect x="333" y="285" width="534" height="100" rx="14" fill="#0d2233" fill-opacity="0.82" stroke="#2dd4bf" stroke-width="1.4"/>
+  <text x="600" y="318" text-anchor="middle" fill="#ffffff" font-size="19" font-family="sans-serif" font-weight="800">pfSense Virtual Firewall &amp; Router</text>
+  <text x="600" y="344" text-anchor="middle" fill="#99f6e4" font-size="12" font-family="monospace">Inter-VLAN / Inter-Subnet Routing · Stateful Packet Filtering</text>
+  <text x="600" y="366" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="monospace">Zone Allow/Deny Policies · Firewall Log Inspection · CompTIA N10-009 Lab</text>
+
+  <!-- Subnet Branches -->
+  <path d="M 460 388 L 460 434 L 235 434 L 235 470" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M 600 388 L 600 470" fill="none" stroke="#14b8a6" stroke-width="2.5"/>
+  <path d="M 740 388 L 740 434 L 965 434 L 965 470" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+
+  <!-- Segment Pills -->
+  <rect x="130" y="420" width="210" height="26" rx="6" fill="#07111b" stroke="#38bdf8"/>
+  <text x="235" y="437" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="monospace" font-weight="700">Internal Net · Audit Subnet</text>
+
+  <rect x="488" y="420" width="224" height="26" rx="6" fill="#07111b" stroke="#14b8a6"/>
+  <text x="600" y="437" text-anchor="middle" fill="#5eead4" font-size="11" font-family="monospace" font-weight="700">Internal Net · Hardened Zone</text>
+
+  <rect x="850" y="420" width="230" height="26" rx="6" fill="#07111b" stroke="#f59e0b"/>
+  <text x="965" y="437" text-anchor="middle" fill="#fcd34d" font-size="11" font-family="monospace" font-weight="700">Internal Net · Vulnerable Zone</text>
+
+  <!-- VM 1: Kali Linux -->
+  <rect x="76" y="470" width="320" height="206" rx="16" fill="#102030" stroke="#38bdf8" stroke-width="1.6"/>
+  <rect x="96" y="490" width="144" height="24" rx="6" fill="#0369a1" fill-opacity="0.35"/>
+  <text x="168" y="506" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-family="monospace" font-weight="700">AUDITING STATION</text>
+  <text x="96" y="542" fill="#f8fafc" font-size="18" font-family="sans-serif" font-weight="800">Kali Linux</text>
+  <text x="96" y="570" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">• Nmap port &amp; service enumeration</text>
+  <text x="96" y="594" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">• Wireshark live packet capture</text>
+  <text x="96" y="618" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">• Vulnerability &amp; web app testing</text>
+  <text x="96" y="652" fill="#7dd3fc" font-size="11" font-family="monospace">Authorized sandbox traffic only</text>
+
+  <!-- VM 2: Hardened Ubuntu -->
+  <rect x="440" y="470" width="320" height="206" rx="16" fill="#102030" stroke="#14b8a6" stroke-width="1.6"/>
+  <rect x="460" y="490" width="150" height="24" rx="6" fill="#0f766e" fill-opacity="0.35"/>
+  <text x="535" y="506" text-anchor="middle" fill="#5eead4" font-size="10.5" font-family="monospace" font-weight="700">DEFENSIVE TARGET</text>
+  <text x="460" y="542" fill="#f8fafc" font-size="18" font-family="sans-serif" font-weight="800">Ubuntu Server / Host</text>
+  <text x="460" y="570" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">• SSH &amp; network service hardening</text>
+  <text x="460" y="594" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">• UFW / iptables rule validation</text>
+  <text x="460" y="618" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">• System &amp; auth log inspection</text>
+  <text x="460" y="652" fill="#5eead4" font-size="11" font-family="monospace">Baseline vs. hardened telemetry</text>
+
+  <!-- VM 3: Metasploitable & DVWA -->
+  <rect x="804" y="470" width="320" height="206" rx="16" fill="#102030" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="824" y="490" width="176" height="24" rx="6" fill="#b45309" fill-opacity="0.35"/>
+  <text x="912" y="506" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-family="monospace" font-weight="700">VULNERABLE PRACTICE</text>
+  <text x="824" y="542" fill="#f8fafc" font-size="18" font-family="sans-serif" font-weight="800">Metasploitable &amp; DVWA</text>
+  <text x="824" y="570" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">• Common service misconfigurations</text>
+  <text x="824" y="594" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">• OWASP Top 10: SQLi, XSS, Auth</text>
+  <text x="824" y="618" fill="#cbd5e1" font-size="12.5" font-family="sans-serif">• Remediation &amp; firewall checks</text>
+  <text x="824" y="652" fill="#fcd34d" font-size="11" font-family="monospace">Never exposed to external networks</text>
+</svg>

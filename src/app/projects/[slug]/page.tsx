@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArchitectureDiagram } from '@/components/ArchitectureDiagram'
+import { ScreenshotGallery } from '@/components/ScreenshotGallery'
+import { VirtualBoxTopologyDiagram } from '@/components/VirtualBoxTopologyDiagram'
+import { PROFILE } from '@/data/profile'
 import { getNextProject, getProjectBySlug, PROJECTS } from '@/data/projects'
 
 export function generateStaticParams() {
@@ -16,9 +19,34 @@ export async function generateMetadata({
   const { slug } = await params
   const project = getProjectBySlug(slug)
   if (!project) return { title: 'Project Not Found' }
+  const fullTitle = `${project.title} — Case Study`
+  const canonicalPath = `/projects/${project.slug}/`
   return {
-    title: `${project.title} — Case Study`,
+    title: fullTitle,
     description: project.summary,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: 'article',
+      url: canonicalPath,
+      title: `${fullTitle} · ${PROFILE.shortName}`,
+      description: project.summary,
+      images: [
+        {
+          url: '/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: `${project.title} — ${PROFILE.name} Portfolio`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${fullTitle} · ${PROFILE.shortName}`,
+      description: project.summary,
+      images: ['/og-image.png'],
+    },
   }
 }
 
@@ -139,10 +167,16 @@ export default async function ProjectCaseStudyPage({
           </div>
         </section>
 
-        {/* Visual Architecture Diagram for SA Health+ */}
+        {/* Visual Architecture / Topology Diagram */}
         {project.slug === 'sa-health-plus' ? (
           <section aria-label="Architecture diagram">
             <ArchitectureDiagram />
+          </section>
+        ) : null}
+
+        {project.slug === 'virtualbox-network-security-lab' ? (
+          <section aria-label="VirtualBox network topology diagram">
+            <VirtualBoxTopologyDiagram />
           </section>
         ) : null}
 
@@ -252,7 +286,7 @@ export default async function ProjectCaseStudyPage({
           </section>
         ) : null}
 
-        {/* Key Screens / Artefacts */}
+        {/* Key Screens / Artefacts with Click-to-Zoom Lightbox */}
         {project.screenshots.length > 0 ? (
           <section>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
@@ -261,20 +295,10 @@ export default async function ProjectCaseStudyPage({
             <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--text)]">
               Interface &amp; System Artefacts
             </h2>
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {project.screenshots.map((shot) => (
-                <div
-                  key={shot.title}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
-                >
-                  <span className="inline-block rounded-md bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent-text)]">
-                    {shot.placeholderTag}
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-[var(--text)]">{shot.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">{shot.caption}</p>
-                </div>
-              ))}
-            </div>
+            <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+              Click any preview card to open the full-resolution lightbox view (supports keyboard navigation).
+            </p>
+            <ScreenshotGallery screenshots={project.screenshots} />
           </section>
         ) : null}
 

@@ -21,9 +21,8 @@ export function ProjectsSection() {
               Systems, Applications &amp; Engineering Labs
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-              Backed by a typed project registry (<code className="font-mono text-xs">src/data/projects.ts</code>).
-              Flagship <strong>SA Health+</strong> is complete; two structured template slots are ready to expand with
-              upcoming database and networking lab write-ups.
+              Filter by domain to explore full-stack architecture, relational database systems, and isolated security
+              &amp; networking labs—each backed by a deep-dive technical case study.
             </p>
           </div>
 

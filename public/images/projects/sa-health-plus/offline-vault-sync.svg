@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <pattern id="g3" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e3348" stroke-width="0.8" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="#07111b"/>
+  <rect width="1200" height="750" fill="url(#g3)"/>
+
+  <!-- Window Frame -->
+  <rect x="36" y="28" width="1128" height="694" rx="18" fill="#0d1b2a" stroke="#243b53" stroke-width="1.5"/>
+  <rect x="36" y="28" width="1128" height="46" rx="18" fill="#102234"/>
+  <rect x="36" y="56" width="1128" height="18" fill="#102234"/>
+  <line x1="36" y1="74" x2="1164" y2="74" stroke="#1e3348"/>
+  <circle cx="66" cy="51" r="6" fill="#ef4444" opacity="0.85"/>
+  <circle cx="86" cy="51" r="6" fill="#f59e0b" opacity="0.85"/>
+  <circle cx="106" cy="51" r="6" fill="#22c55e" opacity="0.85"/>
+  <rect x="136" y="38" width="420" height="26" rx="6" fill="#07111b" stroke="#1e3348"/>
+  <text x="152" y="55" fill="#94a3b8" font-size="12" font-family="monospace">sa-health-plus · Staff Portal /portal/offline</text>
+  <rect x="832" y="39" width="152" height="24" rx="12" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b"/>
+  <text x="908" y="55" text-anchor="middle" fill="#fcd34d" font-size="11" font-family="monospace" font-weight="700">LOAD-SHEDDING SAFE</text>
+  <rect x="994" y="39" width="150" height="24" rx="12" fill="#0f766e" fill-opacity="0.25" stroke="#14b8a6"/>
+  <text x="1069" y="55" text-anchor="middle" fill="#5eead4" font-size="11" font-family="monospace" font-weight="700">ES256 · AES-256-GCM</text>
+
+  <!-- Title -->
+  <text x="68" y="110" fill="#5eead4" font-size="11" font-family="monospace" font-weight="700">CRYPTOGRAPHIC OFFLINE CONTINUITY (STAGES 1–6 · DEV-VERIFIED)</text>
+  <text x="68" y="136" fill="#f8fafc" font-size="22" font-family="sans-serif" font-weight="800">Encrypted IndexedDB Vault, 8-Hour ES256 Lease &amp; Senior Nurse Conflict Queue</text>
+
+  <!-- 4-Stage Horizontal Pipeline -->
+  <!-- Stage 1 -->
+  <rect x="68" y="164" width="245" height="178" rx="14" fill="#102030" stroke="#38bdf8" stroke-width="1.4"/>
+  <rect x="86" y="180" width="96" height="22" rx="6" fill="#0369a1" fill-opacity="0.3"/>
+  <text x="134" y="195" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-family="monospace" font-weight="700">1. ENROLL</text>
+  <text x="86" y="226" fill="#f8fafc" font-size="15" font-family="sans-serif" font-weight="700">ECDSA P-256 Keypair</text>
+  <text x="86" y="250" fill="#94a3b8" font-size="11.5" font-family="sans-serif">Non-extractable Web Crypto</text>
+  <text x="86" y="268" fill="#94a3b8" font-size="11.5" font-family="sans-serif">key bound to clinic device.</text>
+  <text x="86" y="298" fill="#7dd3fc" font-size="10.5" font-family="monospace">Public JWK + SHA-256</text>
+  <text x="86" y="316" fill="#64748b" font-size="10.5" font-family="monospace">authorized_offline_devices</text>
+
+  <path d="M 315 252 L 339 252" stroke="#14b8a6" stroke-width="2.5"/>
+  <polygon points="339,246 349,252 339,258" fill="#14b8a6"/>
+
+  <!-- Stage 2 -->
+  <rect x="351" y="164" width="245" height="178" rx="14" fill="#102030" stroke="#14b8a6" stroke-width="1.4"/>
+  <rect x="369" y="180" width="112" height="22" rx="6" fill="#0f766e" fill-opacity="0.35"/>
+  <text x="425" y="195" text-anchor="middle" fill="#5eead4" font-size="10.5" font-family="monospace" font-weight="700">2. 8H LEASE</text>
+  <text x="369" y="226" fill="#f8fafc" font-size="15" font-family="sans-serif" font-weight="700">Zero-PHI ES256 JWS</text>
+  <text x="369" y="250" fill="#94a3b8" font-size="11.5" font-family="sans-serif">Signed nonce challenge:</text>
+  <text x="369" y="270" fill="#5eead4" font-size="10" font-family="monospace">nonce|device|staff|clinic</text>
+  <text x="369" y="298" fill="#cbd5e1" font-size="10.5" font-family="monospace">issue-offline-lease</text>
+  <text x="369" y="316" fill="#64748b" font-size="10.5" font-family="monospace">Instant 401/403 revocation</text>
+
+  <path d="M 598 252 L 622 252" stroke="#14b8a6" stroke-width="2.5"/>
+  <polygon points="622,246 632,252 622,258" fill="#14b8a6"/>
+
+  <!-- Stage 3 -->
+  <rect x="634" y="164" width="245" height="178" rx="14" fill="#102030" stroke="#f59e0b" stroke-width="1.4"/>
+  <rect x="652" y="180" width="114" height="22" rx="6" fill="#b45309" fill-opacity="0.35"/>
+  <text x="709" y="195" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-family="monospace" font-weight="700">3. LOCAL VAULT</text>
+  <text x="652" y="226" fill="#f8fafc" font-size="15" font-family="sans-serif" font-weight="700">PBKDF2 + AES-GCM</text>
+  <text x="652" y="250" fill="#94a3b8" font-size="11.5" font-family="sans-serif">Per-user IndexedDB cipher</text>
+  <text x="652" y="268" fill="#94a3b8" font-size="11.5" font-family="sans-serif">600,000 PBKDF2-SHA256</text>
+  <text x="652" y="298" fill="#fcd34d" font-size="10.5" font-family="monospace">Idle auto-lock + wipe on</text>
+  <text x="652" y="316" fill="#64748b" font-size="10.5" font-family="monospace">End Shift / logout / switch</text>
+
+  <path d="M 881 252 L 905 252" stroke="#14b8a6" stroke-width="2.5"/>
+  <polygon points="905,246 915,252 905,258" fill="#14b8a6"/>
+
+  <!-- Stage 4 -->
+  <rect x="917" y="164" width="213" height="178" rx="14" fill="#102030" stroke="#14b8a6" stroke-width="1.4"/>
+  <rect x="935" y="180" width="116" height="22" rx="6" fill="#0f766e" fill-opacity="0.35"/>
+  <text x="993" y="195" text-anchor="middle" fill="#5eead4" font-size="10.5" font-family="monospace" font-weight="700">4. FIFO SYNC</text>
+  <text x="935" y="226" fill="#f8fafc" font-size="15" font-family="sans-serif" font-weight="700">HMAC + PN Review</text>
+  <text x="935" y="250" fill="#94a3b8" font-size="11.5" font-family="sans-serif">Deterministic FIFO queue</text>
+  <text x="935" y="268" fill="#94a3b8" font-size="11.5" font-family="sans-serif">with 48h age guard.</text>
+  <text x="935" y="298" fill="#5eead4" font-size="10.5" font-family="monospace">private.offline_hmac_keys</text>
+  <text x="935" y="316" fill="#64748b" font-size="10.5" font-family="monospace">Non-self PN conflict review</text>
+
+  <!-- Bottom Left: Offline Sync Telemetry Console -->
+  <rect x="68" y="366" width="590" height="320" rx="14" fill="#102030" stroke="#1e3348"/>
+  <text x="92" y="398" fill="#f8fafc" font-size="15" font-family="sans-serif" font-weight="700">Deterministic FIFO Outbox &amp; Scope Guard</text>
+  <text x="92" y="418" fill="#94a3b8" font-size="11.5" font-family="monospace">submit-offline-mutation · Server-verified digests &amp; clinic isolation</text>
+
+  <g font-family="monospace" font-size="11">
+    <rect x="92" y="438" width="542" height="50" rx="8" fill="#0b1623" stroke="#14b8a6"/>
+    <text x="110" y="459" fill="#5eead4" font-weight="700">ALLOWED OFFLINE · Encounter Steps 1–4 + 116 e-TIC</text>
+    <text x="110" y="478" fill="#94a3b8">Vitals, clinical checklists &amp; statutory tallies queued AES-GCM encrypted</text>
+
+    <rect x="92" y="500" width="542" height="50" rx="8" fill="#0b1623" stroke="#38bdf8"/>
+    <text x="110" y="521" fill="#7dd3fc" font-weight="700">ALLOWED OFFLINE · Reception Queue Check-Ins</text>
+    <text x="110" y="540" fill="#94a3b8">Staged patient arrivals reconciled in FIFO sequence on reconnect</text>
+
+    <rect x="92" y="562" width="542" height="50" rx="8" fill="#1f1218" stroke="#f43f5e" stroke-opacity="0.7"/>
+    <text x="110" y="583" fill="#fda4af" font-weight="700">ONLINE-ONLY BY DESIGN · Dispensing &amp; Appointments</text>
+    <text x="110" y="602" fill="#fecdd3">Prevents unsafe offline prescription conflicts &amp; double-booked slots</text>
+  </g>
+  <text x="92" y="652" fill="#64748b" font-size="11" font-family="monospace">Zero plaintext PHI persisted in localStorage or unencrypted IndexedDB</text>
+
+  <!-- Bottom Right: Conflict Review & Revocation -->
+  <rect x="680" y="366" width="450" height="320" rx="14" fill="#102030" stroke="#1e3348"/>
+  <text x="704" y="398" fill="#f8fafc" font-size="15" font-family="sans-serif" font-weight="700">Senior Nurse (PN) Peer Conflict Queue</text>
+  <text x="704" y="418" fill="#94a3b8" font-size="11.5" font-family="monospace">offline_sync_conflicts · Zero Admin SELECT access</text>
+
+  <rect x="704" y="438" width="402" height="108" rx="10" fill="#0b1623" stroke="#f59e0b" stroke-opacity="0.7"/>
+  <text x="722" y="462" fill="#fcd34d" font-size="11.5" font-family="monospace" font-weight="700">PEER REVIEW INVARIANT</text>
+  <text x="722" y="486" fill="#f8fafc" font-size="12.5" font-family="sans-serif">
+    Stale or conflicting offline encounters route to a
+  </text>
+  <text x="722" y="505" fill="#f8fafc" font-size="12.5" font-family="sans-serif">
+    Senior Nurse (PN) other than the submitting clinician
+  </text>
+  <text x="722" y="528" fill="#94a3b8" font-size="11" font-family="monospace">Non-self approval enforced directly in PostgreSQL</text>
+
+  <rect x="704" y="562" width="402" height="98" rx="10" fill="#0f766e" fill-opacity="0.18" stroke="#14b8a6"/>
+  <text x="722" y="586" fill="#5eead4" font-size="11.5" font-family="monospace" font-weight="700">IMMEDIATE REVOCATION TRIGGERS</text>
+  <text x="722" y="608" fill="#e2e8f0" font-size="12" font-family="sans-serif">• Staff deactivation or password/credential reset</text>
+  <text x="722" y="628" fill="#e2e8f0" font-size="12" font-family="sans-serif">• Role / clinic reassignment or clinic deactivation</text>
+  <text x="722" y="648" fill="#99f6e4" font-size="11" font-family="monospace">Revokes active sessions + 8h ES256 leases immediately</text>
+</svg>

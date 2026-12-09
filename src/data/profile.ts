@@ -30,6 +30,8 @@ export const PROFILE = {
   githubUrl: 'https://github.com/edward-matlole-dev',
   githubHandle: '@edward-matlole-dev',
   linkedinUrl: 'https://www.linkedin.com/in/rabopape-matlole-edward-85524b358',
+  cvUrl: '/Matlole_Edward_Rabopape_CV.pdf',
+  cvFilename: 'Matlole_Edward_Rabopape_CV.pdf',
   heroStats: [
     { value: '37 / 37', label: 'RLS-Hardened Tables in Production Schema' },
     { value: '81%', label: 'Cyber Security Mark (Highest BSc IT Module)' },
