@@ -6,7 +6,6 @@ import { PROFILE } from '@/data/profile'
 import { useTheme } from './ThemeProvider'
 
 const NAV_LINKS = [
-  { label: 'Flagship', href: '/#flagship' },
   { label: 'Work', href: '/#projects' },
   { label: 'Capabilities', href: '/#competencies' },
   { label: 'Background', href: '/#background' },
@@ -70,7 +69,7 @@ export function Navbar() {
 
           <Link
             href="/projects/sa-health-plus/"
-            className="group hidden items-center gap-1.5 rounded-md bg-[var(--text)] px-3 py-1.5 font-mono text-[11.5px] font-medium text-[var(--bg)] transition-colors duration-200 hover:bg-[var(--accent)] hover:text-white sm:inline-flex"
+            className="group hidden items-center gap-1.5 rounded-md bg-[var(--text)] px-3 py-1.5 font-mono text-[11.5px] font-medium text-[var(--bg)] transition-colors duration-200 ease-out hover:bg-[var(--accent)] hover:text-white sm:inline-flex dark:hover:text-[#0c0d0f]"
           >
             <span>SA Health+</span>
             <span

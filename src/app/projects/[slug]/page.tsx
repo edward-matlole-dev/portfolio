@@ -64,13 +64,8 @@ export default async function ProjectCaseStudyPage({
   return (
     <main className="pb-24">
       {/* Editorial Header */}
-      <section className="relative overflow-hidden border-b border-[var(--border)]">
-        <div
-          aria-hidden="true"
-          className="bg-hero-dots pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]"
-        />
-
-        <div className="relative mx-auto max-w-5xl px-5 pt-14 pb-14 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8">
+      <section className="border-b border-[var(--border)]">
+        <div className="mx-auto max-w-5xl px-5 pt-16 pb-14 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8">
           <nav
             aria-label="Breadcrumb"
             className="mb-8 flex items-center gap-2 font-mono text-xs text-[var(--text-subtle)]"
@@ -118,7 +113,7 @@ export default async function ProjectCaseStudyPage({
                   rel={link.external ? 'noopener noreferrer' : undefined}
                   className={
                     idx === 0
-                      ? 'group inline-flex items-center gap-2 rounded-lg bg-[var(--text)] px-4 py-2.5 text-sm font-semibold text-[var(--bg)] transition-colors duration-200 hover:bg-[var(--accent)] hover:text-white'
+                      ? 'group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200 ease-out hover:bg-[var(--accent-hover)] dark:text-[#0c0d0f]'
                       : 'group inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-colors duration-200 hover:border-[var(--text-subtle)] hover:bg-[var(--surface-subtle)]'
                   }
                 >
@@ -198,7 +193,7 @@ export default async function ProjectCaseStudyPage({
                 href={project.interactiveDemo.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[var(--accent-hover)]"
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 ease-out hover:bg-[var(--accent-hover)] dark:text-[#0c0d0f]"
               >
                 <span>Open Full-Screen Demo</span>
                 <span
