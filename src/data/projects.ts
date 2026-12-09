@@ -16,6 +16,7 @@ export type ProjectCategory =
 export type ProjectStatus =
   | 'Production-Grade Capstone'
   | 'Completed Desktop System'
+  | 'Completed Android App'
   | 'Active Lab'
   | 'Template · Expanding Soon'
 
@@ -277,50 +278,201 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'pharmacy-inventory-system',
-    title: 'Pharmacy Inventory Management System (PIMS)',
-    tagline: 'Relational Stock Control, Expiry Tracking & Dispensing Audit (Java & MySQL)',
+    title: 'HealthFirst Pharmacy Inventory Management System (PIMS)',
+    tagline: 'Role-Based Pharmacy Inventory, Point of Sale & Reporting Suite (Java Swing, FlatLaf & MySQL)',
     status: 'Completed Desktop System',
-    period: 'BSc IT · Java & MySQL',
-    role: 'Lead Developer · Database & Application Design',
+    period: '2026 · Programming 732 (Java & MySQL)',
+    role: 'Solo Developer · Database, Desktop GUI & Packaging',
     category: 'Database & Backend',
     featured: false,
     isTemplate: false,
     summary:
-      'A standalone Java desktop inventory management system built in NetBeans and backed by a normalized MySQL database (pims_db) via JDBC—delivering role-aware operator authentication, batch expiry monitoring, low-stock alerts, supplier procurement records, dispensing logs, and portable runnable JAR packaging.',
+      'A standalone Java 17 Swing + FlatLaf desktop inventory and Point-of-Sale application backed by a 5-table relational MySQL 8.0 database (pims_db) via JDBC—delivering separate Admin and Cashier dashboards, atomic checkout transactions, printable receipts, and 4 live operational reports (Sales, Item-Wise, Low Stock, and 30-Day Expiry). Delivered as a local Windows executable bundle (not hosted on GitHub).',
     problem:
-      'Small dispensaries and stockrooms that rely on manual stock books or disconnected spreadsheets struggle to track batch-level expiry dates, catch low-stock thresholds before stockouts occur, reconcile supplier deliveries, and maintain a reliable dispensing audit trail across multiple staff members.',
+      'Pharmacies managing medicine inventory, supplier relationships, counter sales, and stock expiry manually face frequent stock discrepancies, missed reorder levels, expired stock sitting on shelves, and inconsistent sales tallies when multiple cashiers operate concurrently.',
     solution:
-      'Engineered a structured Java desktop application in NetBeans paired with a normalized relational MySQL schema (pims_db, modelled and administered in MySQL Workbench) over JDBC. The system enforces role-aware access, monitors medication stock and batch expiry dates with low-stock alerts, tracks supplier procurement and prescription dispensing logs, generates inventory reports, and compiles into a standalone runnable JAR for straightforward desktop deployment.',
+      'Built a clean Java 17 Swing desktop system styled with FlatLaf and connected over JDBC (configured via resources/db.properties) to a normalized 5-table MySQL 8.0 schema (pims_db: users, suppliers, medicines, sales, sale_items). Separate Admin and Cashier modules enforce role boundaries, checkout executes as a single atomic SQL transaction with automatic rollback on insufficient stock, and four built-in reports surface date-filtered revenue, item-wise sales, low-stock alerts, and medicines expiring within 30 days.',
     architectureHighlights: [
-      'Relational MySQL schema (pims_db) modelled in MySQL Workbench with normalized tables and foreign-key constraints across medications, stock batches, suppliers, procurement records, dispensing logs, and operator accounts.',
-      'Layered Java OOP desktop architecture built in NetBeans separating UI forms, business validation rules, and JDBC data-access logic.',
-      'Dedicated batch expiry monitoring and low-stock threshold alerts supporting First-Expired, First-Out (FEFO) stock visibility and proactive restocking.',
-      'End-to-end procurement and prescription dispensing workflows feeding structured inventory summary reports.',
-      'Packaged as a self-contained runnable JAR archive so the client can be distributed and launched cleanly on desktop workstations with a Java runtime and MySQL connection.',
+      'Normalized 5-table MySQL 8.0 schema (pims_db): users, suppliers, medicines, sales, and sale_items with foreign-key referential integrity (ON DELETE CASCADE on sale_items -> sales, ON DELETE SET NULL on medicines -> suppliers and sales -> users).',
+      'Administrator Dashboard: full CRUD across Manage Medicines, Manage Suppliers, and Manage Users (Admin/Cashier roles), plus 4 tabbed Reports (Sales Report with date range & total revenue, Item-Wise Report, Low Stock Report, and 30-Day Expiry Report).',
+      'Cashier Dashboard: live medicine search, interactive Point of Sale (POS) cart with running ZAR total, read-only Stock Check tab, and automatic Bill / Receipt dialog generated on every completed sale.',
+      'Atomic checkout transaction: inserts the sales header, records each sale_items line with price_at_sale, and deducts medicines.quantity_in_stock inside a single JDBC transaction—rolling back completely if stock is insufficient or any write fails.',
+      'Java 17 Swing UI styled with the FlatLaf look-and-feel library and packaged with an embedded Windows launcher (edward-matlole_pims.exe) plus externalized db.properties configuration.',
     ],
     securityControls: [
-      'Role-aware operator authentication gating administrative inventory and user actions from routine dispensing operations.',
-      'Parameterized JDBC PreparedStatement queries across data-access operations to prevent SQL injection.',
-      'Database-level foreign-key integrity and transactional stock deductions preventing orphaned dispensing records or inconsistent negative balances.',
-      'Structured prescription/dispensing logging creating an auditable record of stock deductions and supplier replenishments.',
+      'Role-based login routing separating System Administrator (CRUD & revenue/inventory reporting) from Front Counter Cashier (POS checkout & read-only stock checks).',
+      'Parameterized JDBC PreparedStatement queries across authentication, inventory CRUD, POS checkout, and report filters to prevent SQL injection.',
+      'Atomic SQL checkout transactions preventing partial sales writes or negative stock quantities on failed/concurrent checkouts.',
+      'Dedicated SHA-256 hashing utility (PasswordUtil.java) implemented in source as a documented security upgrade path while retaining plain-text sample seed credentials required by the assignment test specification.',
     ],
     techStack: [
-      'Java',
-      'NetBeans IDE',
-      'MySQL (pims_db)',
+      'Java 17',
+      'Java Swing',
+      'FlatLaf UI',
+      'MySQL 8.0 (pims_db)',
       'JDBC',
       'MySQL Workbench',
-      'Runnable JAR Packaging',
-      'SQL Schema Design',
-      'OOP',
+      'NetBeans IDE',
+      'Windows Executable Packaging',
     ],
     metrics: [
-      { value: 'Java + MySQL', label: 'Core Desktop Stack', detail: 'NetBeans · JDBC · MySQL Workbench' },
-      { value: 'pims_db', label: 'Relational Schema', detail: 'Normalized FK-enforced tables' },
-      { value: '6 Modules', label: 'Operational Coverage', detail: 'Auth · Stock · Expiry · Suppliers · Dispensing · Reports' },
-      { value: 'FEFO', label: 'Expiry Awareness', detail: 'Batch expiry & low-stock alerts' },
-      { value: 'JDBC', label: 'SQL Hardening', detail: 'Parameterized PreparedStatement queries' },
-      { value: 'JAR', label: 'Portable Packaging', detail: 'Standalone runnable desktop archive' },
+      { value: '5 Tables', label: 'MySQL Schema (pims_db)', detail: 'users · suppliers · medicines · sales · sale_items' },
+      { value: '2 Roles', label: 'Role-Based Dashboards', detail: 'Admin CRUD/Reports + Cashier POS' },
+      { value: '4 Reports', label: 'Live SQL Reporting', detail: 'Sales · Item-Wise · Low Stock · 30d Expiry' },
+      { value: 'Atomic', label: 'Checkout Transactions', detail: 'Sale + items + stock deduction or full rollback' },
+      { value: 'Java 17', label: 'Desktop GUI Stack', detail: 'Swing + FlatLaf + JDBC' },
+      { value: '.exe', label: 'Standalone Delivery', detail: 'Packaged desktop build · Local archive' },
+    ],
+    links: [],
+    screenshots: [
+      {
+        title: 'Admin Dashboard — Manage Medicines CRUD & Inventory Table',
+        caption:
+          'Original PIMS Admin screen showing full medicine creation/editing/deletion (Name, Company, Type, Price in ZAR, Stock Qty, Reorder Level, Expiry Date, Supplier) backed live by pims_db.',
+        src: '/images/projects/pims/manage-medicines.png',
+        placeholderTag: 'Admin Module · Manage Medicines',
+      },
+      {
+        title: 'Cashier Dashboard — Point of Sale Search, Cart & Atomic Checkout',
+        caption:
+          'Original Cashier POS interface with live medicine lookup, quantity spinner, active cart table (Disprin 300mg + Panado 500mg = R345.00), and single-transaction checkout.',
+        src: '/images/projects/pims/cashier-pos-cart.png',
+        placeholderTag: 'Cashier Module · Point of Sale',
+      },
+      {
+        title: 'Admin Reports — Date-Filtered Sales Report & Revenue Rollup',
+        caption:
+          'Original Sales Report tab querying historical sales by date range with cashier attribution and computed total revenue (R1,976.70).',
+        src: '/images/projects/pims/sales-report.png',
+        placeholderTag: 'Reports · Sales & Revenue',
+      },
+      {
+        title: 'Admin Reports — 30-Day Medicine Expiry Monitor',
+        caption:
+          'Original Expiry Report flagging medicines expiring within 30 days alongside stock on hand and supplier details for proactive clearance or returns.',
+        src: '/images/projects/pims/expiry-report.png',
+        placeholderTag: 'Reports · 30-Day Expiry',
+      },
+      {
+        title: 'Admin Reports — Low Stock Reorder Alert View',
+        caption:
+          'Original Low Stock Report surfacing medicines whose quantity_in_stock has dropped below their configured reorder_level alongside their assigned supplier.',
+        src: '/images/projects/pims/low-stock-report.png',
+        placeholderTag: 'Reports · Low Stock',
+      },
+      {
+        title: 'Role-Based Login Window & Automated Sale Receipt',
+        caption:
+          'Original PIMS login dialog routing Admin vs. Cashier accounts alongside the printable Bill / Receipt window generated immediately after atomic POS checkout (Sale ID #5).',
+        src: '/images/projects/pims/login-and-receipt.png',
+        placeholderTag: 'Auth & POS · Login + Receipt',
+      },
+    ],
+    caseStudySections: [
+      {
+        id: 'pims-relational-schema',
+        eyebrow: 'Database Design (pims_db)',
+        title: '5-Table Normalized MySQL Schema with Foreign-Key Integrity',
+        summary:
+          'Created via a reproducible database.sql initialization script in MySQL 8.0 to cleanly separate staff accounts, suppliers, medicine inventory, sales headers, and itemized sale lines.',
+        bullets: [
+          'Enforces ENUM(\'Admin\', \'Cashier\') role constraints on users and unique usernames at the database engine level.',
+          'Captures price_at_sale inside sale_items so future medicine price updates never corrupt historical revenue reports.',
+          'Uses ON DELETE CASCADE on sale_items -> sales and ON DELETE SET NULL on medicines -> suppliers and sales -> users to preserve audit history without orphaned foreign keys.',
+        ],
+      },
+      {
+        id: 'pims-atomic-pos',
+        eyebrow: 'Transactional Integrity',
+        title: 'Atomic Cashier Checkout & Live Operational Reports',
+        summary:
+          'Ensures counter sales and inventory deductions stay strictly consistent while powering four instant SQL reports for pharmacy management.',
+        bullets: [
+          'Cashier POS checkout runs inside a single JDBC transaction: inserting the sale row, all sale_items rows, and decrementing quantity_in_stock either commit together or roll back cleanly on insufficient stock.',
+          'Admin Reports provide date-filtered Sales Reports, Item-Wise quantity/revenue breakdowns, Low Stock reorder views, and 30-Day Expiry alerts.',
+          'Generates a formatted printable receipt window (Sale ID, timestamp, cashier name, itemized quantities, and ZAR total) immediately after commit.',
+        ],
+      },
+      {
+        id: 'pims-security-packaging',
+        eyebrow: 'Desktop Delivery & Security Notes',
+        title: 'FlatLaf Swing Packaging & Documented Password Hashing Upgrade Path',
+        summary:
+          'Delivered as a self-contained local Windows executable with externalized database credentials and transparent security documentation.',
+        bullets: [
+          'Styled with FlatLaf over Java 17 Swing and packaged via resources/db.properties so operators can configure MySQL credentials without recompiling.',
+          'Implemented PasswordUtil.java (SHA-256 hashing) in source as a ready security upgrade while preserving plain-text sample credentials strictly to match the academic assignment’s automated grading spec.',
+        ],
+      },
+    ],
+    tradeOffs: [
+      {
+        decision: 'Explicit JDBC transactions & PreparedStatement over Hibernate ORM',
+        alternative: 'Full JPA/Hibernate ORM stack',
+        rationale:
+          'Direct JDBC keeps atomic checkout rollback behavior explicit, lightweight, and directly traceable against database.sql in MySQL Workbench.',
+      },
+      {
+        decision: 'Java Swing + FlatLaf desktop bundle over web hosting',
+        alternative: 'Hosted browser application requiring continuous network uptime',
+        rationale:
+          'Fits local counter workstation operation with instant startup, local MySQL connectivity, and zero cloud dependency.',
+      },
+      {
+        decision: 'Preserving price_at_sale snapshot in sale_items',
+        alternative: 'Joining live medicines.price during Sales Reports',
+        rationale:
+          'Guarantees historical Sales and Item-Wise revenue reports remain financially accurate even after supplier price changes.',
+      },
+    ],
+  },
+  {
+    slug: 'smart-pantry-manager',
+    title: 'Smart Pantry Manager',
+    tagline: 'Offline Java Android Pantry Inventory & Strict Recipe Matching App (SQLite · Material 3)',
+    status: 'Completed Android App',
+    period: '2026 · Mobile App Development (Android / Java)',
+    role: 'Solo Android Developer (BSc IT Mobile App Development)',
+    category: 'Full-Stack & Systems',
+    featured: false,
+    isTemplate: false,
+    summary:
+      'An offline-first Java Android application backed by local SQLite persistence (smart_pantry.db) and Material 3 Day/Night styling that reduces household food waste through strict recipe matching—separating 100% "Ready to make" recipes from "Almost there" recipes missing exactly one ingredient, verified by 27 local JVM unit tests.',
+    problem:
+      'Households frequently discard expiring groceries or over-buy ingredients because recipe apps either require internet accounts or blur complete and incomplete matches—surfacing recipes that still require a trip to the store.',
+    solution:
+      'Engineered a self-contained Java Android app (API 24+ minimum SDK) with a 3-table SQLite database (pantry_items, recipes, recipe_ingredients) seeded with 18 starter recipes. RecipeMatcher normalizes ingredient names and converts compatible mass/volume units before separating strictly matched "Ready to make" recipes from "Almost there" recipes missing exactly one requirement, paired with live search, expiry highlighting, Snackbar Undo deletion, and Material 3 Light/Dark themes.',
+    architectureHighlights: [
+      'Offline-first 3-table SQLite schema (smart_pantry.db via SQLiteOpenHelper): pantry_items, recipes, and recipe_ingredients with FOREIGN KEY(recipe_id) REFERENCES recipes(id), cleanly accessed through PantryDao and RecipeDao.',
+      'Strict RecipeMatcher engine: aggregates duplicate pantry rows, normalizes case/whitespace and common singular/plural forms, converts compatible mass/volume units (kg/g, l/ml, tsp/tbsp/cup) without matching incompatible dimensions, and splits results into "Ready to make" vs. "Almost there" (missing exactly 1 item).',
+      'Clean Android Activity architecture using explicit Intents across MainActivity, AddEditItemActivity (input validation + date picker), SuggestedRecipesActivity (dual RecyclerView adapters), RecipeDetailActivity (live pantry check), and SettingsActivity.',
+      'Date-only ExpiryUtils built on java.util.Calendar for full Android API 24 compatibility—flagging expired, today, tomorrow, and within-3-days items without relying on java.time or elapsed-millisecond drift.',
+      'Material 3 Day/Night styling following device theme, persisted expiry-highlight toggle in SharedPreferences, and Snackbar Undo restoring deleted pantry items.',
+    ],
+    securityControls: [
+      'Strict client-side form validation in AddEditItemActivity before storage—rejecting blank names, non-numeric/NaN/Infinity/non-positive quantities, and invalid yyyy-MM-dd dates.',
+      'DAO abstraction (PantryDao, RecipeDao) using parameterized SQLite operations separated from Activity UI code.',
+      '100% local on-device storage with zero unnecessary permissions, GPS tracking, or third-party cloud accounts.',
+      '27 automated local JVM unit tests (24 RecipeMatcherTest + 2 ExpiryUtilsTest + 1 baseline) guarding strict matching, unit conversion, and expiry boundary correctness.',
+    ],
+    techStack: [
+      'Java (Android)',
+      'Android SDK (API 24+)',
+      'SQLite (SQLiteOpenHelper)',
+      'DAO Pattern',
+      'Material 3 (Light / Dark)',
+      'RecyclerView',
+      'SharedPreferences',
+      'JUnit (27 Unit Tests)',
+      'Gradle',
+    ],
+    metrics: [
+      { value: '27 Tests', label: 'Local JVM Unit Suite', detail: '24 RecipeMatcher + 2 ExpiryUtils + 1 unit' },
+      { value: '18 Recipes', label: 'Seeded Starter Catalog', detail: 'Strict Ready vs. Almost There matching' },
+      { value: '3 Tables', label: 'Local SQLite Schema', detail: 'pantry_items · recipes · recipe_ingredients' },
+      { value: 'API 24+', label: 'Android Compatibility', detail: 'Calendar-based date-only expiry logic' },
+      { value: '100%', label: 'Offline Persistence', detail: 'Zero server, GPS, or account dependency' },
+      { value: 'Material 3', label: 'Day / Night UI', detail: 'Light & Dark themes + Snackbar Undo' },
     ],
     links: [
       {
@@ -331,75 +483,89 @@ export const PROJECTS: readonly Project[] = [
     ],
     screenshots: [
       {
-        title: 'pims_db Relational Schema & JDBC Data-Access Architecture',
+        title: 'Pantry Inventory — Empty State, Expiring Soon Filter & Dark Theme',
         caption:
-          'Architectural overview showing how NetBeans Java desktop modules communicate through a parameterized JDBC DAO layer into the normalized MySQL pims_db schema and build into a standalone runnable JAR.',
-        src: '/images/projects/pims/pims-schema-architecture.svg',
-        placeholderTag: 'Architecture · Java + MySQL (pims_db)',
+          'Original Android screenshots showing the calm empty state, populated pantry filtered to "Expiring soon" (with red use-soon dates), and Material 3 Dark Theme support.',
+        src: '/images/projects/smart-pantry-manager/pantry-inventory-and-expiry.png',
+        placeholderTag: 'MainActivity · Pantry & Expiry Filter',
       },
       {
-        title: 'Medication Stock, Batch Expiry & Low-Stock Alert View',
+        title: 'Strict Recipe Suggestions & Recipe Detail Pantry Check',
         caption:
-          'Conceptual desktop interface preview illustrating role-aware navigation, FEFO batch expiry monitoring, low-stock threshold alerts, supplier procurement records, and dispensing audit logging.',
-        src: '/images/projects/pims/pims-inventory-alerts.svg',
-        placeholderTag: 'Desktop UI · Stock & Expiry Control',
+          'Original SuggestedRecipesActivity separating 100% "Ready to make" recipes from "Almost there" recipes missing 1 item, alongside RecipeDetailActivity for Egg Fried Rice (Ready) and Cheese Omelette (Still needed: cheese).',
+        src: '/images/projects/smart-pantry-manager/suggested-recipes-strict-match.png',
+        placeholderTag: 'RecipeMatcher · Ready vs. Almost There',
+      },
+      {
+        title: 'Add Ingredient Form & Input Validation Before Storage',
+        caption:
+          'Original AddEditItemActivity demonstrating inline required-field validation, unit dropdown selector, and optional yyyy-MM-dd expiry date input.',
+        src: '/images/projects/smart-pantry-manager/add-ingredient-validation.png',
+        placeholderTag: 'AddEditItemActivity · Validation',
+      },
+      {
+        title: 'Smart Alerts Settings & Material 3 Night Mode',
+        caption:
+          'Original SettingsActivity persisting the 3-day expiring-soon highlight switch via SharedPreferences paired with full Material 3 Dark Theme rendering.',
+        src: '/images/projects/smart-pantry-manager/settings-and-dark-theme.png',
+        placeholderTag: 'SettingsActivity · SharedPreferences & Dark Mode',
       },
     ],
     caseStudySections: [
       {
-        id: 'pims-relational-schema',
-        eyebrow: 'Database Engineering',
-        title: 'Normalized MySQL Schema (pims_db) & Referential Integrity',
+        id: 'spm-strict-matching',
+        eyebrow: 'Core Matching Engine (RecipeMatcher)',
+        title: 'Strict Ready-to-Cook Filtering vs. Isolated "Almost There" List',
         summary:
-          'Designed in MySQL Workbench to keep medication definitions, batch quantities, supplier deliveries, and dispensing events cleanly decoupled yet strictly linked by foreign keys.',
+          'Solves noisy recipe suggestions by normalizing ingredient names and units before evaluating every required quantity strictly.',
         bullets: [
-          'Separates master medication catalog records from individual batch rows so multiple expiry dates and unit lots for the same medicine are tracked accurately without overwriting stock history.',
-          'Connects supplier and procurement records directly to inbound stock movements, simplifying stock-take reconciliation and supplier traceability.',
-          'Enforces primary/foreign keys and data types inside MySQL rather than relying solely on client-side form checks.',
+          'Aggregates duplicate pantry rows and duplicate recipe requirements using case-insensitive normalization, simple singularization (e.g., "eggs" <-> "egg"), and supported aliases.',
+          'Converts compatible mass and volume units (kg/g, l/ml, tsp/tbsp/cup) to a base unit while refusing to cross-match incompatible dimensions.',
+          'getSuggestedRecipes() includes a recipe only when every requirement is satisfied; getAlmostThereRecipes() isolates recipes with missingCount == 1 into a separate RecyclerView section.',
         ],
       },
       {
-        id: 'pims-stock-dispensing',
-        eyebrow: 'Operational Workflows',
-        title: 'Expiry Monitoring, Low-Stock Alerts & Dispensing Audit Trail',
+        id: 'spm-sqlite-dao',
+        eyebrow: 'Offline Persistence',
+        title: 'Local SQLite (smart_pantry.db) with Clean DAO Separation',
         summary:
-          'Covers the full stock lifecycle from supplier intake to patient dispensing while surfacing perishable and low-stock risks early.',
+          'Keeps pantry inventory and the 18-recipe catalog fast, structured, and completely functional offline without external APIs.',
         bullets: [
-          'Role-aware authentication controls access to inventory configuration, supplier intake, dispensing, and reporting views.',
-          'Expiry monitoring highlights approaching batch expirations alongside low-stock alerts so operators prioritize near-expiry batches and reorder before stockouts.',
-          'Prescription and dispensing logging records stock deductions alongside reporting views for periodic stock audits.',
+          'PantryDatabaseHelper manages schema creation across pantry_items, recipes, and recipe_ingredients (with foreign-key linkage) and seeds 18 starter recipes on first launch.',
+          'PantryDao and RecipeDao encapsulate all SQLite CRUD and relational joins cleanly away from Android Activity lifecycle code.',
+          'Deletion supports immediate Snackbar Undo restoration, and AddEditItemActivity returns results to reload pantry and recipe matches deterministically on resume.',
         ],
       },
       {
-        id: 'pims-netbeans-packaging',
-        eyebrow: 'Application Delivery',
-        title: 'NetBeans Layered Architecture, JDBC Layer & Runnable JAR',
+        id: 'spm-api24-expiry',
+        eyebrow: 'Compatibility & Testing',
+        title: 'API 24 Date-Only Expiry Logic & 27 Automated JVM Unit Tests',
         summary:
-          'Structured for maintainability in NetBeans and straightforward desktop deployment without requiring heavy application servers.',
+          'Verified core business logic locally with Gradle JUnit tests and ensured date handling works accurately down to Android 7.0 (API 24).',
         bullets: [
-          'Encapsulates MySQL JDBC connectivity and PreparedStatement SQL commands cleanly outside UI event handlers to reduce duplication and eliminate string-concatenated SQL.',
-          'Compiles and bundles into a standalone runnable JAR file for predictable execution across desktop environments connected to MySQL.',
+          'ExpiryUtils parses yyyy-MM-dd strictly and compares calendar-day boundaries using java.util.Calendar rather than java.time or elapsed milliseconds, avoiding timezone/DST edge bugs on API 24 devices.',
+          '27 unit tests (24 RecipeMatcherTest + 2 ExpiryUtilsTest + 1 baseline) run via ./gradlew testDebugUnitTest covering strict inclusion/exclusion, short quantities, pluralization, unit conversion, and one-missing-item rules.',
         ],
       },
     ],
     tradeOffs: [
       {
-        decision: 'Parameterized JDBC DAO layer over heavy ORM frameworks (e.g. Hibernate)',
-        alternative: 'Full JPA/Hibernate ORM stack with automatic schema generation',
+        decision: 'SQLiteOpenHelper + lightweight DAOs over Room / cloud backend',
+        alternative: 'Cloud-synced Firebase database or full Room annotation stack',
         rationale:
-          'Direct JDBC with PreparedStatement keeps SQL transparent, lightweight, easy to inspect alongside MySQL Workbench, and fast to package in a standalone runnable JAR.',
+          'Delivers zero-latency offline persistence with transparent SQL queries, zero account/network friction, and direct alignment with Android SQLite fundamentals.',
       },
       {
-        decision: 'Normalized relational MySQL (pims_db) over flat-file or embedded storage',
-        alternative: 'CSV/JSON local files or single-file desktop storage',
+        decision: 'Separate "Almost There" adapter instead of ranked partial matches',
+        alternative: 'Single blended recipe list sorted by percentage match',
         rationale:
-          'Enables foreign-key referential integrity, multi-table reporting queries across batches/suppliers/dispensing logs, and transactional updates that prevent stock drift.',
+          'Guarantees users never start cooking a "Ready" recipe only to discover a missing ingredient halfway through.',
       },
       {
-        decision: 'Standalone runnable JAR desktop client over cloud-only web deployment',
-        alternative: 'Hosted multi-tier web application requiring continuous internet access',
+        decision: 'Calendar-based date-only expiry comparison over java.time / timestamps',
+        alternative: 'java.time.LocalDate or raw millisecond subtraction',
         rationale:
-          'Matches local dispensary workstation workflows where predictable desktop startup and local/LAN MySQL connectivity eliminate hosting overhead.',
+          'Preserves clean API 24 compatibility without desugaring overhead while avoiding off-by-one hour/DST calendar bugs.',
       },
     ],
   },

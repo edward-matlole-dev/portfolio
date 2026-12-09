@@ -5,8 +5,9 @@ A fast, zero-server static-export **Next.js 16 + React 19 + TypeScript + Tailwin
 ## Included Case Studies
 
 1. **SA Health+** (`/projects/sa-health-plus/`) — Flagship offline-first South African primary health care platform (Next.js 16 Staff Portal + 5-language Expo SDK 58 Patient App + PostgreSQL 17 with 68 migrations, 37/37 RLS tables, 11 Deno Edge Functions, ES256/AES-256-GCM offline vault, POPIA blind-token transfers, and 14/14 automated live-DB test suites).
-2. **Pharmacy Inventory Management System (PIMS)** (`/projects/pharmacy-inventory-system/`) — Standalone Java desktop application (NetBeans, runnable JAR) backed by a normalized MySQL (`pims_db`) schema over parameterized JDBC queries.
-3. **VirtualBox Ethical Hacking & Network Lab** (`/projects/virtualbox-network-security-lab/`) — Isolated Oracle VirtualBox multi-VM topology routed via pfSense with Kali Linux, hardened Ubuntu, and Metasploitable / DVWA targets aligned with CompTIA A+ & Network+ (N10-009).
+2. **HealthFirst Pharmacy Inventory Management System (PIMS)** (`/projects/pharmacy-inventory-system/`) — Standalone Java 17 Swing + FlatLaf desktop inventory & POS suite backed by a 5-table MySQL 8.0 (`pims_db`) schema via JDBC with atomic checkout transactions and 4 operational reports.
+3. **Smart Pantry Manager** (`/projects/smart-pantry-manager/`) — Offline-first Java Android (API 24+) pantry inventory & strict recipe-matching app backed by local SQLite (`smart_pantry.db`), 18 starter recipes, Material 3 Day/Night themes, and 27 JVM unit tests.
+4. **VirtualBox Ethical Hacking & Network Lab** (`/projects/virtualbox-network-security-lab/`) — Isolated Oracle VirtualBox multi-VM topology routed via pfSense with Kali Linux, hardened Ubuntu, and Metasploitable / DVWA targets aligned with CompTIA A+ & Network+ (N10-009).
 
 ## Local Development & Verification
 
