@@ -1,9 +1,9 @@
 export function ArchitectureDiagram({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="surface-card rounded-xl p-5 sm:p-6">
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3.5">
         <div>
-          <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--accent-text)] uppercase">
+          <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-subtle)] uppercase">
             System Topology
           </p>
           <h3 className="mt-0.5 text-sm font-bold tracking-tight text-[var(--text)] sm:text-base">
@@ -17,10 +17,10 @@ export function ArchitectureDiagram({ compact = false }: { compact?: boolean }) 
 
       {/* Top Tier: Two Clients */}
       <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-3.5">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[var(--text)]">Staff Clinical Web Portal</span>
-            <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-text)]">
+            <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text)]">
               Next.js 16
             </span>
           </div>
@@ -31,10 +31,10 @@ export function ArchitectureDiagram({ compact = false }: { compact?: boolean }) 
           </p>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-3.5">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[var(--text)]">Patient Mobile &amp; Web App</span>
-            <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--secondary)]">
+            <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text)]">
               Expo SDK 58
             </span>
           </div>
@@ -77,12 +77,12 @@ export function ArchitectureDiagram({ compact = false }: { compact?: boolean }) 
 
       {/* Bottom Tier: PostgreSQL 17 Core */}
       {!compact ? (
-        <div className="mt-3 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-3.5">
+        <div className="mt-3 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-subtle)] p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-xs font-semibold text-[var(--accent-text)]">
+            <span className="font-mono text-xs font-semibold text-[var(--text)]">
               PostgreSQL 17 · 68 Migrations · 37 Public RLS Tables + private.offline_hmac_keys
             </span>
-            <span className="font-mono text-[11px] font-medium text-[var(--text)]">
+            <span className="font-mono text-[11px] font-medium text-[var(--text-muted)]">
               14/14 Live-DB Verification Suites
             </span>
           </div>

@@ -2,39 +2,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f8f7f4;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-subtle: #f1efea;
-  --border: #e6e4dd;
-  --border-strong: #d4d1c7;
-  --text: #141517;
-  --text-muted: #52565e;
-  --text-subtle: #787b82;
-  --accent: #0f5132;
-  --accent-hover: #136f47;
-  --accent-soft: #ebf5ef;
-  --accent-text: #0f5132;
-  --secondary: #1e4e68;
-  --secondary-soft: #edf4f8;
-  --card-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.06);
+  --surface-subtle: #f9fafb;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --text-subtle: #6b7280;
+  --accent: #111827;
+  --accent-hover: #1f2937;
+  --accent-fg: #ffffff;
+  --accent-soft: #f3f4f6;
+  --accent-text: #111827;
+  --secondary: #374151;
+  --secondary-soft: #f3f4f6;
 }
 
 .dark {
-  --bg: #0c0d0f;
-  --surface: #141619;
-  --surface-subtle: #1b1e22;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --text: #f3f4f6;
-  --text-muted: #a1a6af;
-  --text-subtle: #717680;
-  --accent: #34d399;
-  --accent-hover: #2bb67e;
-  --accent-soft: rgba(52, 211, 153, 0.1);
-  --accent-text: #34d399;
-  --secondary: #67b7dc;
-  --secondary-soft: rgba(103, 183, 220, 0.1);
-  --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-subtle: #1a1a1a;
+  --border: #262626;
+  --border-strong: #3f3f46;
+  --text: #f9fafb;
+  --text-muted: #9ca3af;
+  --text-subtle: #737373;
+  --accent: #ffffff;
+  --accent-hover: #e5e7eb;
+  --accent-fg: #0a0a0a;
+  --accent-soft: #1f1f1f;
+  --accent-text: #f9fafb;
+  --secondary: #d4d4d8;
+  --secondary-soft: #1f1f1f;
 }
 
 @theme inline {
@@ -47,30 +47,17 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  position: relative;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Subtle tactile paper/film grain texture across the canvas */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
 }
 
 h1,
@@ -80,21 +67,21 @@ h4 {
   font-family: var(--font-display);
 }
 
-/* Refined selection highlight */
+/* Monochrome text selection */
 ::selection {
-  background-color: rgba(15, 81, 50, 0.14);
-  color: var(--text);
-}
-
-.dark ::selection {
-  background-color: rgba(52, 211, 153, 0.24);
+  background-color: #111827;
   color: #ffffff;
 }
 
-/* Quiet custom scrollbar */
+.dark ::selection {
+  background-color: #f9fafb;
+  color: #0a0a0a;
+}
+
+/* Minimal monochrome scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -104,22 +91,24 @@ h4 {
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
   border-radius: 999px;
-  border: 2px solid var(--bg);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-subtle);
-}
-
-/* Crisp keyboard focus styling */
+/* Accessible keyboard focus outline */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
-/* Elevated editorial surface with natural ambient shadow */
-.surface-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

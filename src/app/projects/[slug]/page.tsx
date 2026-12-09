@@ -62,10 +62,10 @@ export default async function ProjectCaseStudyPage({
   const nextProject = getNextProject(project.slug)
 
   return (
-    <main className="pb-24">
-      {/* Editorial Header */}
+    <main className="pb-20">
+      {/* Monochrome Case Study Header */}
       <section className="border-b border-[var(--border)]">
-        <div className="mx-auto max-w-5xl px-5 pt-16 pb-14 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8">
+        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <nav
             aria-label="Breadcrumb"
             className="mb-8 flex items-center gap-2 font-mono text-xs text-[var(--text-subtle)]"
@@ -82,7 +82,7 @@ export default async function ProjectCaseStudyPage({
           </nav>
 
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-[var(--text-muted)]">
-            <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-[var(--accent-text)]">
+            <span className="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[var(--text)]">
               {project.category}
             </span>
             <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5">
@@ -91,11 +91,11 @@ export default async function ProjectCaseStudyPage({
             <span className="text-[var(--text-subtle)]">{project.period}</span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-extrabold tracking-[-0.03em] text-[var(--text)] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+          <h1 className="mt-5 max-w-4xl text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
             {project.title}
           </h1>
-          <p className="mt-3 text-base font-medium text-[var(--accent-text)] sm:text-lg">{project.tagline}</p>
-          <p className="mt-5 max-w-3xl text-[15px] leading-[1.75] text-[var(--text-muted)] sm:text-base">
+          <p className="mt-3 text-base font-medium text-[var(--text-muted)] sm:text-lg">{project.tagline}</p>
+          <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-[var(--text-muted)] sm:text-base">
             {project.summary}
           </p>
 
@@ -113,8 +113,8 @@ export default async function ProjectCaseStudyPage({
                   rel={link.external ? 'noopener noreferrer' : undefined}
                   className={
                     idx === 0
-                      ? 'group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200 ease-out hover:bg-[var(--accent-hover)] dark:text-[#0c0d0f]'
-                      : 'group inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-colors duration-200 hover:border-[var(--text-subtle)] hover:bg-[var(--surface-subtle)]'
+                      ? 'group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]'
+                      : 'group inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-colors duration-200 hover:bg-[var(--surface-subtle)]'
                   }
                 >
                   <span>{link.label}</span>
@@ -153,24 +153,24 @@ export default async function ProjectCaseStudyPage({
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl space-y-16 px-5 pt-14 sm:px-6 sm:pt-16 lg:px-8">
+      <div className="mx-auto max-w-6xl space-y-16 px-6 pt-16">
         {/* Problem vs Solution */}
         <section className="grid gap-8 border-b border-[var(--border)] pb-14 md:grid-cols-2 md:gap-10">
           <div>
-            <p className="font-mono text-xs font-medium tracking-wider text-rose-600 uppercase dark:text-rose-400">
+            <p className="font-mono text-xs font-medium tracking-wider text-[var(--text-subtle)] uppercase">
               01 / The Problem
             </p>
             <h2 className="mt-2 text-xl font-bold tracking-tight text-[var(--text)]">
               Operational &amp; Technical Challenge
             </h2>
-            <p className="mt-3 text-sm leading-[1.75] text-[var(--text-muted)]">{project.problem}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{project.problem}</p>
           </div>
           <div className="border-t border-[var(--border)] pt-8 md:border-t-0 md:border-l md:pt-0 md:pl-10">
-            <p className="font-mono text-xs font-medium tracking-wider text-[var(--accent-text)] uppercase">
+            <p className="font-mono text-xs font-medium tracking-wider text-[var(--text-subtle)] uppercase">
               02 / The Solution
             </p>
             <h2 className="mt-2 text-xl font-bold tracking-tight text-[var(--text)]">Engineered Architecture</h2>
-            <p className="mt-3 text-sm leading-[1.75] text-[var(--text-muted)]">{project.solution}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{project.solution}</p>
           </div>
         </section>
 
@@ -179,7 +179,7 @@ export default async function ProjectCaseStudyPage({
           <section id="interactive-demo" aria-label={project.interactiveDemo.title} className="scroll-mt-24">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-2xl">
-                <p className="font-mono text-xs font-medium tracking-wider text-[var(--accent-text)] uppercase">
+                <p className="font-mono text-xs font-medium tracking-wider text-[var(--text-subtle)] uppercase">
                   Live Interactive Preview
                 </p>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)]">
@@ -193,7 +193,7 @@ export default async function ProjectCaseStudyPage({
                 href={project.interactiveDemo.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 ease-out hover:bg-[var(--accent-hover)] dark:text-[#0c0d0f]"
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
               >
                 <span>Open Full-Screen Demo</span>
                 <span
@@ -205,14 +205,14 @@ export default async function ProjectCaseStudyPage({
               </a>
             </div>
 
-            <div className="surface-card mt-6 overflow-hidden rounded-xl">
-              {/* Styled Browser Frame Chrome */}
+            <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+              {/* Monochrome Browser Chrome */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
                   </div>
                   <div className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
                     {project.interactiveDemo.urlLabel}
@@ -228,7 +228,7 @@ export default async function ProjectCaseStudyPage({
                     href={project.interactiveDemo.src}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[11px] font-medium text-[var(--accent-text)] transition-colors duration-200 hover:text-[var(--accent)]"
+                    className="font-mono text-[11px] font-medium text-[var(--text)] transition-colors duration-200 hover:text-[var(--text-muted)]"
                   >
                     New Tab ↗
                   </a>
@@ -263,30 +263,30 @@ export default async function ProjectCaseStudyPage({
 
         {/* Architecture Highlights & Security Controls */}
         <section className="grid gap-6 md:grid-cols-2">
-          <div className="surface-card rounded-xl p-6">
-            <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--accent-text)] uppercase">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+            <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-subtle)] uppercase">
               Architecture Highlights
             </p>
             <h2 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--text)]">Core System Design</h2>
             <ul className="mt-4 space-y-3 text-sm text-[var(--text-muted)]">
               {project.architectureHighlights.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text)]" aria-hidden="true" />
                   <span className="leading-relaxed">{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="surface-card rounded-xl p-6">
-            <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--secondary)] uppercase">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+            <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-subtle)] uppercase">
               Security &amp; Privacy Controls
             </p>
             <h2 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--text)]">Defense-in-Depth Hardening</h2>
             <ul className="mt-4 space-y-3 text-sm text-[var(--text-muted)]">
               {project.securityControls.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--secondary)]" aria-hidden="true" />
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text)]" aria-hidden="true" />
                   <span className="leading-relaxed">{item}</span>
                 </li>
               ))}
@@ -294,9 +294,9 @@ export default async function ProjectCaseStudyPage({
           </div>
         </section>
 
-        {/* Deep-Dive Case Study Sections (Editorial Hairline Ledger) */}
+        {/* Deep-Dive Case Study Sections */}
         <section>
-          <p className="font-mono text-xs font-medium tracking-wider text-[var(--accent-text)] uppercase">
+          <p className="font-mono text-xs font-medium tracking-wider text-[var(--text-subtle)] uppercase">
             Deep-Dive Workflows
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)]">
@@ -308,17 +308,17 @@ export default async function ProjectCaseStudyPage({
               <article key={sec.id} className="grid gap-5 py-7 md:grid-cols-12 md:gap-8">
                 <div className="md:col-span-4">
                   <span className="font-mono text-[11px] text-[var(--text-subtle)] tabular-nums">0{idx + 1}</span>
-                  <p className="mt-1 font-mono text-[11px] font-medium tracking-wider text-[var(--accent-text)] uppercase">
+                  <p className="mt-1 font-mono text-[11px] font-medium tracking-wider text-[var(--text-muted)] uppercase">
                     {sec.eyebrow}
                   </p>
                   <h3 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--text)]">{sec.title}</h3>
                 </div>
                 <div className="md:col-span-8">
-                  <p className="text-sm leading-[1.7] text-[var(--text-muted)]">{sec.summary}</p>
+                  <p className="text-sm leading-relaxed text-[var(--text-muted)]">{sec.summary}</p>
                   <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
                     {sec.bullets.map((b) => (
                       <li key={b} className="flex gap-3">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text)]" aria-hidden="true" />
                         <span className="leading-relaxed">{b}</span>
                       </li>
                     ))}
@@ -332,11 +332,11 @@ export default async function ProjectCaseStudyPage({
         {/* Engineering Trade-offs */}
         {project.tradeOffs.length > 0 ? (
           <section>
-            <p className="font-mono text-xs font-medium tracking-wider text-[var(--accent-text)] uppercase">
+            <p className="font-mono text-xs font-medium tracking-wider text-[var(--text-subtle)] uppercase">
               Architectural Decisions
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)]">Key Engineering Trade-Offs</h2>
-            <div className="surface-card mt-6 overflow-x-auto rounded-xl">
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)] font-mono text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
@@ -362,7 +362,7 @@ export default async function ProjectCaseStudyPage({
         {/* Key Screens / Artefacts with Click-to-Zoom Lightbox */}
         {project.screenshots.length > 0 ? (
           <section>
-            <p className="font-mono text-xs font-medium tracking-wider text-[var(--accent-text)] uppercase">
+            <p className="font-mono text-xs font-medium tracking-wider text-[var(--text-subtle)] uppercase">
               Key Surfaces &amp; Views
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)]">
@@ -384,7 +384,7 @@ export default async function ProjectCaseStudyPage({
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs text-[var(--text-muted)]"
+                className="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-xs text-[var(--text-muted)]"
               >
                 {tech}
               </span>
@@ -396,15 +396,13 @@ export default async function ProjectCaseStudyPage({
         <section aria-label="Next project navigation" className="border-t border-[var(--border)] pt-10">
           <Link
             href={`/projects/${nextProject.slug}/`}
-            className="surface-card group flex flex-col justify-between gap-4 rounded-xl p-6 transition-colors duration-200 hover:border-[var(--border-strong)] sm:flex-row sm:items-center"
+            className="group flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors duration-200 hover:border-[var(--border-strong)] sm:flex-row sm:items-center"
           >
             <div>
-              <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--accent-text)] uppercase">
+              <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-subtle)] uppercase">
                 Next Case Study
               </p>
-              <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[var(--text)] transition-colors duration-200 group-hover:text-[var(--accent-text)]">
-                {nextProject.title}
-              </h2>
+              <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[var(--text)]">{nextProject.title}</h2>
               <p className="mt-1 text-sm text-[var(--text-muted)]">{nextProject.tagline}</p>
             </div>
             <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold text-[var(--text)]">

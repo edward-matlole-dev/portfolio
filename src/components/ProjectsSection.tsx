@@ -9,9 +9,9 @@ type FilterKey = 'All' | ProjectCategory
 
 const FILTER_TABS: readonly { key: FilterKey; label: string }[] = [
   { key: 'All', label: 'All Work' },
-  { key: 'Full-Stack & Systems', label: 'Full-Stack & Security' },
+  { key: 'Full-Stack & Systems', label: 'Full-Stack & Systems' },
   { key: 'Database & Backend', label: 'Database & Backend' },
-  { key: 'Security & Networking', label: 'Networking & Labs' },
+  { key: 'Security & Networking', label: 'Security & Networking' },
 ] as const
 
 export function ProjectsSection() {
@@ -22,109 +22,113 @@ export function ProjectsSection() {
   const supporting = visible.filter((p) => !p.featured)
 
   return (
-    <section id="projects" className="scroll-mt-20 py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        {/* Clean, understated filter tabs above the section header */}
-        <div
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[var(--border)] pb-4"
-          role="tablist"
-          aria-label="Filter selected work by discipline"
-        >
-          {FILTER_TABS.map((tab) => {
-            const active = selected === tab.key
-            const count =
-              tab.key === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.category === tab.key).length
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelected(tab.key)}
-                className={`relative inline-flex items-center gap-1.5 pb-1 text-xs font-medium transition-colors duration-200 ease-out ${
-                  active ? 'text-[var(--text)]' : 'text-[var(--text-subtle)] hover:text-[var(--text)]'
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span className="font-mono text-[10.5px] opacity-70 tabular-nums">0{count}</span>
-                {active ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-0 -bottom-[17px] left-0 h-[2px] bg-[var(--accent)]"
-                  />
-                ) : null}
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Section Header */}
-        <div className="mt-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--accent-text)] uppercase">
-              Selected Work
+    <section id="projects" className="scroll-mt-20 py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        {/* Header + Filter Tabs */}
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
+              Selected Work · {String(visible.length).padStart(2, '0')} of {String(PROJECTS.length).padStart(2, '0')}
             </p>
-            <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.025em] text-[var(--text)] sm:text-4xl">
+            <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
               Engineered Systems &amp; Case Studies
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
-            Every project below is documented with real architecture notes, verified constraints, and live captures.
-          </p>
+
+          <div
+            className="flex w-full shrink-0 flex-wrap items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-1 lg:w-auto lg:flex-nowrap"
+            role="tablist"
+            aria-label="Filter projects by category"
+          >
+            {FILTER_TABS.map((tab) => {
+              const active = selected === tab.key
+              const count =
+                tab.key === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.category === tab.key).length
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelected(tab.key)}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
+                    active
+                      ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span className="font-mono text-[10px] opacity-75 tabular-nums">
+                    {String(count).padStart(2, '0')}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         {/* ==============================================================
-            1. FLAGSHIP FEATURE — SA HEALTH+ (FULL-WIDTH EDITORIAL SHOWCASE)
+            FEATURED FLAGSHIP — SA HEALTH+ (FULL-WIDTH SPLIT CONTAINER)
             ============================================================== */}
         {flagship ? (
-          <article id="flagship" className="mt-14 scroll-mt-24 border-b border-[var(--border)] pb-16 sm:pb-20">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-              {/* Left (5 cols): Editorial Narrative */}
-              <div className="lg:col-span-5">
-                <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--accent-text)] uppercase">
-                  01 / Flagship
-                </p>
+          <article
+            id="flagship"
+            className="mt-10 scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8"
+          >
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+              {/* Left (5 cols): Narrative, Key Metrics, Stack & Links */}
+              <div className="min-w-0 lg:col-span-5">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-subtle)] uppercase">
+                  <span className="font-semibold text-[var(--text)]">01 / Flagship</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{flagship.category}</span>
+                </div>
 
-                <h3 className="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-[var(--text)] sm:text-[2.15rem]">
+                <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
                   {flagship.title}
                 </h3>
 
-                <p className="mt-2 text-sm font-medium text-[var(--text)]/80">{flagship.tagline}</p>
+                <p className="mt-2 text-sm font-medium text-[var(--text-muted)]">{flagship.tagline}</p>
 
-                <p className="mt-5 text-[15px] leading-[1.75] text-[var(--text-muted)]">{flagship.summary}</p>
-
-                {/* Clean inline key metrics */}
-                <p className="mt-6 border-y border-[var(--border)] py-3.5 font-mono text-xs leading-relaxed text-[var(--text)] tabular-nums">
-                  37 RLS Tables <span className="mx-1.5 text-[var(--text-subtle)]">·</span> 68 Migrations{' '}
-                  <span className="mx-1.5 text-[var(--text-subtle)]">·</span> 116 e-TIC{' '}
-                  <span className="mx-1.5 text-[var(--text-subtle)]">·</span> 5 Languages
+                <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">
+                  {flagship.summary}
                 </p>
 
-                {/* Minimal stack tags */}
+                {/* Clean inline key metrics */}
+                <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-[var(--border)] py-4">
+                  {flagship.metrics.slice(0, 4).map((m) => (
+                    <div key={m.label}>
+                      <dt className="font-mono text-base font-bold text-[var(--text)] tabular-nums">{m.value}</dt>
+                      <dd className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">{m.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {/* Minimal monochrome stack pills */}
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {flagship.techStack.slice(0, 6).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]"
+                      className="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] whitespace-nowrap text-[var(--text-muted)]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                {/* Clear actions */}
-                <div className="mt-8 flex flex-wrap items-center gap-5">
+                {/* Primary & Secondary Actions */}
+                <div className="mt-7 flex flex-wrap items-center gap-4">
                   {flagship.interactiveDemo ? (
                     <a
                       href={flagship.interactiveDemo.src}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 ease-out hover:bg-[var(--accent-hover)] dark:text-[#0c0d0f]"
+                      className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
                     >
                       <span>Open Interactive Demo</span>
                       <span
                         aria-hidden="true"
-                        className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                        className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
                       >
                         ↗
                       </span>
@@ -133,12 +137,12 @@ export function ProjectsSection() {
 
                   <Link
                     href={`/projects/${flagship.slug}/`}
-                    className="group inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--text)] transition-colors duration-200 ease-out hover:text-[var(--accent-text)]"
+                    className="group inline-flex items-center gap-1.5 font-mono text-xs font-semibold whitespace-nowrap text-[var(--text)] transition-colors duration-200 hover:text-[var(--text-muted)]"
                   >
                     <span>Read Case Study</span>
                     <span
                       aria-hidden="true"
-                      className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1"
+                      className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
                     >
                       →
                     </span>
@@ -146,18 +150,18 @@ export function ProjectsSection() {
                 </div>
               </div>
 
-              {/* Right (7 cols): Level, Border-Framed Live Desktop Viewport */}
-              <div className="lg:col-span-7">
-                <div className="surface-card overflow-hidden rounded-xl">
-                  {/* Crisp macOS / Browser Top Bar */}
-                  <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-1.5" aria-hidden="true">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#e57373]/75" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#f6c453]/80" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#68b984]/80" />
+              {/* Right (7 cols): Straight, Level Full-Resolution Live Preview Frame */}
+              <div className="min-w-0 lg:col-span-7">
+                <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]">
+                  {/* Monochrome Browser Chrome */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+                        <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
                       </div>
-                      <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                      <span className="min-w-0 truncate rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
                         {flagship.interactiveDemo?.urlLabel ?? 'sa-health-plus.demo / interactive-showcase'}
                       </span>
                     </div>
@@ -166,21 +170,21 @@ export function ProjectsSection() {
                         href={flagship.interactiveDemo.src}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-[11px] font-medium text-[var(--accent-text)] transition-colors duration-200 ease-out hover:text-[var(--accent-hover)]"
+                        className="shrink-0 font-mono text-[11px] font-medium whitespace-nowrap text-[var(--text)] transition-colors duration-200 hover:text-[var(--text-muted)]"
                       >
                         Full Screen ↗
                       </a>
                     ) : null}
                   </div>
 
-                  {/* Cleanly scaled level live showcase iframe */}
+                  {/* Level Live Showcase Iframe */}
                   {flagship.interactiveDemo ? (
-                    <div className="relative h-[430px] w-full overflow-hidden bg-[#f3f6f8] sm:h-[470px]">
+                    <div className="relative h-[380px] w-full overflow-hidden bg-[#f3f6f8] sm:h-[440px] lg:h-[480px]">
                       <iframe
                         src={flagship.interactiveDemo.src}
                         title={flagship.interactiveDemo.title}
                         loading="lazy"
-                        className="h-[720px] w-[153.85%] origin-top-left scale-[0.65] border-0"
+                        className="h-[740px] w-[200%] origin-top-left scale-50 border-0 sm:w-[166.67%] sm:scale-[0.6] lg:w-[153.85%] lg:scale-[0.65]"
                       />
                     </div>
                   ) : null}
@@ -191,14 +195,13 @@ export function ProjectsSection() {
         ) : null}
 
         {/* ==============================================================
-            2. SUPPORTING SELECTED WORKS — EXPANSIVE EDITORIAL INDEX ROWS
+            REMAINING PROJECTS — CLEAN 3-COLUMN EQUAL-HEIGHT CARD GRID
             ============================================================== */}
         {supporting.length > 0 ? (
-          <div className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
-            {supporting.map((project) => {
-              const globalIndex = PROJECTS.findIndex((p) => p.slug === project.slug) + 1
-              return <ProjectCard key={project.slug} project={project} index={globalIndex} />
-            })}
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {supporting.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
           </div>
         ) : null}
       </div>

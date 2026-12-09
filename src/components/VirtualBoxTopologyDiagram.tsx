@@ -1,9 +1,9 @@
 export function VirtualBoxTopologyDiagram() {
   return (
-    <div className="surface-card rounded-xl p-5 sm:p-6">
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3.5">
         <div>
-          <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--accent-text)] uppercase">
+          <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-subtle)] uppercase">
             Network Topology
           </p>
           <h3 className="mt-0.5 text-sm font-bold tracking-tight text-[var(--text)] sm:text-base">

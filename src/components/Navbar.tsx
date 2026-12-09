@@ -17,14 +17,14 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link
           href="/"
           className="group flex items-center gap-3 text-sm font-semibold tracking-tight text-[var(--text)]"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--surface)] font-mono text-xs font-bold text-[var(--text)] transition-colors duration-200 group-hover:border-[var(--accent)] group-hover:text-[var(--accent-text)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] font-mono text-xs font-bold text-[var(--text)] transition-colors duration-200 group-hover:border-[var(--text)]">
             MR
           </span>
           <span className="flex flex-col leading-tight">
@@ -53,7 +53,7 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
           >
             {theme === 'dark' ? (
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
@@ -69,7 +69,7 @@ export function Navbar() {
 
           <Link
             href="/projects/sa-health-plus/"
-            className="group hidden items-center gap-1.5 rounded-md bg-[var(--text)] px-3 py-1.5 font-mono text-[11.5px] font-medium text-[var(--bg)] transition-colors duration-200 ease-out hover:bg-[var(--accent)] hover:text-white sm:inline-flex dark:hover:text-[#0c0d0f]"
+            className="group hidden items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 py-1.5 font-mono text-[11.5px] font-medium text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)] sm:inline-flex"
           >
             <span>SA Health+</span>
             <span
@@ -82,7 +82,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] md:hidden"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] md:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
@@ -102,7 +102,7 @@ export function Navbar() {
       {menuOpen ? (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[var(--border)] bg-[var(--surface)] px-5 py-3 md:hidden"
+          className="border-t border-[var(--border)] bg-[var(--surface)] px-6 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
@@ -118,7 +118,7 @@ export function Navbar() {
             <Link
               href="/projects/sa-health-plus/"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 rounded-md bg-[var(--text)] px-3 py-2 text-center font-mono text-xs font-semibold text-[var(--bg)]"
+              className="mt-2 rounded-md bg-[var(--accent)] px-3 py-2 text-center font-mono text-xs font-semibold text-[var(--accent-fg)]"
             >
               Explore SA Health+ Case Study →
             </Link>

@@ -4,7 +4,7 @@ import { PROFILE } from '@/data/profile'
 export function Footer() {
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--bg)]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-sm font-semibold text-[var(--text)]">{PROFILE.name}</p>
           <p className="mt-1 font-mono text-[11px] text-[var(--text-subtle)]">

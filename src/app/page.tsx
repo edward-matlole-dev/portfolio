@@ -6,37 +6,37 @@ export default function HomePage() {
   return (
     <main>
       {/* ================================================================
-          HERO — SPACIOUS EDITORIAL OPENING (NO GRIDS, NO PULSING DOTS)
+          HERO — PURE MONOCHROME, SPACIOUS PY-24
           ================================================================ */}
       <section className="border-b border-[var(--border)]">
-        <div className="mx-auto max-w-6xl px-5 pt-28 pb-24 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-6 py-24">
           <div className="max-w-3xl">
-            <p className="font-mono text-[11.5px] font-medium tracking-[0.14em] text-[var(--accent-text)] uppercase">
+            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
               Johannesburg, South Africa · Systems, Security &amp; Full-Stack Engineering
             </p>
 
-            <h1 className="mt-6 text-4xl font-extrabold tracking-[-0.03em] text-[var(--text)] sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]">
               {PROFILE.name}
             </h1>
 
-            <p className="mt-4 text-xl font-medium tracking-tight text-[var(--text)]/85 sm:text-2xl">
+            <p className="mt-4 text-lg font-medium tracking-tight text-[var(--text)] sm:text-xl">
               {PROFILE.headline}
             </p>
 
-            <p className="mt-6 max-w-2xl text-base leading-[1.75] text-[var(--text-muted)] sm:text-[17px]">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-[17px]">
               {PROFILE.intro}
             </p>
 
-            {/* Two crisp, well-proportioned buttons */}
-            <div className="mt-10 flex flex-wrap items-center gap-3.5">
+            {/* Two balanced monochrome buttons */}
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/#projects"
-                className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 ease-out hover:bg-[var(--accent-hover)] dark:text-[#0c0d0f]"
+                className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
               >
                 <span>Explore Selected Work</span>
                 <span
                   aria-hidden="true"
-                  className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
                 >
                   →
                 </span>
@@ -45,7 +45,7 @@ export default function HomePage() {
               <a
                 href={PROFILE.cvUrl}
                 download={PROFILE.cvFilename}
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-3 text-sm font-medium text-[var(--text)] transition-colors duration-200 ease-out hover:border-[var(--text-subtle)] hover:bg-[var(--surface-subtle)]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors duration-200 hover:bg-[var(--surface-subtle)]"
               >
                 <svg
                   className="h-4 w-4 text-[var(--text-muted)]"
@@ -62,14 +62,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Clean, borderless typographic metrics row separated by fine vertical hairlines */}
-          <dl className="mt-20 grid grid-cols-2 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-[var(--border)]">
+          {/* Horizontal typographic stats row separated by 1px vertical dividers */}
+          <dl className="mt-16 grid grid-cols-2 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-[var(--border)]">
             {PROFILE.heroStats.map((stat, idx) => (
               <div
                 key={stat.label}
                 className={idx === 0 ? 'pr-6' : idx === PROFILE.heroStats.length - 1 ? 'sm:pl-8' : 'pr-6 sm:px-8'}
               >
-                <dt className="font-mono text-2xl font-bold tracking-tight text-[var(--text)] tabular-nums sm:text-[1.85rem]">
+                <dt className="font-mono text-2xl font-bold tracking-tight text-[var(--text)] tabular-nums sm:text-3xl">
                   {stat.value}
                 </dt>
                 <dd className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">{stat.label}</dd>
@@ -80,45 +80,45 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          SELECTED WORK — FLAGSHIP EDITORIAL FEATURE + FULL-WIDTH INDEX ROWS
+          SELECTED WORK — FLAGSHIP SHOWCASE + 3-COLUMN ALIGNED CARD GRID
           ================================================================ */}
       <ProjectsSection />
 
       {/* ================================================================
-          ENGINEERING CAPABILITIES — EDITORIAL SPECIFICATION LEDGER
+          CORE COMPETENCIES — PY-20
           ================================================================ */}
-      <section id="competencies" className="scroll-mt-20 border-t border-[var(--border)] py-24 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <section id="competencies" className="scroll-mt-20 border-t border-[var(--border)] bg-[var(--surface-subtle)] py-20">
+        <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--accent-text)] uppercase">
+            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
               Engineering Capabilities
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[var(--text)] sm:text-4xl">
+            <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
               Systems, Security &amp; Software Depth
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-              Practical depth spanning physical workstation troubleshooting, segmented virtual networks, hardened
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+              Practical depth spanning workstation hardware diagnostics, segmented virtual networks, hardened
               relational databases, and offline-resilient applications.
             </p>
           </div>
 
-          <div className="mt-12 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          <div className="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {COMPETENCIES.map((pillar, idx) => (
-              <div key={pillar.id} className="grid gap-6 py-9 md:grid-cols-12 md:gap-10">
+              <div key={pillar.id} className="grid gap-6 py-8 md:grid-cols-12 md:gap-10">
                 <div className="md:col-span-4">
                   <span className="font-mono text-xs font-medium text-[var(--text-subtle)] tabular-nums">
                     0{idx + 1}
                   </span>
-                  <h3 className="mt-2 text-lg font-bold tracking-tight text-[var(--text)]">{pillar.title}</h3>
-                  <p className="mt-1 font-mono text-xs text-[var(--accent-text)]">{pillar.subtitle}</p>
+                  <h3 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--text)]">{pillar.title}</h3>
+                  <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">{pillar.subtitle}</p>
                 </div>
 
                 <div className="md:col-span-8">
-                  <p className="text-sm leading-[1.75] text-[var(--text-muted)] sm:text-[15px]">{pillar.summary}</p>
+                  <p className="text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">{pillar.summary}</p>
                   <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
                     {pillar.highlights.map((item) => (
                       <li key={item} className="flex gap-3">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text)]" aria-hidden="true" />
                         <span className="leading-relaxed">{item}</span>
                       </li>
                     ))}
@@ -141,20 +141,20 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          EDUCATION, CERTIFICATIONS & EXPERIENCE — LEFT-RAIL TIMELINE (KEPT AS IS)
+          EDUCATION, CERTIFICATIONS & EXPERIENCE — LEFT-RAIL TIMELINE, PY-20
           ================================================================ */}
-      <section id="background" className="scroll-mt-20 border-t border-[var(--border)] py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <section id="background" className="scroll-mt-20 border-t border-[var(--border)] py-20">
+        <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-wider text-[var(--accent-text)] uppercase">
+            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
               Background &amp; Track Record
             </p>
-            <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.025em] text-[var(--text)] sm:text-4xl">
+            <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
               Education, Certifications &amp; Experience
             </h2>
           </div>
 
-          <div className="mt-12 space-y-0">
+          <div className="mt-10 space-y-0">
             {TIMELINE.map((entry, idx) => {
               const kindLabel =
                 entry.kind === 'education'
@@ -178,7 +178,7 @@ export default function HomePage() {
                       {entry.statusBadge ? (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-[var(--accent-text)]">{entry.statusBadge}</span>
+                          <span className="text-[var(--text)]">{entry.statusBadge}</span>
                         </>
                       ) : null}
                     </div>
@@ -192,7 +192,7 @@ export default function HomePage() {
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute top-1.5 -left-[4.5px] h-2 w-2 rounded-full border border-[var(--accent)] bg-[var(--bg)]"
+                      className="absolute top-1.5 -left-[4.5px] h-2 w-2 rounded-full border border-[var(--text)] bg-[var(--bg)]"
                     />
 
                     <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">{entry.title}</h3>
@@ -224,19 +224,19 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          CONTACT — EDITORIAL INDEX
+          CONTACT — PY-20
           ================================================================ */}
-      <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] py-24 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] bg-[var(--surface-subtle)] py-20">
+        <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--accent-text)] uppercase">
+              <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
                 Contact
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[var(--text)] sm:text-4xl">
+              <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
                 Let&apos;s Talk Systems &amp; Roles
               </h2>
-              <p className="mt-4 text-sm leading-[1.75] text-[var(--text-muted)] sm:text-base">
+              <p className="mt-3.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
                 Open to 2027 graduate software engineering, cybersecurity, systems administration, and networking
                 opportunities in South Africa or remote.
               </p>
@@ -245,13 +245,13 @@ export default function HomePage() {
             <div className="divide-y divide-[var(--border)] border-y border-[var(--border)] lg:col-span-7">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="group flex items-center justify-between gap-4 py-5 transition-colors duration-200 ease-out hover:bg-[var(--surface-subtle)]/70 sm:px-3"
+                className="group flex items-center justify-between gap-4 py-4.5 transition-colors duration-200 hover:bg-[var(--surface)] sm:px-3"
               >
                 <div>
                   <div className="font-mono text-[11px] text-[var(--text-subtle)] uppercase">Direct Email</div>
                   <div className="mt-0.5 text-sm font-semibold text-[var(--text)] sm:text-base">{PROFILE.email}</div>
                 </div>
-                <span className="font-mono text-xs font-medium text-[var(--accent-text)] transition-transform duration-200 ease-out group-hover:translate-x-1">
+                <span className="font-mono text-xs font-medium text-[var(--text)] transition-transform duration-200 group-hover:translate-x-0.5">
                   Send Email →
                 </span>
               </a>
@@ -259,7 +259,7 @@ export default function HomePage() {
               <a
                 href={PROFILE.cvUrl}
                 download={PROFILE.cvFilename}
-                className="group flex items-center justify-between gap-4 py-5 transition-colors duration-200 ease-out hover:bg-[var(--surface-subtle)]/70 sm:px-3"
+                className="group flex items-center justify-between gap-4 py-4.5 transition-colors duration-200 hover:bg-[var(--surface)] sm:px-3"
               >
                 <div>
                   <div className="font-mono text-[11px] text-[var(--text-subtle)] uppercase">Curriculum Vitae</div>
@@ -267,7 +267,7 @@ export default function HomePage() {
                     Matlole Edward Rabopape — Public CV (PDF)
                   </div>
                 </div>
-                <span className="font-mono text-xs text-[var(--text-muted)] transition-colors duration-200 ease-out group-hover:text-[var(--text)]">
+                <span className="font-mono text-xs text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--text)]">
                   Download ↓
                 </span>
               </a>
@@ -276,7 +276,7 @@ export default function HomePage() {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 py-5 transition-colors duration-200 ease-out hover:bg-[var(--surface-subtle)]/70 sm:px-3"
+                className="group flex items-center justify-between gap-4 py-4.5 transition-colors duration-200 hover:bg-[var(--surface)] sm:px-3"
               >
                 <div>
                   <div className="font-mono text-[11px] text-[var(--text-subtle)] uppercase">GitHub</div>
@@ -284,7 +284,7 @@ export default function HomePage() {
                     {PROFILE.githubHandle}
                   </div>
                 </div>
-                <span className="font-mono text-xs text-[var(--text-muted)] transition-all duration-200 ease-out group-hover:translate-x-1 group-hover:text-[var(--text)]">
+                <span className="font-mono text-xs text-[var(--text-muted)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--text)]">
                   Repositories ↗
                 </span>
               </a>
@@ -293,7 +293,7 @@ export default function HomePage() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 py-5 transition-colors duration-200 ease-out hover:bg-[var(--surface-subtle)]/70 sm:px-3"
+                className="group flex items-center justify-between gap-4 py-4.5 transition-colors duration-200 hover:bg-[var(--surface)] sm:px-3"
               >
                 <div>
                   <div className="font-mono text-[11px] text-[var(--text-subtle)] uppercase">LinkedIn</div>
@@ -301,7 +301,7 @@ export default function HomePage() {
                     Matlole Edward Rabopape
                   </div>
                 </div>
-                <span className="font-mono text-xs text-[var(--text-muted)] transition-all duration-200 ease-out group-hover:translate-x-1 group-hover:text-[var(--text)]">
+                <span className="font-mono text-xs text-[var(--text-muted)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--text)]">
                   Connect ↗
                 </span>
               </a>

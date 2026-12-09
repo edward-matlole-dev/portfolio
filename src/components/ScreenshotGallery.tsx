@@ -62,14 +62,14 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
         {screenshots.map((shot, idx) => (
           <figure
             key={shot.title}
-            className="surface-card group flex flex-col overflow-hidden rounded-xl transition-colors duration-200 hover:border-[var(--border-strong)]"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-200 hover:border-[var(--border-strong)]"
           >
             {shot.src ? (
               <button
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Inspect ${shot.title}`}
-                className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-subtle)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+                className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-[var(--border)] bg-[var(--surface-subtle)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
               >
                 <Image
                   src={shot.src}
@@ -79,7 +79,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
                   unoptimized
                   className="h-full w-full object-contain"
                 />
-                <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-zinc-950/80 px-2.5 py-1 font-mono text-[10.5px] font-medium text-zinc-100 backdrop-blur-xs transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-white">
+                <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-neutral-950/85 px-2.5 py-1 font-mono text-[10.5px] font-medium text-white backdrop-blur-xs">
                   <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
@@ -90,14 +90,14 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
 
             <figcaption className="flex flex-1 flex-col p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-medium text-[var(--accent-text)]">
+                <span className="font-mono text-[11px] font-medium text-[var(--text-subtle)]">
                   {shot.placeholderTag}
                 </span>
                 {shot.src ? (
                   <button
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className="font-mono text-[11px] font-medium text-[var(--text-subtle)] transition-colors duration-200 hover:text-[var(--text)]"
+                    className="cursor-pointer font-mono text-[11px] font-medium text-[var(--text-subtle)] transition-colors duration-200 hover:text-[var(--text)]"
                   >
                     Expand ↗
                   </button>
@@ -126,7 +126,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
             {/* Header bar */}
             <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
               <div className="min-w-0">
-                <p className="truncate font-mono text-[11px] font-medium text-teal-400">
+                <p className="truncate font-mono text-[11px] font-medium text-neutral-400">
                   {activeShot.placeholderTag}
                 </p>
                 <h3 id="lightbox-title" className="truncate text-sm font-bold text-white sm:text-base">
@@ -172,7 +172,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
                   type="button"
                   onClick={closeModal}
                   aria-label="Close preview modal"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/12 bg-zinc-900 text-zinc-200 transition-colors duration-200 hover:border-rose-400/60 hover:text-white"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-neutral-900 text-neutral-200 transition-colors duration-200 hover:border-white/40 hover:text-white"
                 >
                   ✕
                 </button>

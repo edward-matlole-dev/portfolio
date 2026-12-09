@@ -1,66 +1,65 @@
 import Link from 'next/link'
 import type { Project } from '@/data/projects'
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const indexLabel = String(index).padStart(2, '0')
+export function ProjectCard({ project }: { project: Project }) {
+  const githubLink = project.links.find((link) => link.href.includes('github.com'))
 
   return (
-    <article className="group py-10 transition-colors duration-200 ease-out">
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-        {/* Left column (3 cols): Index number, category label & year/status */}
-        <div className="lg:col-span-3">
-          <div className="font-mono text-sm font-semibold text-[var(--accent-text)] tabular-nums">{indexLabel}</div>
-          <p className="mt-1.5 font-mono text-[11px] font-medium tracking-wider text-[var(--text-muted)] uppercase">
-            {project.category}
-          </p>
-          <p className="mt-1 font-mono text-[11px] text-[var(--text-subtle)]">
-            {project.period}
-            <span className="mx-1.5" aria-hidden="true">
-              ·
-            </span>
-            {project.status}
-          </p>
+    <article className="group flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors duration-200 hover:border-[var(--border-strong)]">
+      <div>
+        <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--text-subtle)] uppercase">
+          <span>{project.category}</span>
+          <span className="shrink-0 normal-case">{project.period.split('·')[0].trim()}</span>
         </div>
 
-        {/* Middle column (6 cols): Bold title, clear summary & minimal stack tags */}
-        <div className="lg:col-span-6">
-          <h3 className="text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
-            <Link
-              href={`/projects/${project.slug}/`}
-              className="transition-colors duration-200 ease-out hover:text-[var(--accent-text)] focus:outline-none"
-            >
-              {project.title}
-            </Link>
-          </h3>
-
-          <p className="mt-2.5 text-sm leading-[1.75] text-[var(--text-muted)] sm:text-[15px]">{project.summary}</p>
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.techStack.slice(0, 6).map((tech) => (
-              <span
-                key={tech}
-                className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Right column (3 cols, right-aligned): Crisp View Case Study link */}
-        <div className="flex items-center lg:col-span-3 lg:justify-end lg:pt-1">
+        <h3 className="mt-3 text-lg font-bold tracking-tight text-[var(--text)]">
           <Link
             href={`/projects/${project.slug}/`}
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text)] transition-colors duration-200 ease-out hover:text-[var(--accent-text)]"
+            className="transition-colors duration-200 hover:text-[var(--text-muted)] focus:outline-none"
           >
-            <span>View Case Study</span>
+            {project.title}
+          </Link>
+        </h3>
+
+        <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">{project.summary}</p>
+      </div>
+
+      <div className="mt-6">
+        <div className="flex flex-wrap gap-1.5">
+          {project.techStack.slice(0, 5).map((tech) => (
+            <span
+              key={tech}
+              className="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-[var(--text-muted)]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+          <Link
+            href={`/projects/${project.slug}/`}
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold whitespace-nowrap text-[var(--text)] transition-colors duration-200 hover:text-[var(--text-muted)]"
+          >
+            <span>Read Case Study</span>
             <span
               aria-hidden="true"
-              className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1"
+              className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
             >
               →
             </span>
           </Link>
+
+          {githubLink ? (
+            <a
+              href={githubLink.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[11px] font-medium whitespace-nowrap text-[var(--text-subtle)] transition-colors duration-200 hover:text-[var(--text)]"
+            >
+              GitHub ↗
+            </a>
+          ) : null}
         </div>
       </div>
     </article>
