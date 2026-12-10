@@ -16,6 +16,7 @@ const FILTER_TABS: readonly { key: FilterKey; label: string }[] = [
 
 export function ProjectsSection() {
   const [selected, setSelected] = useState<FilterKey>('All')
+  const [demoOpen, setDemoOpen] = useState(false)
 
   const visible = selected === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === selected)
   const flagship = visible.find((p) => p.featured)
@@ -68,16 +69,16 @@ export function ProjectsSection() {
         </div>
 
         {/* ==============================================================
-            FEATURED FLAGSHIP — SA HEALTH+ (FULL-WIDTH SPLIT CONTAINER)
+            FEATURED FLAGSHIP — SA HEALTH+ (DEMO BOX HIDDEN UNTIL CLICKED)
             ============================================================== */}
         {flagship ? (
           <article
             id="flagship"
             className="mt-10 scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8"
           >
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-              {/* Left (5 cols): Narrative, Key Metrics, Stack & Links */}
-              <div className="min-w-0 lg:col-span-5">
+            <div className={demoOpen ? 'grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10' : 'grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10'}>
+              {/* Narrative & Actions */}
+              <div className={demoOpen ? 'min-w-0 lg:col-span-5' : 'min-w-0 lg:col-span-7'}>
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-subtle)] uppercase">
                   <span className="font-semibold text-[var(--text)]">01 / Flagship</span>
                   <span aria-hidden="true">·</span>
@@ -94,16 +95,6 @@ export function ProjectsSection() {
                   {flagship.summary}
                 </p>
 
-                {/* Clean inline key metrics */}
-                <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-[var(--border)] py-4">
-                  {flagship.metrics.slice(0, 4).map((m) => (
-                    <div key={m.label}>
-                      <dt className="font-mono text-base font-bold text-[var(--text)] tabular-nums">{m.value}</dt>
-                      <dd className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">{m.label}</dd>
-                    </div>
-                  ))}
-                </dl>
-
                 {/* Minimal monochrome stack pills */}
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {flagship.techStack.slice(0, 6).map((tech) => (
@@ -119,20 +110,15 @@ export function ProjectsSection() {
                 {/* Primary & Secondary Actions */}
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   {flagship.interactiveDemo ? (
-                    <a
-                      href={flagship.interactiveDemo.src}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
+                    <button
+                      type="button"
+                      onClick={() => setDemoOpen((prev) => !prev)}
+                      aria-expanded={demoOpen}
+                      className="group inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
                     >
-                      <span>Open Interactive Demo</span>
-                      <span
-                        aria-hidden="true"
-                        className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
-                      >
-                        ↗
-                      </span>
-                    </a>
+                      <span>{demoOpen ? 'Close Interactive Demo' : 'Open Interactive Demo'}</span>
+                      <span aria-hidden="true">{demoOpen ? '✕' : '→'}</span>
+                    </button>
                   ) : null}
 
                   <Link
@@ -150,22 +136,38 @@ export function ProjectsSection() {
                 </div>
               </div>
 
-              {/* Right (7 cols): Straight, Level Full-Resolution Live Preview Frame */}
-              <div className="min-w-0 lg:col-span-7">
-                <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]">
-                  {/* Monochrome Browser Chrome */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+              {/* When collapsed: clean 2x2 key metrics summary on the right (no iframe box!) */}
+              {!demoOpen ? (
+                <div className="min-w-0 lg:col-span-5">
+                  <dl className="grid grid-cols-2 gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
+                    {flagship.metrics.slice(0, 4).map((m) => (
+                      <div key={m.label}>
+                        <dt className="font-mono text-lg font-bold text-[var(--text)] tabular-nums">{m.value}</dt>
+                        <dd className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">{m.label}</dd>
+                        {m.detail ? (
+                          <dd className="mt-0.5 font-mono text-[10.5px] text-[var(--text-subtle)]">{m.detail}</dd>
+                        ) : null}
                       </div>
-                      <span className="min-w-0 truncate rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
-                        {flagship.interactiveDemo?.urlLabel ?? 'sa-health-plus.demo / interactive-showcase'}
-                      </span>
-                    </div>
-                    {flagship.interactiveDemo ? (
+                    ))}
+                  </dl>
+                </div>
+              ) : null}
+
+              {/* When opened: exact original live preview box */}
+              {demoOpen && flagship.interactiveDemo ? (
+                <div className="min-w-0 lg:col-span-7">
+                  <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+                          <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                        </div>
+                        <span className="min-w-0 truncate rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                          {flagship.interactiveDemo.urlLabel}
+                        </span>
+                      </div>
                       <a
                         href={flagship.interactiveDemo.src}
                         target="_blank"
@@ -174,22 +176,18 @@ export function ProjectsSection() {
                       >
                         Full Screen ↗
                       </a>
-                    ) : null}
-                  </div>
+                    </div>
 
-                  {/* Level Live Showcase Iframe */}
-                  {flagship.interactiveDemo ? (
                     <div className="relative h-[380px] w-full overflow-hidden bg-[#f3f6f8] sm:h-[440px] lg:h-[480px]">
                       <iframe
                         src={flagship.interactiveDemo.src}
                         title={flagship.interactiveDemo.title}
-                        loading="lazy"
                         className="h-[740px] w-[200%] origin-top-left scale-50 border-0 sm:w-[166.67%] sm:scale-[0.6] lg:w-[153.85%] lg:scale-[0.65]"
                       />
                     </div>
-                  ) : null}
+                  </div>
                 </div>
-              </div>
+              ) : null}
             </div>
           </article>
         ) : null}

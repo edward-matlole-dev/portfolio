@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArchitectureDiagram } from '@/components/ArchitectureDiagram'
+import { InteractiveDemoToggle } from '@/components/InteractiveDemoToggle'
 import { ScreenshotGallery } from '@/components/ScreenshotGallery'
 import { VirtualBoxTopologyDiagram } from '@/components/VirtualBoxTopologyDiagram'
 import { PROFILE } from '@/data/profile'
@@ -174,79 +175,8 @@ export default async function ProjectCaseStudyPage({
           </div>
         </section>
 
-        {/* Interactive Live Showcase Preview */}
-        {project.interactiveDemo ? (
-          <section id="interactive-demo" aria-label={project.interactiveDemo.title} className="scroll-mt-24">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-2xl">
-                <p className="font-mono text-xs font-medium tracking-wider text-[var(--text-subtle)] uppercase">
-                  Live Interactive Preview
-                </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)]">
-                  {project.interactiveDemo.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-                  {project.interactiveDemo.subtitle}
-                </p>
-              </div>
-              <a
-                href={project.interactiveDemo.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
-              >
-                <span>Open Full-Screen Demo</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
-                >
-                  ↗
-                </span>
-              </a>
-            </div>
-
-            <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-              {/* Monochrome Browser Chrome */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                  </div>
-                  <div className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
-                    {project.interactiveDemo.urlLabel}
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  {project.interactiveDemo.badge ? (
-                    <span className="font-mono text-[11px] text-[var(--text-subtle)]">
-                      {project.interactiveDemo.badge}
-                    </span>
-                  ) : null}
-                  <a
-                    href={project.interactiveDemo.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-[11px] font-medium text-[var(--text)] transition-colors duration-200 hover:text-[var(--text-muted)]"
-                  >
-                    New Tab ↗
-                  </a>
-                </div>
-              </div>
-
-              {/* Responsive Embedded Iframe */}
-              <div className="w-full bg-[#F3F6F8]">
-                <iframe
-                  src={project.interactiveDemo.src}
-                  title={project.interactiveDemo.title}
-                  loading="lazy"
-                  className="block h-[640px] w-full border-0 sm:h-[740px] lg:h-[820px]"
-                />
-              </div>
-            </div>
-          </section>
-        ) : null}
+        {/* Interactive Live Showcase (box hidden until "Open Interactive Demo" is clicked) */}
+        {project.interactiveDemo ? <InteractiveDemoToggle demo={project.interactiveDemo} /> : null}
 
         {/* Visual Architecture / Topology Diagram */}
         {project.slug === 'sa-health-plus' ? (
