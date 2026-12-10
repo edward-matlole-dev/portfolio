@@ -1,20 +1,99 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PROFILE } from '@/data/profile'
 import { useTheme } from './ThemeProvider'
 
 const NAV_LINKS = [
-  { label: 'Work', href: '/#projects' },
-  { label: 'Capabilities', href: '/#competencies' },
-  { label: 'Background', href: '/#background' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Work', href: '/#projects', sectionId: 'projects' },
+  { label: 'Capabilities', href: '/#competencies', sectionId: 'competencies' },
+  { label: 'Background', href: '/#background', sectionId: 'background' },
+  { label: 'Contact', href: '/#contact', sectionId: 'contact' },
 ] as const
+
+type NavSectionId = (typeof NAV_LINKS)[number]['sectionId']
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeId, setActiveId] = useState<NavSectionId>('projects')
+  const [hoveredId, setHoveredId] = useState<NavSectionId | null>(null)
+  const linkRefs = useRef<Partial<Record<NavSectionId, HTMLAnchorElement | null>>>({})
+  const indicatorRef = useRef<HTMLSpanElement | null>(null)
+  const hasPositionedRef = useRef(false)
+
+  const currentId: NavSectionId = hoveredId ?? activeId
+
+  // Position instantly on first paint, then smoothly glide the orange underline across nav options
+  useEffect(() => {
+    const syncIndicator = () => {
+      const el = linkRefs.current[currentId]
+      const bar = indicatorRef.current
+      if (!el || !bar) return
+      const inset = 12 // matches px-3 horizontal link padding
+      if (!hasPositionedRef.current) {
+        bar.style.transition = 'none'
+      } else {
+        bar.style.transition =
+          'left 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1)'
+      }
+      bar.style.left = `${el.offsetLeft + inset}px`
+      bar.style.width = `${Math.max(0, el.offsetWidth - inset * 2)}px`
+      if (!hasPositionedRef.current) {
+        hasPositionedRef.current = true
+      }
+    }
+
+    syncIndicator()
+    window.addEventListener('resize', syncIndicator)
+    return () => window.removeEventListener('resize', syncIndicator)
+  }, [currentId])
+
+  // Track the visible section on scroll & URL hash changes so the line moves across options naturally
+  useEffect(() => {
+    const syncFromScroll = () => {
+      const scrollY = window.scrollY
+      const viewportBottom = scrollY + window.innerHeight
+      const docHeight = document.documentElement.scrollHeight
+
+      // If near the very bottom of the page, highlight Contact
+      if (docHeight > window.innerHeight && viewportBottom >= docHeight - 60) {
+        setActiveId('contact')
+        return
+      }
+
+      const threshold = scrollY + 140
+      let matched: NavSectionId = 'projects'
+      for (const item of NAV_LINKS) {
+        const section = document.getElementById(item.sectionId)
+        if (section && section.offsetTop <= threshold) {
+          matched = item.sectionId
+        }
+      }
+      setActiveId(matched)
+    }
+
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace(/^#/, '')
+      const found = NAV_LINKS.find((item) => item.sectionId === hash)
+      if (found) {
+        setActiveId(found.sectionId)
+        return true
+      }
+      return false
+    }
+
+    if (!syncFromHash()) {
+      syncFromScroll()
+    }
+    window.addEventListener('scroll', syncFromScroll, { passive: true })
+    window.addEventListener('hashchange', syncFromHash)
+    return () => {
+      window.removeEventListener('scroll', syncFromScroll)
+      window.removeEventListener('hashchange', syncFromHash)
+    }
+  }, [])
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--text)]/80 bg-[var(--bg)]/92 backdrop-blur-md dark:border-white/20">
@@ -41,25 +120,39 @@ export function Navbar() {
           />
         </div>
 
-        {/* Desktop navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-2 md:flex">
-          {NAV_LINKS.map((item, idx) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`relative rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 hover:bg-[var(--surface-subtle)] hover:text-[var(--text)] ${
-                idx === 0 ? 'text-[var(--text)]' : 'text-[var(--text-muted)]'
-              }`}
-            >
-              <span>{item.label}</span>
-              {idx === 0 ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute right-3 bottom-0.5 left-3 h-[1.5px] bg-[#ea580c]"
-                />
-              ) : null}
-            </Link>
-          ))}
+        {/* Desktop navigation with sliding orange active/hover indicator */}
+        <nav
+          aria-label="Primary navigation"
+          className="relative hidden items-center gap-2 md:flex"
+          onMouseLeave={() => setHoveredId(null)}
+        >
+          {NAV_LINKS.map((item) => {
+            const isHighlighted = currentId === item.sectionId
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                ref={(node) => {
+                  linkRefs.current[item.sectionId] = node
+                }}
+                onMouseEnter={() => setHoveredId(item.sectionId)}
+                onFocus={() => setHoveredId(item.sectionId)}
+                onBlur={() => setHoveredId(null)}
+                onClick={() => setActiveId(item.sectionId)}
+                className={`relative rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 hover:bg-[var(--surface-subtle)] hover:text-[var(--text)] ${
+                  isHighlighted ? 'text-[var(--text)]' : 'text-[var(--text-muted)]'
+                }`}
+              >
+                <span>{item.label}</span>
+              </Link>
+            )
+          })}
+          <span
+            ref={indicatorRef}
+            aria-hidden="true"
+            style={{ left: 12, width: 32 }}
+            className="pointer-events-none absolute bottom-0.5 h-[1.5px] bg-[#ea580c]"
+          />
         </nav>
 
         <div className="flex items-center gap-3">
@@ -123,16 +216,27 @@ export function Navbar() {
           className="border-t border-[var(--border)] bg-[var(--surface)] px-6 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-colors duration-200 hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const isActive = activeId === item.sectionId
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => {
+                    setActiveId(item.sectionId)
+                    setMenuOpen(false)
+                  }}
+                  className={`flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 hover:bg-[var(--surface-subtle)] hover:text-[var(--text)] ${
+                    isActive ? 'text-[var(--text)]' : 'text-[var(--text-muted)]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive ? (
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" />
+                  ) : null}
+                </Link>
+              )
+            })}
             <Link
               href="/projects/sa-health-plus/"
               onClick={() => setMenuOpen(false)}
