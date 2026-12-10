@@ -87,7 +87,7 @@ export default function HomePage() {
       {/* ================================================================
           CORE COMPETENCIES — PY-20
           ================================================================ */}
-      <section id="competencies" className="scroll-mt-20 border-t border-[var(--border)] bg-[var(--surface-subtle)]/70 py-20">
+      <section id="competencies" className="scroll-mt-20 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
@@ -226,7 +226,7 @@ export default function HomePage() {
       {/* ================================================================
           CONTACT — PY-20
           ================================================================ */}
-      <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] bg-[var(--surface-subtle)]/70 py-20">
+      <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
