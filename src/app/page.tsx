@@ -134,8 +134,8 @@ export default function HomePage() {
                   <img
                     src="/images/matlole-portrait.png"
                     alt="Matlole Edward Rabopape — portrait"
-                    width={479}
-                    height={645}
+                    width={472}
+                    height={648}
                     decoding="async"
                     fetchPriority="high"
                     className="h-[95%] w-auto max-w-[82%] object-contain object-bottom"
