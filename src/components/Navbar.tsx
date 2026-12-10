@@ -17,38 +17,56 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[var(--text)]/80 bg-[var(--bg)]/92 backdrop-blur-md dark:border-white/20">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link
-          href="/"
-          className="group flex items-center gap-3 text-sm font-semibold tracking-tight text-[var(--text)]"
-          onClick={() => setMenuOpen(false)}
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] font-mono text-xs font-bold text-[var(--text)] transition-colors duration-200 group-hover:border-[var(--text)]">
-            MR
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-display font-bold">{PROFILE.shortName}</span>
-            <span className="font-mono text-[10.5px] font-normal text-[var(--text-subtle)]">
-              Systems · Security
+        <div className="flex items-center gap-5">
+          <Link
+            href="/"
+            className="group flex items-center gap-3 text-sm font-semibold tracking-tight text-[var(--text)]"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] font-mono text-xs font-bold text-[var(--text)] transition-colors duration-200 group-hover:border-[var(--text)]">
+              MR
             </span>
-          </span>
-        </Link>
+            <span className="flex flex-col leading-tight">
+              <span className="font-display font-bold">{PROFILE.shortName}</span>
+              <span className="font-mono text-[10.5px] font-normal text-[var(--text-subtle)]">
+                Systems · Security
+              </span>
+            </span>
+          </Link>
+          <span
+            aria-hidden="true"
+            className="hidden h-7 w-px bg-[var(--text)]/75 md:block dark:bg-white/25"
+          />
+        </div>
 
         {/* Desktop navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((item) => (
+        <nav aria-label="Primary navigation" className="hidden items-center gap-2 md:flex">
+          {NAV_LINKS.map((item, idx) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-1.5 text-[13px] font-medium text-[var(--text-muted)] transition-colors duration-200 hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
+              className={`relative rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 hover:bg-[var(--surface-subtle)] hover:text-[var(--text)] ${
+                idx === 0 ? 'text-[var(--text)]' : 'text-[var(--text-muted)]'
+              }`}
             >
-              {item.label}
+              <span>{item.label}</span>
+              {idx === 0 ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-3 bottom-0.5 left-3 h-[1.5px] bg-[#ea580c]"
+                />
+              ) : null}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="hidden h-7 w-px bg-[var(--text)]/75 md:block dark:bg-white/25"
+          />
           <button
             type="button"
             onClick={toggleTheme}
@@ -69,12 +87,12 @@ export function Navbar() {
 
           <Link
             href="/projects/sa-health-plus/"
-            className="group hidden items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 py-1.5 font-mono text-[11.5px] font-medium text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)] sm:inline-flex"
+            className="group hidden items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 py-1.5 font-mono text-[11.5px] font-medium text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)] sm:inline-flex"
           >
             <span>SA Health+</span>
             <span
               aria-hidden="true"
-              className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+              className="inline-block text-[#ea580c] transition-transform duration-200 group-hover:translate-x-0.5"
             >
               →
             </span>
