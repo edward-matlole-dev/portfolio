@@ -580,7 +580,7 @@ export const PROJECTS: readonly Project[] = [
     featured: false,
     isTemplate: false,
     summary:
-      'An isolated multi-VM Oracle VirtualBox lab anchored by a pfSense virtual firewall/router, Kali Linux auditing workstation, hardened Ubuntu host, and intentionally vulnerable Metasploitable & DVWA targets—built to practice CompTIA Network+ (N10-009) segmentation, packet analysis, OWASP Top 10 testing, and defensive remediation safely.',
+      'An isolated multi-VM Oracle VirtualBox lab anchored by a pfSense virtual firewall/router, Kali Linux auditing workstation, hardened Ubuntu host, and intentionally vulnerable Metasploitable & DVWA targets—built to practice CompTIA Network+ (N10-009) segmentation, packet analysis, OWASP Top 10 testing, and defensive remediation safely. Maintained locally as a virtualized lab environment (not hosted on GitHub).',
     problem:
       'Developing practical fluency in subnetting, firewall rule enforcement, packet analysis, and vulnerability assessment requires hands-on testing against real services and misconfigurations—which cannot be done safely on production or shared home/campus networks without strict containment.',
     solution:
@@ -618,13 +618,7 @@ export const PROJECTS: readonly Project[] = [
       { value: 'OWASP', label: 'Web AppSec Scope', detail: 'SQLi, XSS & broken auth in DVWA' },
       { value: 'PCAP', label: 'Traffic Verification', detail: 'Wireshark & Nmap before/after checks' },
     ],
-    links: [
-      {
-        label: 'GitHub Profile',
-        href: 'https://github.com/edward-matlole-dev',
-        external: true,
-      },
-    ],
+    links: [],
     screenshots: [
       {
         title: 'Segmented VirtualBox Multi-VM Network Topology',
