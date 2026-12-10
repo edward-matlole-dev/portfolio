@@ -73,7 +73,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: readonly Proje
               >
                 <Image
                   src={shot.src}
-                  alt={`${shot.title} — ${shot.placeholderTag}`}
+                  alt={`${shot.title} (${shot.placeholderTag})`}
                   width={1440}
                   height={900}
                   unoptimized

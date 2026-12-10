@@ -39,7 +39,7 @@ export function InteractiveDemoToggle({ demo }: { demo: ProjectInteractiveDemo }
         </div>
       </div>
 
-      {/* Browser Frame Box — hidden until "Open Interactive Demo" is clicked */}
+      {/* Browser Frame Box, hidden until "Open Interactive Demo" is clicked */}
       {open ? (
         <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">

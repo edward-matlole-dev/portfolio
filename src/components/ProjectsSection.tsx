@@ -69,7 +69,7 @@ export function ProjectsSection() {
         </div>
 
         {/* ==============================================================
-            FEATURED FLAGSHIP — SA HEALTH+ (DEMO BOX HIDDEN UNTIL CLICKED)
+            FEATURED FLAGSHIP: SA HEALTH+ (DEMO BOX HIDDEN UNTIL CLICKED)
             ============================================================== */}
         {flagship ? (
           <article
@@ -193,7 +193,7 @@ export function ProjectsSection() {
         ) : null}
 
         {/* ==============================================================
-            REMAINING PROJECTS — CLEAN 3-COLUMN EQUAL-HEIGHT CARD GRID
+            REMAINING PROJECTS: CLEAN 3-COLUMN EQUAL-HEIGHT CARD GRID
             ============================================================== */}
         {supporting.length > 0 ? (
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">

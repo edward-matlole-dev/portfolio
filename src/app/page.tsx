@@ -6,7 +6,7 @@ export default function HomePage() {
   return (
     <main>
       {/* ================================================================
-          HERO — SWISS EDITORIAL TWO-COLUMN COMPOSITION + PERSONAL PORTRAIT
+          HERO: SWISS EDITORIAL TWO-COLUMN COMPOSITION + PERSONAL PORTRAIT
           ================================================================ */}
       <section className="border-b border-[var(--border)]">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:py-24">
@@ -118,7 +118,7 @@ export default function HomePage() {
                   </g>
                 </svg>
 
-                {/* Small supporting technical signature — clear of face on desktop & mobile */}
+                {/* Small supporting technical signature, clear of face on desktop and mobile */}
                 <div
                   aria-label="Build. Secure. Innovate."
                   className="absolute top-[13%] right-0 z-20 rounded-md bg-[#111827] px-2.5 py-1 font-mono text-[10px] font-medium tracking-tight text-white shadow-sm sm:px-3 sm:py-1.5 sm:text-[11px] dark:border dark:border-white/15 dark:bg-[#141414]"
@@ -133,7 +133,7 @@ export default function HomePage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/matlole-portrait.png"
-                    alt="Matlole Edward Rabopape — portrait"
+                    alt="Portrait of Matlole Edward Rabopape"
                     width={472}
                     height={648}
                     decoding="async"
@@ -163,12 +163,12 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          SELECTED WORK — FLAGSHIP SHOWCASE + 3-COLUMN ALIGNED CARD GRID
+          SELECTED WORK: FLAGSHIP SHOWCASE + 3-COLUMN ALIGNED CARD GRID
           ================================================================ */}
       <ProjectsSection />
 
       {/* ================================================================
-          CORE COMPETENCIES — PY-20
+          CORE COMPETENCIES (PY-20)
           ================================================================ */}
       <section id="competencies" className="scroll-mt-20 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
@@ -180,8 +180,8 @@ export default function HomePage() {
               Systems, Security &amp; Software Depth
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-              Practical depth spanning workstation hardware diagnostics, segmented virtual networks, hardened
-              relational databases, and offline-resilient applications.
+              Practical experience spanning workstation hardware diagnostics, segmented virtual networks, hardened
+              relational databases, and applications built to keep working offline.
             </p>
           </div>
 
@@ -224,7 +224,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          EDUCATION, CERTIFICATIONS & EXPERIENCE — LEFT-RAIL TIMELINE, PY-20
+          EDUCATION, CERTIFICATIONS & EXPERIENCE: LEFT-RAIL TIMELINE
           ================================================================ */}
       <section id="background" className="scroll-mt-20 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
@@ -307,7 +307,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          CONTACT — PY-20
+          CONTACT (PY-20)
           ================================================================ */}
       <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
@@ -347,7 +347,7 @@ export default function HomePage() {
                 <div>
                   <div className="font-mono text-[11px] text-[var(--text-subtle)] uppercase">Curriculum Vitae</div>
                   <div className="mt-0.5 text-sm font-semibold text-[var(--text)] sm:text-base">
-                    Matlole Edward Rabopape — Public CV (PDF)
+                    Matlole Edward Rabopape, Public CV (PDF)
                   </div>
                 </div>
                 <span className="font-mono text-xs text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--text)]">

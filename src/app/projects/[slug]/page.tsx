@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { slug } = await params
   const project = getProjectBySlug(slug)
   if (!project) return { title: 'Project Not Found' }
-  const fullTitle = `${project.title} — Case Study`
+  const fullTitle = `${project.title} | Case Study`
   const canonicalPath = `/projects/${project.slug}/`
   return {
     title: fullTitle,
@@ -38,7 +38,7 @@ export async function generateMetadata({
           url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: `${project.title} — ${PROFILE.name} Portfolio`,
+          alt: `${project.title}, ${PROFILE.name} Portfolio`,
         },
       ],
     },
@@ -212,7 +212,7 @@ export default async function ProjectCaseStudyPage({
             <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-subtle)] uppercase">
               Security &amp; Privacy Controls
             </p>
-            <h2 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--text)]">Defense-in-Depth Hardening</h2>
+            <h2 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--text)]">Layered Security Hardening</h2>
             <ul className="mt-4 space-y-3 text-sm text-[var(--text-muted)]">
               {project.securityControls.map((item) => (
                 <li key={item} className="flex gap-3">
@@ -224,10 +224,10 @@ export default async function ProjectCaseStudyPage({
           </div>
         </section>
 
-        {/* Deep-Dive Case Study Sections */}
+        {/* Detailed Case Study Sections */}
         <section>
           <p className="font-mono text-xs font-medium tracking-wider text-[var(--text-subtle)] uppercase">
-            Deep-Dive Workflows
+            Detailed Workflows
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)]">
             How the System Works Under the Hood
@@ -265,7 +265,7 @@ export default async function ProjectCaseStudyPage({
             <p className="font-mono text-xs font-medium tracking-wider text-[var(--text-subtle)] uppercase">
               Architectural Decisions
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)]">Key Engineering Trade-Offs</h2>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)]">Key Engineering Tradeoffs</h2>
             <div className="mt-6 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 <thead>
@@ -299,7 +299,7 @@ export default async function ProjectCaseStudyPage({
               Interface &amp; System Artefacts
             </h2>
             <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-              Click any capture to inspect full-resolution details in the lightbox (supports keyboard navigation).
+              Click any screenshot to inspect it at full resolution in the lightbox (supports keyboard navigation).
             </p>
             <ScreenshotGallery screenshots={project.screenshots} />
           </section>

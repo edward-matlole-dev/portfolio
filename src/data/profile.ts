@@ -25,7 +25,7 @@ export const PROFILE = {
   location: 'Johannesburg, ZA',
   availability: 'Available for 2027 Graduate & Security/Systems Roles',
   intro:
-    'I design and build resilient full-stack applications, hardened PostgreSQL databases, and secure network environments. My work focuses on real-world reliability—enforcing defense-in-depth access controls, cryptographic offline continuity, and privacy-safe analytics for high-stakes environments.',
+    'I design and build resilient full-stack applications, hardened PostgreSQL databases, and secure network environments. My work focuses on practical reliability, with layered access controls, cryptographic offline continuity, and analytics that protect privacy in critical environments.',
   email: 'edwardmatlole1221@gmail.com',
   githubUrl: 'https://github.com/edward-matlole-dev',
   githubHandle: '@edward-matlole-dev',
@@ -33,10 +33,10 @@ export const PROFILE = {
   cvUrl: '/Matlole_Edward_Rabopape_CV.pdf',
   cvFilename: 'Matlole_Edward_Rabopape_CV.pdf',
   heroStats: [
-    { value: '37 / 37', label: 'RLS-Hardened Tables in Production Schema' },
+    { value: '37 / 37', label: 'Tables Protected with Row-Level Security' },
     { value: '81%', label: 'Cyber Security Mark (Highest BSc IT Module)' },
     { value: '68', label: 'Versioned PostgreSQL Migrations Shipped' },
-    { value: '14 / 14', label: 'Automated Live-DB Security & Contract Suites' },
+    { value: '14 / 14', label: 'Automated Live Database Security & Contract Suites' },
   ],
 } as const
 
@@ -46,9 +46,9 @@ export const COMPETENCIES: readonly CompetencyPillar[] = [
     title: 'Systems & Network Engineering',
     subtitle: 'Infrastructure, Troubleshooting & Segmented Labs',
     summary:
-      'Hands-on hardware diagnostics, server-room exposure, virtualised network segmentation, and disciplined troubleshooting from physical layer up to application telemetry.',
+      'Hands-on hardware diagnostics, server room experience, virtualised network segmentation, and methodical troubleshooting from the physical layer up to application telemetry.',
     highlights: [
-      'Component-level workstation diagnostics, repair, and enterprise server-room infrastructure exposure',
+      'Workstation hardware diagnostics, component repair, and enterprise server room infrastructure experience',
       'Segmented VirtualBox network labs for packet inspection, firewall rules, and defensive security testing',
       'Preparing for CompTIA A+ and CompTIA Network+ (N10-009) industry certifications',
     ],
@@ -57,26 +57,26 @@ export const COMPETENCIES: readonly CompetencyPillar[] = [
   {
     id: 'security-database',
     title: 'Application Security & Database Hardening',
-    subtitle: 'PostgreSQL RLS, POPIA Privacy & Zero-Trust RPCs',
+    subtitle: 'PostgreSQL RLS, POPIA Privacy & Zero Trust RPCs',
     summary:
-      'Enforcing least-privilege boundaries directly in the database engine so client bugs can never expose sensitive records or cross-tenant data.',
+      'Enforcing least privilege boundaries directly inside the database engine so client bugs can never expose sensitive records or data from another clinic.',
     highlights: [
-      '100% Row-Level Security across 37 PostgreSQL tables plus service-role-only token/audit ledgers',
-      '60 hardened SECURITY DEFINER functions with pinned search_path, zero client-callable triggers, and enforced per-request nonce CSP',
-      'POPIA consent workflows, blind exact-match patient lookups, and < 5 small-cell disclosure suppression',
+      '100% Row-Level Security across 37 PostgreSQL tables, plus token and audit tables restricted to the service role',
+      '60 hardened SECURITY DEFINER functions with pinned search_path, no triggers callable by clients, and a strict nonce Content Security Policy on every request',
+      'POPIA consent workflows, blind exact match patient lookups, and privacy suppression for counts under 5',
     ],
     tools: ['PostgreSQL 17', 'Supabase RLS', 'Deno Edge Functions', 'Web Crypto API', 'Nonce CSP', 'POPIA'],
   },
   {
     id: 'fullstack-offline',
-    title: 'Full-Stack & Offline-First Development',
+    title: 'Full-Stack & Offline Development',
     subtitle: 'Next.js, TypeScript, React Native & Data Visualisation',
     summary:
-      'Building fast, accessible web and mobile software engineered to survive real South African load-shedding and connectivity drops without losing user work.',
+      'Building fast, accessible web and mobile software designed to handle real South African load shedding and connectivity drops without losing user work.',
     highlights: [
-      'Next.js 16 (App Router) & React 19 SSR portals paired with Expo SDK 58 / React Native cross-platform apps',
-      'Browser-side PBKDF2 + AES-256-GCM encrypted IndexedDB vaults, ES256 signed 8-hour offline leases, and idempotent FIFO sync',
-      'Automated static & live-database verification pipelines via TypeScript, ESLint, and GitHub Actions CI',
+      'Next.js 16 (App Router) and React 19 SSR portals paired with Expo SDK 58 / React Native cross-platform apps',
+      'Encrypted IndexedDB vaults in the browser using PBKDF2 and AES-256-GCM, ES256 signed 8-hour offline leases, and idempotent FIFO sync',
+      'Automated static and live database verification pipelines using TypeScript, ESLint, and GitHub Actions CI',
     ],
     tools: ['TypeScript', 'Next.js 16', 'React Native / Expo', 'Tailwind CSS', 'IndexedDB', 'GitHub Actions'],
   },
@@ -89,11 +89,11 @@ export const TIMELINE: readonly TimelineEntry[] = [
     title: 'Bachelor of Science in Information Technology (BSc IT)',
     organization: 'Richfield Graduate Institute of Technology',
     location: 'Newtown Campus, Johannesburg · NQF Level 7 (SAQA ID 122369)',
-    period: '2024 – Dec 2026 (Graduation: June 2027)',
+    period: '2024 to Dec 2026 (Graduation: June 2027)',
     statusBadge: 'Completed Dec 2026',
     highlights: [
-      'Emerging Technology major with 67.50% overall average (improved nearly 7 percentage points year-over-year).',
-      'Key distinctions & strong modules: Cyber Security (81%, highest mark), Programming 512 (78%), Cloud Computing (74%), Programming 621 (72%), Data Manipulation & Visualisation (71%), Machine Learning (69%), Artificial Intelligence (68%).',
+      'Emerging Technology major with a 67.50% overall average, improving by nearly 7 percentage points each year.',
+      'Key distinctions and strong modules: Cyber Security (81%, highest mark), Programming 512 (78%), Cloud Computing (74%), Programming 621 (72%), Data Manipulation & Visualisation (71%), Machine Learning (69%), and Artificial Intelligence (68%).',
       'Completed Database Systems, Big Data & IoT, Data Science, Statistics for Data Science, Software Engineering, Mobile App Development, IT Project (SA Health+), and Autonomous Systems & Robotics.',
     ],
   },
@@ -102,12 +102,12 @@ export const TIMELINE: readonly TimelineEntry[] = [
     kind: 'certification',
     title: 'CompTIA A+ & CompTIA Network+ (N10-009)',
     organization: 'CompTIA Certification Track',
-    location: 'Self-Directed Lab & Exam Preparation',
+    location: 'Independent Lab & Exam Preparation',
     period: 'In Progress',
     statusBadge: 'In Progress',
     highlights: [
-      'Building structured mastery across hardware/OS troubleshooting, enterprise networking, subnetting, routing/switching, network security, and fault isolation.',
-      'Reinforcing exam domains through hands-on VirtualBox multi-subnet labs and packet analysis exercises.',
+      'Building structured mastery across hardware and OS troubleshooting, enterprise networking, subnetting, routing and switching, network security, and fault isolation.',
+      'Reinforcing exam topics through practical VirtualBox multi-subnet labs and packet analysis exercises.',
     ],
   },
   {
@@ -118,8 +118,8 @@ export const TIMELINE: readonly TimelineEntry[] = [
     location: '5 Star Business Park, Honeydew, Johannesburg',
     period: 'Dec 2024',
     highlights: [
-      'Isolated component-level hardware failures in simulated and live faulty desktops using systematic root-cause troubleshooting, then repaired and upgraded machines.',
-      'Gained exposure to enterprise server-room infrastructure and network architecture; completed technical mentoring linking hardware reliability to software architecture.',
+      'Isolated hardware failures in simulated and live faulty desktops through systematic troubleshooting, then repaired and upgraded the machines.',
+      'Gained exposure to enterprise server room infrastructure and network architecture, and completed technical mentoring linking hardware reliability to software architecture.',
     ],
   },
   {

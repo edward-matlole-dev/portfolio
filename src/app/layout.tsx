@@ -31,9 +31,9 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ||
   'https://edward-matlole-dev.github.io/portfolio'
 
-const SITE_TITLE = `${PROFILE.name} — Security, Network & Full-Stack Systems Portfolio`
+const SITE_TITLE = `${PROFILE.name} | Security, Network & Full-Stack Systems Portfolio`
 const SITE_DESCRIPTION =
-  'Portfolio of Matlole Edward Rabopape — BSc IT graduate in Johannesburg, South Africa building offline-first full-stack systems, RLS-hardened PostgreSQL backends, Java/MySQL applications, and isolated VirtualBox security labs. Featuring SA Health+.'
+  'Portfolio of Matlole Edward Rabopape, a BSc IT graduate in Johannesburg, South Africa building offline full-stack systems, hardened PostgreSQL backends, Java and MySQL applications, and isolated VirtualBox security labs. Featuring SA Health+.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: `${PROFILE.name} — Security, Network & Full-Stack Systems Portfolio`,
+        alt: `${PROFILE.name} | Security, Network & Full-Stack Systems Portfolio`,
       },
     ],
   },

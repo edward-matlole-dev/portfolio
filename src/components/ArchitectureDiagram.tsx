@@ -7,7 +7,7 @@ export function ArchitectureDiagram({ compact = false }: { compact?: boolean }) 
             System Topology
           </p>
           <h3 className="mt-0.5 text-sm font-bold tracking-tight text-[var(--text)] sm:text-base">
-            SA Health+ Two-App, Zero-Trust Backend
+            SA Health+ Dual-Client, Zero Trust Backend
           </h3>
         </div>
         <span className="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-muted)]">
@@ -25,7 +25,7 @@ export function ArchitectureDiagram({ compact = false }: { compact?: boolean }) 
             </span>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
-            21 protected routes for Reception, Nurse, Clinic Admin &amp; Super Admin. Enforced per-request nonce CSP in{' '}
+            21 protected routes for Reception, Nurse, Clinic Admin &amp; Super Admin. Enforced nonce CSP on every request in{' '}
             <code className="font-mono text-[11px] text-[var(--text)]">src/proxy.ts</code> + PBKDF2 / AES-256-GCM
             IndexedDB offline vault.
           </p>
@@ -39,8 +39,8 @@ export function ArchitectureDiagram({ compact = false }: { compact?: boolean }) 
             </span>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
-            13 screens across 5 South African languages (en, zu, st, xh, af). Live queue room-call alerts, offline home
-            clinic hours, self-service OTP PIN recovery &amp; POPIA transfer consent.
+            13 screens across 5 South African languages (en, zu, st, xh, af). Live queue room call alerts, offline home
+            clinic hours, self service OTP PIN recovery &amp; POPIA transfer consent.
           </p>
         </div>
       </div>
@@ -83,11 +83,11 @@ export function ArchitectureDiagram({ compact = false }: { compact?: boolean }) 
               PostgreSQL 17 · 68 Migrations · 37 Public RLS Tables + private.offline_hmac_keys
             </span>
             <span className="font-mono text-[11px] font-medium text-[var(--text-muted)]">
-              14/14 Live-DB Verification Suites
+              14/14 Live Database Verification Suites
             </span>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
-            Zero-PHI admin isolation · Immutable <code className="font-mono text-[11px]">recorded_clinic_id</code>{' '}
+            Strict admin isolation from patient data · Immutable <code className="font-mono text-[11px]">recorded_clinic_id</code>{' '}
             provenance · 116 DoH e-TIC indicators · 89/89 SA STG vitals parity · Daily cleanup via{' '}
             <code className="font-mono text-[11px]">purge_expired_operational_artifacts()</code>.
           </p>
