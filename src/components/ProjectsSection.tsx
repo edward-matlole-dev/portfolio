@@ -182,6 +182,9 @@ export function ProjectsSection() {
                       <iframe
                         src={flagship.interactiveDemo.src}
                         title={flagship.interactiveDemo.title}
+                        sandbox="allow-scripts"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
                         className="h-[740px] w-[200%] origin-top-left scale-50 border-0 sm:w-[166.67%] sm:scale-[0.6] lg:w-[153.85%] lg:scale-[0.65]"
                       />
                     </div>

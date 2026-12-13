@@ -23,6 +23,13 @@
 # misc
 .DS_Store
 *.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# local internal notes (keep local machine paths out of public repo)
+HANDOVER.md
 
 # debug
 npm-debug.log*

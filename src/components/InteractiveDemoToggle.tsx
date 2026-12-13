@@ -72,6 +72,9 @@ export function InteractiveDemoToggle({ demo }: { demo: ProjectInteractiveDemo }
             <iframe
               src={demo.src}
               title={demo.title}
+              sandbox="allow-scripts"
+              referrerPolicy="no-referrer"
+              loading="lazy"
               className="block h-[640px] w-full border-0 sm:h-[740px] lg:h-[820px]"
             />
           </div>

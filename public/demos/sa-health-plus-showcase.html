@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none';"
+  />
   <title>SA Health+ | Interactive System Showcase (Staff Portal + 5-Language Patient App)</title>
   <style>
     :root {
@@ -955,6 +959,15 @@
     // =========================================================================
     // 1. RECEPTION & DAILY QUEUE
     // =========================================================================
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     let nextSeq = 18;
     const queueData = [
       { ticket: 'A014', name: 'Sipho Dlamini (Demo)', pnum: 'SA-0041821', reason: 'Chronic BP & Diabetes', priority: 'urgent', status: 'in_consultation', room: 'Room 2', grant: false },
@@ -970,9 +983,10 @@
       document.getElementById('nav-q-badge').textContent = String(waitingCount);
 
       list.innerHTML = queueData.map((q, idx) => {
+        const safeRoom = escapeHtml(q.room || '');
         const statusPill =
-          q.status === 'in_consultation' ? '<span class="pill pill-teal">In Consultation · ' + q.room + '</span>' :
-          q.status === 'called' ? '<span class="pill pill-blue">Called → ' + q.room + '</span>' :
+          q.status === 'in_consultation' ? '<span class="pill pill-teal">In Consultation · ' + safeRoom + '</span>' :
+          q.status === 'called' ? '<span class="pill pill-blue">Called → ' + safeRoom + '</span>' :
           q.status === 'completed' ? '<span class="pill pill-green">Completed</span>' :
           '<span class="pill pill-orange">Waiting</span>';
 
@@ -990,12 +1004,12 @@
         return `<div class="row-card">
           <div>
             <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
-              <strong style="color:#005B60;font-family:var(--font-mono);">${q.ticket}</strong>
-              <strong>${q.name}</strong>
-              <span class="muted" style="font-size:0.74rem;">${q.pnum}</span>
+              <strong style="color:#005B60;font-family:var(--font-mono);">${escapeHtml(q.ticket)}</strong>
+              <strong>${escapeHtml(q.name)}</strong>
+              <span class="muted" style="font-size:0.74rem;">${escapeHtml(q.pnum)}</span>
               ${prioPill} ${grantPill} <span class="pill pill-green">POPIA ✓</span>
             </div>
-            <div class="muted" style="font-size:0.76rem;margin-top:2px;">${q.reason}</div>
+            <div class="muted" style="font-size:0.76rem;margin-top:2px;">${escapeHtml(q.reason)}</div>
           </div>
           <div style="display:flex;align-items:center;gap:0.45rem;">${statusPill} ${actionBtn}</div>
         </div>`;
@@ -1025,12 +1039,12 @@
         msg.innerHTML = '<span style="color:#C62828;font-weight:700;">POPIA privacy consent is mandatory before registration / check-in.</span>';
         return;
       }
-      const name = document.getElementById('q-name').value.trim() || 'Walk-In Patient (Demo)';
-      const reason = document.getElementById('q-reason').value.trim() || 'General PHC Visit';
-      const priority = document.getElementById('q-priority').value;
+      const name = (document.getElementById('q-name').value.trim() || 'Walk-In Patient (Demo)').slice(0, 80);
+      const reason = (document.getElementById('q-reason').value.trim() || 'General PHC Visit').slice(0, 120);
+      const priority = document.getElementById('q-priority').value === 'urgent' ? 'urgent' : 'normal';
       const ticket = 'A' + String(nextSeq++).padStart(3, '0');
       queueData.push({ ticket, name, pnum: 'SA-0042' + (100 + nextSeq), reason, priority, status: 'waiting', room: null, grant: false });
-      msg.innerHTML = `<span style="color:#15803D;font-weight:700;">✓ Issued SAST ticket ${ticket} for ${name} (POPIA consent stamped).</span>`;
+      msg.innerHTML = `<span style="color:#15803D;font-weight:700;">✓ Issued SAST ticket ${escapeHtml(ticket)} for ${escapeHtml(name)} (POPIA consent stamped).</span>`;
       renderQueue();
     });
     renderQueue();
@@ -1158,7 +1172,7 @@
     function renderMeds() {
       document.getElementById('med-count-lbl').textContent = `${meds.length} medication${meds.length === 1 ? '' : 's'} staged`;
       document.getElementById('med-list').innerHTML = meds.map((m, i) =>
-        `<div class="row-card" style="padding:0.45rem 0.65rem;margin-bottom:0.35rem;font-size:0.77rem;"><span>💊 ${m}</span><button class="btn btn-outline btn-sm" onclick="removeMed(${i})">Remove</button></div>`
+        `<div class="row-card" style="padding:0.45rem 0.65rem;margin-bottom:0.35rem;font-size:0.77rem;"><span>💊 ${escapeHtml(m)}</span><button class="btn btn-outline btn-sm" onclick="removeMed(${i})">Remove</button></div>`
       ).join('');
     }
     window.removeMed = function(i) { meds.splice(i, 1); renderMeds(); };
@@ -1305,16 +1319,17 @@
     // =========================================================================
     const trAudit = ['10:02 SAST · chart_viewed by Hillbrow CHC (active temporary grant)'];
     function renderTransferAudit() {
-      document.getElementById('tr-audit-log').innerHTML = trAudit.map((a) => `<div>• ${a}</div>`).join('');
+      document.getElementById('tr-audit-log').innerHTML = trAudit.map((a) => `<div>• ${escapeHtml(a)}</div>`).join('');
     }
     document.getElementById('btn-tr-lookup').addEventListener('click', () => {
       const pnum = document.getElementById('tr-pnum').value.trim().toUpperCase();
       const dob = document.getElementById('tr-dob').value.trim();
       const sur = document.getElementById('tr-surname').value.trim().toLowerCase();
-      const type = document.querySelector('input[name="tr-type"]:checked').value;
+      const rawType = document.querySelector('input[name="tr-type"]:checked').value;
+      const type = rawType === 'permanent_transfer' ? 'permanent_transfer' : 'temporary_continuity';
       const box = document.getElementById('tr-status-box');
       if (pnum === 'SA-0039210' && dob === '1995-04-12' && sur === 'khumalo') {
-        box.innerHTML = `<div class="row-card" style="background:#FFFBEB;border-color:#FDE68A;margin:0;"><span><strong>✓ Blind Exact Match Verified</strong> — Single-use token minted &amp; <code>${type}</code> request sent to Chiawelo CHC + Patient Mobile App.</span></div>`;
+        box.innerHTML = `<div class="row-card" style="background:#FFFBEB;border-color:#FDE68A;margin:0;"><span><strong>✓ Blind Exact Match Verified</strong> — Single-use token minted &amp; <code>${escapeHtml(type)}</code> request sent to Chiawelo CHC + Patient Mobile App.</span></div>`;
         document.getElementById('tr-grant-pill').className = 'pill pill-orange';
         document.getElementById('tr-grant-pill').textContent = 'Pending Approval (' + (type === 'permanent_transfer' ? 'Home Clinic Staff' : 'Home Clinic or Patient') + ')';
         trAudit.unshift(`Just now · blind_lookup_matched & request_submitted (${type})`);
