@@ -34,7 +34,7 @@ export const PROFILE = {
   cvFilename: 'Matlole_Edward_Rabopape_CV.pdf',
   heroStats: [
     { value: '37 / 37', label: 'Tables Protected with Row-Level Security' },
-    { value: '81%', label: 'Cyber Security Mark (Highest BSc IT Module)' },
+    { value: '87%', label: 'IT Project Mark (Highest BSc IT Module)' },
     { value: '68', label: 'Versioned PostgreSQL Migrations Shipped' },
     { value: '14 / 14', label: 'Automated Live Database Security & Contract Suites' },
   ],
@@ -106,7 +106,7 @@ export const TIMELINE: readonly TimelineEntry[] = [
     highlights: [
       'Currently completing the final remaining module (Work Integrated Learning) ahead of receiving the official Letter of Completion.',
       'Emerging Technology major with a 64.17% current overall average (calculated from first year to date, excluding Work Integrated Learning which is currently in progress).',
-      'Key distinctions and strong modules: Cyber Security (81%, highest mark), Programming 512 (78%), Cloud Computing (74%), Programming 621 (72%), Data Manipulation & Visualisation (71%), Machine Learning (69%), and Artificial Intelligence (68%).',
+      'Key distinctions and strong modules: IT Project (87%, highest mark), Cyber Security (81%), Programming 512 (78%), Cloud Computing (74%), Programming 621 (72%), Data Manipulation & Visualisation (71%), Machine Learning (69%), and Artificial Intelligence (68%).',
       'Completed Database Systems, Big Data & IoT, Data Science, Statistics for Data Science, Software Engineering, Mobile App Development, IT Project (SA Health+), and Autonomous Systems & Robotics.',
     ],
   },
@@ -145,6 +145,7 @@ export const TIMELINE: readonly TimelineEntry[] = [
     id: 'admin-clerk-contract',
     kind: 'experience',
     title: 'Admin Clerk (Temporary Contract)',
+    organization: "Food Lover's Market Inland DC",
     period: 'December 2026 to 15 March 2027',
     highlights: [
       'Sort incoming supplier invoices from dispatch in descending order by document number to identify gaps or missing originals before matching.',
