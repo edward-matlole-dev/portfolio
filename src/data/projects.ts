@@ -146,7 +146,7 @@ export const PROJECTS: readonly Project[] = [
     links: [
       {
         label: 'Open Full Screen Interactive Demo',
-        href: '/demos/sa-health-plus-showcase.html',
+        href: '/demos/sa-health-plus-showcase/',
         external: true,
       },
       {
@@ -164,7 +164,7 @@ export const PROJECTS: readonly Project[] = [
       title: 'Interactive SA Health+ System Showcase',
       subtitle:
         'Click through all 6 real implemented workflows: Reception & Queue, 15-Category Clinical Encounter with live BMI and CRISIS alerts, Offline ES256/AES-256-GCM Sync Vault, Blind Token Clinic Transfers, Cascading Geographic Analytics (<5 suppressed), and the 5-Language Patient Mobile App.',
-      src: '/demos/sa-health-plus-showcase.html',
+      src: '/demos/sa-health-plus-showcase/',
       urlLabel: 'sa-health-plus.demo / interactive-showcase',
       badge: '6 Interactive Workflows · Synthetic Data Only',
     },
