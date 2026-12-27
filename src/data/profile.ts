@@ -11,8 +11,8 @@ export type TimelineEntry = {
   id: string
   kind: 'education' | 'certification' | 'experience'
   title: string
-  organization: string
-  location: string
+  organization?: string
+  location?: string
   period: string
   statusBadge?: string
   highlights: string[]
@@ -84,15 +84,28 @@ export const COMPETENCIES: readonly CompetencyPillar[] = [
 
 export const TIMELINE: readonly TimelineEntry[] = [
   {
+    id: 'bsc-hons-eduvos',
+    kind: 'education',
+    title: 'BSc Honours in Security and Network Engineering',
+    organization: 'Eduvos',
+    location: 'Midrand',
+    period: '2027 (Provisional)',
+    statusBadge: 'Provisional',
+    highlights: [
+      'Focusing on advanced network architecture, cybersecurity, and practical defence, complementing hands-on lab work with Kali Linux, pfSense, and Metasploitable.',
+    ],
+  },
+  {
     id: 'bsc-it',
     kind: 'education',
     title: 'Bachelor of Science in Information Technology (BSc IT)',
     organization: 'Richfield Graduate Institute of Technology',
     location: 'Newtown Campus, Johannesburg · NQF Level 7 (SAQA ID 122369)',
     period: '2024 to Dec 2026 (Graduation: June 2027)',
-    statusBadge: 'Completed Dec 2026',
+    statusBadge: 'Final Module In Progress',
     highlights: [
-      'Emerging Technology major with a 67.50% overall average, improving by nearly 7 percentage points each year.',
+      'Currently completing the final remaining module (Work Integrated Learning) ahead of receiving the official Letter of Completion.',
+      'Emerging Technology major with a 64.17% current overall average (calculated from first year to date, excluding Work Integrated Learning which is currently in progress).',
       'Key distinctions and strong modules: Cyber Security (81%, highest mark), Programming 512 (78%), Cloud Computing (74%), Programming 621 (72%), Data Manipulation & Visualisation (71%), Machine Learning (69%), and Artificial Intelligence (68%).',
       'Completed Database Systems, Big Data & IoT, Data Science, Statistics for Data Science, Software Engineering, Mobile App Development, IT Project (SA Health+), and Autonomous Systems & Robotics.',
     ],
@@ -108,6 +121,37 @@ export const TIMELINE: readonly TimelineEntry[] = [
     highlights: [
       'Building structured mastery across hardware and OS troubleshooting, enterprise networking, subnetting, routing and switching, network security, and fault isolation.',
       'Reinforcing exam topics through practical VirtualBox multi-subnet labs and packet analysis exercises.',
+    ],
+  },
+  {
+    id: 'cisco-data-science-python',
+    kind: 'certification',
+    title: 'Data Science Essentials with Python',
+    organization: 'Cisco',
+    period: 'Completed',
+    statusBadge: 'Completed',
+    highlights: [],
+  },
+  {
+    id: 'aws-academy-data-engineering',
+    kind: 'certification',
+    title: 'Data Engineering',
+    organization: 'AWS Academy',
+    period: 'Completed',
+    statusBadge: 'Completed',
+    highlights: [],
+  },
+  {
+    id: 'admin-clerk-contract',
+    kind: 'experience',
+    title: 'Admin Clerk (Temporary Contract)',
+    period: 'December 2026 to 15 March 2027',
+    highlights: [
+      'Sort incoming supplier invoices from dispatch in descending order by document number to identify gaps or missing originals before matching.',
+      'Verify supplier invoices and run them through Proof of Delivery (POD) assessment, attaching each signed and verified POD to its original invoice.',
+      'Trace missing original invoices using the Matrix dispatch management system, searching by document number or order number when document number pages are missing.',
+      'Capture invoice verification status in Microsoft Excel (marking verified, signed PODs as "Yes" and leaving missing PODs blank to maintain accurate records).',
+      'Organise, file, and box completed invoice records for archiving.',
     ],
   },
   {

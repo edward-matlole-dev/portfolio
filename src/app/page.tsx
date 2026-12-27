@@ -279,25 +279,31 @@ export default function HomePage() {
                     />
 
                     <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">{entry.title}</h3>
-                    <p className="mt-1 text-sm font-medium text-[var(--text-muted)]">
-                      <span className="text-[var(--text)]">{entry.organization}</span>
-                      <span className="mx-2 text-[var(--text-subtle)]" aria-hidden="true">
-                        ·
-                      </span>
-                      <span>{entry.location}</span>
-                    </p>
+                    {entry.organization || entry.location ? (
+                      <p className="mt-1 text-sm font-medium text-[var(--text-muted)]">
+                        {entry.organization ? <span className="text-[var(--text)]">{entry.organization}</span> : null}
+                        {entry.organization && entry.location ? (
+                          <span className="mx-2 text-[var(--text-subtle)]" aria-hidden="true">
+                            ·
+                          </span>
+                        ) : null}
+                        {entry.location ? <span>{entry.location}</span> : null}
+                      </p>
+                    ) : null}
 
-                    <ul className="mt-3.5 space-y-2 text-sm text-[var(--text-muted)]">
-                      {entry.highlights.map((item) => (
-                        <li key={item} className="flex gap-3">
-                          <span
-                            className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text-subtle)]"
-                            aria-hidden="true"
-                          />
-                          <span className="leading-relaxed">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {entry.highlights.length > 0 ? (
+                      <ul className="mt-3.5 space-y-2 text-sm text-[var(--text-muted)]">
+                        {entry.highlights.map((item) => (
+                          <li key={item} className="flex gap-3">
+                            <span
+                              className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text-subtle)]"
+                              aria-hidden="true"
+                            />
+                            <span className="leading-relaxed">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
                 </article>
               )
