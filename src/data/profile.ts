@@ -149,6 +149,7 @@ export const TIMELINE: readonly TimelineEntry[] = [
     kind: 'experience',
     title: 'Admin Clerk (Temporary Contract)',
     organization: "Food Lover's Market Inland DC",
+    location: 'Lords View Industrial Park, 11 Jacaranda St, Chloorkop',
     period: 'December 2026 to 15 March 2027',
     highlights: [
       'Sort incoming supplier invoices from dispatch in descending order by document number to identify gaps or missing originals before matching.',
