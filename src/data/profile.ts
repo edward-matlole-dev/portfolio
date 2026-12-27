@@ -104,9 +104,10 @@ export const TIMELINE: readonly TimelineEntry[] = [
     period: '2024 to Dec 2026 (Graduation: June 2027)',
     statusBadge: 'Final Module In Progress',
     highlights: [
-      'Currently completing the final remaining module (Work Integrated Learning) ahead of receiving the official Letter of Completion.',
+      'Currently completing the final remaining module (Work Integrated Learning 700) ahead of receiving the official Letter of Completion.',
       'Emerging Technology major with a 64.17% current overall average (calculated from first year to date, excluding Work Integrated Learning which is currently in progress).',
-      'Key distinctions and strong modules: IT Project (87%, highest mark), Cyber Security (81%), Programming 512 (78%), Cloud Computing (74%), Programming 621 (72%), Data Manipulation & Visualisation (71%), Machine Learning (69%), and Artificial Intelligence (68%).',
+      'Distinctions (75%+): IT Project 700 (87%), Cyber Security 700 (81%), Programming 512 (78%), Information Systems 622 (77%), Mobile App Development 700 (75%), Mathematics 512 (75%).',
+      'Strong modules (70% to 74%): Programming 511 (74%), Cloud Computing 600 (74%), Web Technology 512 (73%), Data Science 500 (72%), Programming 621 (72%), Data Manipulation & Visualisation 600 (71%), Autonomous Systems & Robotics 700 (71%), Operating Systems 700 (71%).',
       'Completed Database Systems, Big Data & IoT, Data Science, Statistics for Data Science, Software Engineering, Mobile App Development, IT Project (SA Health+), and Autonomous Systems & Robotics.',
     ],
   },
