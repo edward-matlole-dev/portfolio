@@ -139,13 +139,15 @@ export function ProjectsSection() {
               {/* When collapsed: clean 2x2 key metrics summary on the right (no iframe box!) */}
               {!demoOpen ? (
                 <div className="min-w-0 lg:col-span-5">
-                  <dl className="grid grid-cols-2 gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
+                  <dl className="grid grid-cols-2 gap-x-6 gap-y-6 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5 sm:gap-y-8">
                     {flagship.metrics.slice(0, 4).map((m) => (
-                      <div key={m.label}>
+                      <div key={m.label} className="min-w-0">
                         <dt className="font-mono text-lg font-bold text-[var(--text)] tabular-nums">{m.value}</dt>
                         <dd className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">{m.label}</dd>
                         {m.detail ? (
-                          <dd className="mt-0.5 font-mono text-[10.5px] text-[var(--text-subtle)]">{m.detail}</dd>
+                          <dd className="mt-0.5 break-words font-mono text-[10.5px] text-[var(--text-subtle)] [overflow-wrap:anywhere]">
+                            {m.detail}
+                          </dd>
                         ) : null}
                       </div>
                     ))}
