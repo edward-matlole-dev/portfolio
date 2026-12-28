@@ -89,8 +89,8 @@ export const TIMELINE: readonly TimelineEntry[] = [
     title: 'BSc Honours in Security and Network Engineering',
     organization: 'Eduvos',
     location: 'Midrand',
-    period: '2027 (Provisional)',
-    statusBadge: 'Provisional',
+    period: '2027 (Provisionally Accepted)',
+    statusBadge: 'Provisionally Accepted',
     highlights: [
       'Focusing on advanced network architecture, cybersecurity, and practical defence, complementing hands-on lab work with Kali Linux, pfSense, and Metasploitable.',
     ],
@@ -106,9 +106,9 @@ export const TIMELINE: readonly TimelineEntry[] = [
     highlights: [
       'Currently completing the final remaining module (Work Integrated Learning 700) ahead of receiving the official Letter of Completion.',
       'Emerging Technology major with a 64.17% current overall average (calculated from first year to date, excluding Work Integrated Learning which is currently in progress).',
-      'Distinctions (75%+): IT Project 700 (87%), Cyber Security 700 (81%), Programming 512 (78%), Information Systems 622 (77%), Mobile App Development 700 (75%), Mathematics 512 (75%).',
+      'Distinctions (75%+): IT Project 700 (SA Health+, 87%), Cyber Security 700 (81%), Programming 512 (78%), Information Systems 622 (77%), Mobile App Development 700 (75%), Mathematics 512 (75%).',
       'Strong modules (70% to 74%): Programming 511 (74%), Cloud Computing 600 (74%), Web Technology 512 (73%), Data Science 500 (72%), Programming 621 (72%), Data Manipulation & Visualisation 600 (71%), Autonomous Systems & Robotics 700 (71%), Operating Systems 700 (71%).',
-      'Completed Database Systems, Big Data & IoT, Data Science, Statistics for Data Science, Software Engineering, Mobile App Development, IT Project (SA Health+), and Autonomous Systems & Robotics.',
+      'Completed all remaining core BSc IT coursework across networking, database systems, information systems, software engineering, and data science, with full academic transcript available on request.',
     ],
   },
   {
@@ -155,7 +155,7 @@ export const TIMELINE: readonly TimelineEntry[] = [
       'Sort incoming supplier invoices from dispatch in descending order by document number to identify gaps or missing originals before matching.',
       'Verify supplier invoices and run them through Proof of Delivery (POD) assessment, attaching each signed and verified POD to its original invoice.',
       'Trace missing original invoices using the Matrix dispatch management system, searching by document number or order number when document number pages are missing.',
-      'Capture invoice verification status in Microsoft Excel (marking verified, signed PODs as "Yes" and leaving missing PODs blank to maintain accurate records).',
+      'Verify and log Proof of Delivery (POD) invoice statuses in Microsoft Excel, flagging missing documentation to maintain audit-ready records.',
       'Organise, file, and box completed invoice records for archiving.',
     ],
   },
