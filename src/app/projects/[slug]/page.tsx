@@ -133,20 +133,22 @@ export default async function ProjectCaseStudyPage({
           ) : null}
 
           {/* Hairline Metrics Strip */}
-          <dl className="mt-12 grid grid-cols-2 divide-y divide-[var(--border)] border-y border-[var(--border)] sm:grid-cols-3 sm:divide-y-0">
+          <dl className="mt-12 grid grid-cols-2 gap-x-6 divide-y divide-[var(--border)] border-y border-[var(--border)] sm:grid-cols-3 sm:gap-x-0 sm:divide-y-0">
             {project.metrics.map((metric, idx) => (
               <div
                 key={metric.label}
-                className={`py-4 ${idx >= 3 ? 'sm:border-t sm:border-[var(--border)]' : ''} ${
+                className={`min-w-0 py-4 ${idx >= 3 ? 'sm:border-t sm:border-[var(--border)]' : ''} ${
                   idx % 3 !== 0 ? 'sm:border-l sm:border-[var(--border)] sm:pl-5' : ''
-                } pr-4`}
+                } sm:pr-4`}
               >
                 <dt className="font-mono text-xl font-bold tracking-tight text-[var(--text)] tabular-nums sm:text-2xl">
                   {metric.value}
                 </dt>
                 <dd className="mt-1 text-xs font-medium text-[var(--text-muted)]">{metric.label}</dd>
                 {metric.detail ? (
-                  <dd className="mt-0.5 font-mono text-[10.5px] text-[var(--text-subtle)]">{metric.detail}</dd>
+                  <dd className="mt-0.5 break-words font-mono text-[10.5px] text-[var(--text-subtle)] [overflow-wrap:anywhere]">
+                    {metric.detail}
+                  </dd>
                 ) : null}
               </div>
             ))}
