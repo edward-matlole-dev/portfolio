@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import { Footer } from '@/components/Footer'
 import { Navbar } from '@/components/Navbar'
+import { ParticleBackdrop } from '@/components/ParticleBackdrop'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { PROFILE } from '@/data/profile'
 import './globals.css'
@@ -122,6 +123,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to main content
         </a>
         <ThemeProvider>
+          <ParticleBackdrop />
           <Navbar />
           <div id="main-content" className="relative z-10 flex-1">
             {children}

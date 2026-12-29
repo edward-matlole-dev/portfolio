@@ -3,8 +3,6 @@
 
 :root {
   --bg: #ffffff;
-  --bg-dot-primary: rgba(17, 24, 39, 0.28);
-  --bg-dot-accent: #eb7838;
   --surface: #ffffff;
   --surface-subtle: #f9fafb;
   --border: #e5e7eb;
@@ -23,8 +21,6 @@
 
 .dark {
   --bg: #0a0a0a;
-  --bg-dot-primary: rgba(255, 255, 255, 0.16);
-  --bg-dot-accent: #c25d1d;
   --surface: #141414;
   --surface-subtle: #1a1a1a;
   --border: #262626;
@@ -56,19 +52,6 @@ html {
 
 body {
   background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 14px 14px, var(--bg-dot-accent) 1.15px, transparent 1.35px),
-    radial-gradient(circle at 14px 14px, var(--bg-dot-accent) 1.15px, transparent 1.35px),
-    radial-gradient(circle at 14px 14px, var(--bg-dot-primary) 1.15px, transparent 1.35px);
-  background-size:
-    140px 140px,
-    140px 140px,
-    28px 28px;
-  background-position:
-    28px 28px,
-    84px 112px,
-    0 0;
-  background-repeat: repeat;
   color: var(--text);
   font-family: var(--font-sans);
   overflow-x: clip;
