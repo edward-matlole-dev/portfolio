@@ -1,63 +1,139 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 
 type SignalGroup = 'prog' | 'data' | 'sec' | 'sys'
 
-interface SignalRow {
+interface FoundationItem {
+  id: string
+  group: SignalGroup
+  title: string
+  bullets: readonly string[]
+}
+
+interface ProjectRef {
+  label: string
+  href?: string
+}
+
+interface AppliedRow {
   group: SignalGroup
   label: string
   items: readonly string[]
+  projects: readonly ProjectRef[]
 }
 
-const FOUNDATION_ROWS: readonly SignalRow[] = [
+const FOUNDATION_ITEMS: readonly FoundationItem[] = [
   {
+    id: 'java',
     group: 'prog',
-    label: 'Programming & OOP',
-    items: [
-      'Java (Swing, JDBC, Servlets, JSP)',
-      'C++ (Data Structures & Algorithms)',
-      'VB.NET (ADO.NET)',
-      'HTML5 / CSS3 / JavaScript',
+    title: 'Java',
+    bullets: [
+      'Built object-oriented applications with inheritance, interfaces, exception handling, multithreading, and I/O file streams.',
+      'Developed desktop GUIs using AWT and Swing with event listeners and layout managers.',
+      'Implemented client-server socket networking and database connectivity using JDBC, Servlets, and JSP.',
     ],
   },
   {
+    id: 'cpp',
+    group: 'prog',
+    title: 'C++',
+    bullets: [
+      'Applied OOP concepts including classes, constructors, operator overloading, polymorphism, and virtual functions.',
+      'Worked with pointers, templates, exception handling, file streams, and STL containers.',
+      'Implemented data structures and algorithms: stacks, queues, linked lists, binary trees, graphs, sorting, and searching.',
+    ],
+  },
+  {
+    id: 'vbnet',
+    group: 'prog',
+    title: 'VB.NET & ADO.NET',
+    bullets: [
+      'Built Windows Forms applications with input validation, decision structures, loops, arrays, and exception handling.',
+      'Used OOP classes, structures, sequential and random access files, and graphical data display.',
+      'Connected applications to Microsoft Access and SQL Server databases using ADO.NET.',
+    ],
+  },
+  {
+    id: 'web-core',
+    group: 'prog',
+    title: 'HTML, CSS & JavaScript',
+    bullets: [
+      'Built structured HTML pages with tables, forms, hyperlinks, and external/embedded CSS stylesheets.',
+      'Wrote client-side JavaScript using the DOM (getElementById), arrays, functions, form validation, and error handling.',
+      'Managed browser state and cookies.',
+    ],
+  },
+  {
+    id: 'sql-rdbms',
     group: 'data',
-    label: 'Databases & Data',
-    items: [
-      'Relational SQL (Stored Procedures, Triggers)',
-      'Microsoft SQL Server',
-      'Data Science & Visualisation',
-      'Machine Learning',
-      'Statistics',
-      'Big Data & IoT',
+    title: 'SQL & Relational Databases',
+    bullets: [
+      'Designed normalized relational schemas and Entity-Relationship (E-R) models.',
+      'Wrote SQL queries along with stored procedures and triggers in an RDBMS.',
+      'Evaluated database design strategies within the SDLC and DBLC.',
     ],
   },
   {
+    id: 'data-ml-bigdata',
+    group: 'data',
+    title: 'Data Science, ML & Big Data',
+    bullets: [
+      'Covered data cleaning, privacy, statistics, linear regression, decision trees, clustering, SVM, and neural networks.',
+      'Applied Big Data analysis, storage, security, and IoT architecture concepts.',
+    ],
+  },
+  {
+    id: 'networking',
     group: 'sec',
-    label: 'Networks, Security & Cloud',
-    items: [
-      'IPv4/IPv6 Subnetting & Routing',
-      'VLANs & DHCP',
-      'Applied Cryptography (Hashes, MAC, Signatures)',
-      'Cloud Virtualization (IaaS / PaaS / SaaS)',
-      'Operating Systems',
+    title: 'Networking',
+    bullets: [
+      'Studied OSI and TCP/IP models, network topologies, switches, VLANs, PoE, and STP.',
+      'Practiced IPv4/IPv6 addressing, subnetting, classless addressing, DHCP, and static/dynamic routing.',
+      'Used troubleshooting tools including ipconfig/ifconfig, ping, and ICMP.',
     ],
   },
   {
+    id: 'cybersecurity',
+    group: 'sec',
+    title: 'Cyber Security',
+    bullets: [
+      'Covered applied cryptography including plain-text, cipher-text, hashing, MACs, and digital signatures.',
+      'Studied authentication, access control, malicious code, and security across networks, OS, databases, and cloud.',
+    ],
+  },
+  {
+    id: 'cloud-os',
+    group: 'sec',
+    title: 'Cloud Computing & Operating Systems',
+    bullets: [
+      'Evaluated IaaS, PaaS, and SaaS delivery models alongside private, public, and hybrid cloud architectures.',
+      'Covered virtualization, hypervisors, multitenancy, cloud security, and the CIA triad.',
+    ],
+  },
+  {
+    id: 'mobile-dev',
     group: 'sys',
-    label: 'Systems & Mobile',
-    items: [
-      'Android Studio (SQLite)',
-      'Software Engineering (SDLC)',
-      'Autonomous Systems & Robotics',
-      'HCI',
+    title: 'Mobile App Development',
+    bullets: [
+      'Built Android apps in Android Studio with multi-screen navigation and UI design.',
+      'Implemented local data persistence using SQLite and Shared Preferences.',
+      'Accessed device hardware features including sensors, maps/location, and camera.',
+    ],
+  },
+  {
+    id: 'se-ai',
+    group: 'sys',
+    title: 'Software Engineering & AI',
+    bullets: [
+      'Applied SDLC phases, software specification, configuration management, testing, and maintenance.',
+      'Covered AI fundamentals including search techniques, knowledge representation, reasoning, and planning.',
     ],
   },
 ] as const
 
-const APPLIED_ROWS: readonly SignalRow[] = [
+const APPLIED_ROWS: readonly AppliedRow[] = [
   {
     group: 'prog',
     label: 'Web & Mobile',
@@ -66,7 +142,12 @@ const APPLIED_ROWS: readonly SignalRow[] = [
       'TypeScript',
       'React Native / Expo',
       'Tailwind CSS',
-      'Android Studio (Java & SQLite)',
+      'Android Studio (Java)',
+    ],
+    projects: [
+      { label: 'SA Health+', href: '/projects/sa-health-plus/' },
+      { label: 'Smart Pantry Manager', href: '/projects/smart-pantry-manager/' },
+      { label: 'Portfolio' },
     ],
   },
   {
@@ -74,9 +155,15 @@ const APPLIED_ROWS: readonly SignalRow[] = [
     label: 'Backend & Databases',
     items: [
       'PostgreSQL / Supabase',
-      'Custom RPCs & Row-Level Security',
+      'Custom RPCs',
+      'Row-Level Security',
       'MySQL',
       'SQLite',
+    ],
+    projects: [
+      { label: 'SA Health+', href: '/projects/sa-health-plus/' },
+      { label: 'PIMS', href: '/projects/pharmacy-inventory-system/' },
+      { label: 'Smart Pantry Manager', href: '/projects/smart-pantry-manager/' },
     ],
   },
   {
@@ -90,41 +177,29 @@ const APPLIED_ROWS: readonly SignalRow[] = [
       'Ubuntu',
       'Applied HMAC & Offline Continuity',
     ],
+    projects: [
+      { label: 'VirtualBox Security Lab', href: '/projects/virtualbox-network-security-lab/' },
+      { label: 'SA Health+', href: '/projects/sa-health-plus/' },
+    ],
   },
   {
     group: 'sys',
-    label: 'Workflow',
+    label: 'Engineering Workflow',
     items: [
       'Git & GitHub',
-      'Microsoft Excel (POD Reconciliation)',
+      'Live DB Test Suites & CI Checks',
+      'Visual Studio Code',
     ],
+    projects: [{ label: 'All shipped repositories' }],
   },
-] as const
-
-const APPLIED_PROJECTS = [
-  { slug: 'sa-health-plus', label: 'SA Health+' },
-  { slug: 'pharmacy-inventory-system', label: 'PIMS' },
-  { slug: 'smart-pantry-manager', label: 'Smart Pantry Manager' },
-  { slug: 'virtualbox-network-security-lab', label: 'VirtualBox Security Lab' },
 ] as const
 
 export function TechStackSection() {
   const [activeGroup, setActiveGroup] = useState<SignalGroup | null>(null)
+  const [expandedId, setExpandedId] = useState<string | null>(null)
 
-  const rowClasses = (group: SignalGroup, isApplied: boolean) => {
-    const isMatch = activeGroup === group
-    const isDimmed = activeGroup !== null && activeGroup !== group
-
-    return [
-      'relative min-w-0 border-t border-[var(--border)] py-4 pl-3 transition-all duration-200 dark:border-white/10',
-      isMatch
-        ? 'bg-[#ea580c]/[0.06] dark:bg-[#ea580c]/[0.09]'
-        : isDimmed
-          ? 'opacity-45'
-          : isApplied
-            ? 'opacity-100'
-            : 'opacity-90',
-    ].join(' ')
+  const toggleItem = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id))
   }
 
   return (
@@ -148,44 +223,100 @@ export function TechStackSection() {
           {/* CARD 1: 01 // Covered Through Degree */}
           <article className="flex min-w-0 flex-1 flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)]/75 p-6 backdrop-blur-sm sm:p-7 dark:border-white/10 dark:bg-[#111113]/75">
             <div className="min-w-0">
-              <div className="pb-5">
+              <div className="pb-4">
                 <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[var(--text-subtle)] uppercase">
                   {'01 // Covered Through Degree'}
                 </p>
                 <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-                  Richfield BSc IT (NQF Level 7) verified coursework
+                  Core technical foundation · Richfield BSc IT (NQF Level 7)
                 </p>
               </div>
 
-              <div>
-                {FOUNDATION_ROWS.map((row) => {
-                  const isMatch = activeGroup === row.group
+              <div className="divide-y divide-[var(--border)] border-t border-[var(--border)] dark:divide-white/10 dark:border-white/10">
+                {FOUNDATION_ITEMS.map((item) => {
+                  const isMatch = activeGroup === item.group
+                  const isDimmed = activeGroup !== null && activeGroup !== item.group
+                  const isExpanded = expandedId === item.id
+                  const panelId = `foundation-panel-${item.id}`
+
                   return (
                     <div
-                      key={row.group}
-                      data-group={row.group}
-                      tabIndex={0}
-                      onMouseEnter={() => setActiveGroup(row.group)}
-                      onFocus={() => setActiveGroup(row.group)}
-                      onBlur={() => setActiveGroup(null)}
-                      className={rowClasses(row.group, false)}
+                      key={item.id}
+                      data-group={item.group}
+                      onMouseEnter={() => setActiveGroup(item.group)}
+                      className={`relative min-w-0 transition-all duration-200 ${
+                        isMatch
+                          ? 'bg-[#ea580c]/[0.06] dark:bg-[#ea580c]/[0.09]'
+                          : isDimmed
+                            ? 'opacity-45'
+                            : 'opacity-95'
+                      }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute top-4 bottom-4 left-0 w-[2px] transition-colors duration-200 ${
-                          isMatch ? 'bg-[#ea580c]' : 'bg-transparent'
+                        className={`absolute top-2.5 bottom-2.5 left-0 w-[2px] transition-colors duration-200 ${
+                          isMatch || isExpanded ? 'bg-[#ea580c]' : 'bg-transparent'
                         }`}
                       />
-                      <h3
-                        className={`font-mono text-[11.5px] font-semibold tracking-wider uppercase transition-colors duration-200 ${
-                          isMatch ? 'text-[#ea580c] dark:text-[#fb923c]' : 'text-[var(--text-muted)]'
+
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-controls={panelId}
+                        onClick={() => toggleItem(item.id)}
+                        onFocus={() => setActiveGroup(item.group)}
+                        onBlur={() => setActiveGroup(null)}
+                        className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-3 py-3 pr-1 pl-3 text-left transition-colors duration-200"
+                      >
+                        <span
+                          className={`min-w-0 break-words text-sm font-medium transition-colors duration-200 ${
+                            isMatch || isExpanded
+                              ? 'text-[#ea580c] dark:text-[#fb923c]'
+                              : 'text-[var(--text)]/85'
+                          }`}
+                        >
+                          {item.title}
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+                            isExpanded
+                              ? 'rotate-180 text-[#ea580c] dark:text-[#fb923c]'
+                              : isMatch
+                                ? 'text-[#ea580c] dark:text-[#fb923c]'
+                                : 'text-[var(--text-subtle)]'
+                          }`}
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M4 6l4 4 4-4" />
+                        </svg>
+                      </button>
+
+                      <div
+                        id={panelId}
+                        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                          isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                         }`}
                       >
-                        {row.label}
-                      </h3>
-                      <p className="mt-1.5 break-words text-sm leading-relaxed text-[var(--text-muted)]">
-                        {row.items.join(' · ')}
-                      </p>
+                        <div className="min-w-0 overflow-hidden">
+                          <ul className="space-y-1.5 pb-3.5 pr-2 pl-3 text-[13px] leading-relaxed text-[var(--text-muted)]">
+                            {item.bullets.map((bullet, idx) => (
+                              <li key={idx} className="flex min-w-0 items-start gap-2">
+                                <span
+                                  aria-hidden="true"
+                                  className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#ea580c]/80"
+                                />
+                                <span className="min-w-0 break-words">{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
                     </div>
                   )
                 })}
@@ -193,7 +324,7 @@ export function TechStackSection() {
             </div>
 
             <p className="mt-4 border-t border-[var(--border)] pt-4 font-mono text-[11px] leading-relaxed text-[var(--text-subtle)] dark:border-white/10">
-              Strictly matched to official Richfield Academic Transcript (395 credits).
+              Verified against official Richfield Academic Transcript (395 credits).
             </p>
           </article>
 
@@ -244,66 +375,77 @@ export function TechStackSection() {
           </div>
 
           {/* CARD 2: 02 // Applied in Projects */}
-          <article className="flex min-w-0 flex-1 flex-col justify-between rounded-2xl border border-[var(--border-strong)] border-t-2 border-t-[#ea580c] bg-[var(--surface)] p-6 backdrop-blur-sm sm:p-7 dark:border-white/15 dark:border-t-[#ea580c] dark:bg-[#141416]">
-            <div className="min-w-0">
-              <div className="pb-5">
-                <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#ea580c] uppercase dark:text-[#fb923c]">
-                  {'02 // Applied in Projects'}
-                </p>
-                <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-                  Tools and systems shipped in production &amp; labs
-                </p>
-              </div>
-
-              <div>
-                {APPLIED_ROWS.map((row) => {
-                  const isMatch = activeGroup === row.group
-                  return (
-                    <div
-                      key={row.group}
-                      data-group={row.group}
-                      tabIndex={0}
-                      onMouseEnter={() => setActiveGroup(row.group)}
-                      onFocus={() => setActiveGroup(row.group)}
-                      onBlur={() => setActiveGroup(null)}
-                      className={rowClasses(row.group, true)}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`absolute top-4 bottom-4 left-0 w-[2px] transition-colors duration-200 ${
-                          isMatch ? 'bg-[#ea580c]' : 'bg-transparent'
-                        }`}
-                      />
-                      <h3
-                        className={`font-mono text-[11.5px] font-semibold tracking-wider uppercase transition-colors duration-200 ${
-                          isMatch ? 'text-[#ea580c] dark:text-[#fb923c]' : 'text-[var(--text)]'
-                        }`}
-                      >
-                        {row.label}
-                      </h3>
-                      <p className="mt-1.5 break-words text-sm leading-relaxed text-[var(--text)]/90">
-                        {row.items.join(' · ')}
-                      </p>
-                    </div>
-                  )
-                })}
-              </div>
+          <article className="flex min-w-0 flex-1 flex-col rounded-2xl border border-[var(--border-strong)] border-t-2 border-t-[#ea580c] bg-[var(--surface)] p-6 backdrop-blur-sm sm:p-7 dark:border-white/15 dark:border-t-[#ea580c] dark:bg-[#141416]">
+            <div className="pb-4">
+              <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#ea580c] uppercase dark:text-[#fb923c]">
+                {'02 // Applied in Projects'}
+              </p>
+              <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+                Production &amp; lab stack actively used to ship systems
+              </p>
             </div>
 
-            <p className="mt-4 border-t border-[var(--border)] pt-4 font-mono text-[11px] leading-relaxed text-[var(--text-subtle)] dark:border-white/10">
-              <span>Applied in: </span>
-              {APPLIED_PROJECTS.map((proj, idx) => (
-                <span key={proj.slug}>
-                  {idx > 0 ? ' · ' : null}
-                  <Link
-                    href={`/projects/${proj.slug}/`}
-                    className="text-[var(--text-muted)] transition-colors duration-200 hover:text-[#ea580c] dark:hover:text-[#fb923c]"
+            <div className="flex flex-1 flex-col divide-y divide-[var(--border)] border-t border-[var(--border)] dark:divide-white/10 dark:border-white/10">
+              {APPLIED_ROWS.map((row) => {
+                const isMatch = activeGroup === row.group
+                const isDimmed = activeGroup !== null && activeGroup !== row.group
+
+                return (
+                  <div
+                    key={row.group}
+                    data-group={row.group}
+                    tabIndex={0}
+                    onMouseEnter={() => setActiveGroup(row.group)}
+                    onFocus={() => setActiveGroup(row.group)}
+                    onBlur={() => setActiveGroup(null)}
+                    className={`relative flex min-w-0 flex-1 flex-col justify-center py-5 pl-3 transition-all duration-200 ${
+                      isMatch
+                        ? 'bg-[#ea580c]/[0.06] dark:bg-[#ea580c]/[0.09]'
+                        : isDimmed
+                          ? 'opacity-45'
+                          : 'opacity-100'
+                    }`}
                   >
-                    {proj.label}
-                  </Link>
-                </span>
-              ))}
-            </p>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute top-5 bottom-5 left-0 w-[2px] transition-colors duration-200 ${
+                        isMatch ? 'bg-[#ea580c]' : 'bg-transparent'
+                      }`}
+                    />
+                    <h3
+                      className={`font-mono text-[11.5px] font-semibold tracking-wider uppercase transition-colors duration-200 ${
+                        isMatch ? 'text-[#ea580c] dark:text-[#fb923c]' : 'text-[var(--text)]'
+                      }`}
+                    >
+                      {row.label}
+                    </h3>
+                    <p className="mt-2 break-words text-sm leading-relaxed text-[var(--text)]/90">
+                      {row.items.join(' · ')}
+                    </p>
+                    <p className="mt-2 break-words font-mono text-[11.5px] leading-relaxed text-[var(--text-subtle)]">
+                      <span aria-hidden="true" className="mr-1.5 text-[#ea580c] dark:text-[#fb923c]">
+                        →
+                      </span>
+                      {row.projects.map((proj, idx) => (
+                        <Fragment key={proj.label}>
+                          {idx > 0 ? ' · ' : null}
+                          {proj.href ? (
+                            <Link
+                              href={proj.href}
+                              className="text-[var(--text-muted)] transition-colors duration-200 hover:text-[#ea580c] dark:hover:text-[#fb923c]"
+                            >
+                              {proj.label}
+                            </Link>
+                          ) : (
+                            <span className="text-[var(--text-muted)]">{proj.label}</span>
+                          )}
+                        </Fragment>
+                      ))}
+                    </p>
+                  </div>
+                )
+              })}
+            </div>
           </article>
         </div>
       </div>
