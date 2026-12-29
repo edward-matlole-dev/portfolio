@@ -23,7 +23,7 @@ export function ProjectsSection() {
   const supporting = visible.filter((p) => !p.featured)
 
   return (
-    <section id="projects" className="scroll-mt-20 py-20">
+    <section id="projects" className="scroll-mt-24 py-20">
       <div className="mx-auto max-w-6xl px-6">
         {/* Header + Filter Tabs */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">

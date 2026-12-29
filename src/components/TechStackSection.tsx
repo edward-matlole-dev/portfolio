@@ -531,8 +531,8 @@ function AppliedLogo({ icon }: { icon: AppliedIconKey }) {
 
 export function TechStackSection() {
   return (
-    <section id="tech-stack" className="scroll-mt-20 border-t border-[var(--border)] py-20">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="tech-stack" className="scroll-mt-24 border-t border-[var(--border)] py-20">
+      <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
           <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
             TECH STACK
@@ -543,7 +543,7 @@ export function TechStackSection() {
         </div>
 
         <div className="mt-8 flex flex-col gap-6">
-          {/* Card 1 (Top Wide Horizontal Rectangle): Covered Through Degree */}
+          {/* Card 1 (Academic Foundation): Covered Through Degree */}
           <article className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6 dark:border-white/10">
             <div className="pb-4">
               <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
@@ -589,7 +589,7 @@ export function TechStackSection() {
             </p>
           </article>
 
-          {/* Card 2 (Bottom Wide Horizontal Rectangle): Applied in Projects */}
+          {/* Card 2 (Practical Application): Applied in Projects */}
           <article className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6 dark:border-white/10">
             <div className="pb-4">
               <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
@@ -614,10 +614,10 @@ export function TechStackSection() {
                     {category.rows.map((row) => (
                       <div
                         key={row.technology}
-                        className="group flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] dark:border-white/10 dark:bg-[#101012] dark:hover:border-white/20 dark:hover:bg-[#151518]"
+                        className="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-3.5 transition-colors duration-150 hover:border-[var(--border-strong)] dark:border-white/10 dark:bg-[#101012] dark:hover:border-white/20"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] transition-colors duration-150 group-hover:border-[var(--border-strong)] dark:border-white/10 dark:bg-[#161618] dark:group-hover:border-white/20">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] dark:border-white/10 dark:bg-[#161618]">
                             <AppliedLogo icon={row.icon} />
                           </span>
                           <p className="min-w-0 break-words text-[13.5px] font-semibold leading-snug text-[var(--text)]">
@@ -628,7 +628,7 @@ export function TechStackSection() {
                         <div className="mt-3 flex min-w-0 items-start gap-2 border-t border-[var(--border)]/80 pt-2.5 dark:border-white/[0.08]">
                           <span
                             aria-hidden="true"
-                            className="mt-[1px] shrink-0 font-mono text-xs text-[#ea580c] transition-transform duration-150 group-hover:translate-x-0.5 dark:text-[#fb923c]"
+                            className="mt-[1px] shrink-0 font-mono text-xs text-[#ea580c] dark:text-[#fb923c]"
                           >
                             →
                           </span>

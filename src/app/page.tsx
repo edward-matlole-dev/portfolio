@@ -65,6 +65,10 @@ export default function HomePage() {
                     <span>Download CV</span>
                   </a>
                 </div>
+
+                <p className="mt-5 font-mono text-xs text-[var(--text-subtle)]">
+                  {PROFILE.availability}
+                </p>
               </div>
             </div>
 
@@ -177,7 +181,7 @@ export default function HomePage() {
       {/* ================================================================
           CORE COMPETENCIES (PY-20)
           ================================================================ */}
-      <section id="competencies" className="scroll-mt-20 border-t border-[var(--border)] py-20">
+      <section id="competencies" className="scroll-mt-24 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
@@ -195,7 +199,7 @@ export default function HomePage() {
           <div className="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {COMPETENCIES.map((pillar, idx) => (
               <div key={pillar.id} className="grid gap-6 py-8 md:grid-cols-12 md:gap-10">
-                <div className="md:col-span-4">
+                <div className="min-w-0 md:col-span-4">
                   <span className="font-mono text-xs font-medium text-[var(--text-subtle)] tabular-nums">
                     0{idx + 1}
                   </span>
@@ -203,25 +207,45 @@ export default function HomePage() {
                   <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">{pillar.subtitle}</p>
                 </div>
 
-                <div className="md:col-span-8">
+                <div className="min-w-0 md:col-span-8">
                   <p className="text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">{pillar.summary}</p>
-                  <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+                  <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
                     {pillar.highlights.map((item) => (
-                      <li key={item} className="flex gap-3">
+                      <li key={item.lead} className="flex min-w-0 gap-3">
                         <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text)]" aria-hidden="true" />
-                        <span className="leading-relaxed">{item}</span>
+                        <span className="min-w-0 break-words leading-relaxed">
+                          <strong className="font-semibold text-[var(--text)]">{item.lead}</strong> {item.text}
+                        </span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {pillar.tools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]"
-                      >
-                        {tool}
+
+                  <div className="mt-5 space-y-2.5 border-t border-[var(--border)]/80 pt-4">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs">
+                      <span className="text-[var(--text-subtle)]">Verified in</span>
+                      <span aria-hidden="true" className="text-[#ea580c] dark:text-[#fb923c]">
+                        →
                       </span>
-                    ))}
+                      {pillar.verifiedIn.map((link, linkIdx) => (
+                        <span key={link.href} className="inline-flex items-center gap-2.5">
+                          {linkIdx > 0 ? (
+                            <span aria-hidden="true" className="text-[var(--text-subtle)]">
+                              ·
+                            </span>
+                          ) : null}
+                          <Link
+                            href={link.href}
+                            className="font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 hover:decoration-[var(--text)]"
+                          >
+                            {link.label}
+                          </Link>
+                        </span>
+                      ))}
+                    </div>
+
+                    <p className="font-mono text-[11px] leading-relaxed text-[var(--text-subtle)]">
+                      {pillar.tools.join(' · ')}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -231,16 +255,16 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          EDUCATION, CERTIFICATIONS & EXPERIENCE: LEFT-RAIL TIMELINE
+          EDUCATION & EXPERIENCE: LEFT-RAIL TIMELINE
           ================================================================ */}
-      <section id="background" className="scroll-mt-20 border-t border-[var(--border)] py-20">
+      <section id="background" className="scroll-mt-24 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
               Background &amp; Track Record
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
-              Education, Certifications &amp; Experience
+              Education &amp; Experience
             </h2>
           </div>
 
@@ -327,7 +351,7 @@ export default function HomePage() {
       {/* ================================================================
           CONTACT (PY-20)
           ================================================================ */}
-      <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] py-20">
+      <section id="contact" className="scroll-mt-24 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">

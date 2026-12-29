@@ -1,9 +1,20 @@
+export type CompetencyHighlight = {
+  lead: string
+  text: string
+}
+
+export type CompetencyEvidenceLink = {
+  label: string
+  href: string
+}
+
 export type CompetencyPillar = {
   id: string
   title: string
   subtitle: string
   summary: string
-  highlights: string[]
+  highlights: CompetencyHighlight[]
+  verifiedIn: CompetencyEvidenceLink[]
   tools: string[]
 }
 
@@ -33,10 +44,10 @@ export const PROFILE = {
   cvUrl: '/Matlole_Edward_Rabopape_CV.pdf',
   cvFilename: 'Matlole_Edward_Rabopape_CV.pdf',
   heroStats: [
-    { value: '37 / 37', label: 'Tables Protected with Row-Level Security' },
+    { value: '37 / 37', label: 'SA Health+ Tables Protected with RLS' },
     { value: '87%', label: 'IT Project Mark (Highest BSc IT Module)' },
-    { value: '68', label: 'Versioned PostgreSQL Migrations Shipped' },
-    { value: '14 / 14', label: 'Automated Live Database Security & Contract Suites' },
+    { value: '68', label: 'Versioned SQL Migrations (SA Health+)' },
+    { value: '14 / 14', label: 'Live Database Security Suites (SA Health+)' },
   ],
 } as const
 
@@ -48,11 +59,23 @@ export const COMPETENCIES: readonly CompetencyPillar[] = [
     summary:
       'Hands-on hardware diagnostics, server room experience, virtualised network segmentation, and methodical troubleshooting from the physical layer up to application telemetry.',
     highlights: [
-      'Workstation hardware diagnostics, component repair, and enterprise server room infrastructure experience',
-      'Segmented VirtualBox network labs for packet inspection, firewall rules, and defensive security testing',
-      'Preparing for CompTIA A+ and CompTIA Network+ (N10-009) industry certifications',
+      {
+        lead: 'Hardware & Server Room Diagnostics:',
+        text: 'Isolated workstation hardware failures, completed component repairs, and gained exposure to enterprise server room infrastructure at Bühler Group.',
+      },
+      {
+        lead: 'Segmented Multi-VM Network Labs:',
+        text: 'Built an isolated Oracle VirtualBox lab behind a pfSense firewall and router to practice subnet routing, stateful packet filtering, and host containment.',
+      },
+      {
+        lead: 'Packet & Remediation Verification:',
+        text: 'Paired Nmap enumeration and Wireshark packet captures with controlled OWASP Top 10 testing on Metasploitable and DVWA to verify firewall and UFW rules.',
+      },
     ],
-    tools: ['TCP/IP', 'DNS & Routing', 'VirtualBox', 'Linux', 'Wireshark', 'CompTIA A+ / N10-009'],
+    verifiedIn: [
+      { label: 'VirtualBox Security Lab', href: '/projects/virtualbox-network-security-lab/' },
+    ],
+    tools: ['TCP/IP & Subnetting', 'Nmap', 'Wireshark', 'UFW / iptables'],
   },
   {
     id: 'security-database',
@@ -61,11 +84,24 @@ export const COMPETENCIES: readonly CompetencyPillar[] = [
     summary:
       'Enforcing least privilege boundaries directly inside the database engine so client bugs can never expose sensitive records or data from another clinic.',
     highlights: [
-      '100% Row-Level Security across 37 PostgreSQL tables, plus token and audit tables restricted to the service role',
-      '60 hardened SECURITY DEFINER functions with pinned search_path, no triggers callable by clients, and a strict nonce Content Security Policy on every request',
-      'POPIA consent workflows, blind exact match patient lookups, and privacy suppression for counts under 5',
+      {
+        lead: '100% Row-Level Security (37 / 37):',
+        text: 'Protected all 37 public PostgreSQL tables with RLS policies in SA Health+, keeping token and audit tables strictly restricted to the service role.',
+      },
+      {
+        lead: '60 Hardened SECURITY DEFINER RPCs:',
+        text: 'Pinned search_path on every privileged function, blocked client-callable triggers, and enforced a strict per-request nonce Content Security Policy.',
+      },
+      {
+        lead: 'POPIA Privacy Controls:',
+        text: 'Implemented patient consent workflows, blind exact match inter-clinic lookups, and deterministic suppression for analytics counts under 5.',
+      },
     ],
-    tools: ['PostgreSQL 17', 'Supabase RLS', 'Deno Edge Functions', 'Web Crypto API', 'Nonce CSP', 'POPIA'],
+    verifiedIn: [
+      { label: 'SA Health+', href: '/projects/sa-health-plus/' },
+      { label: 'PIMS', href: '/projects/pharmacy-inventory-system/' },
+    ],
+    tools: ['Deno Edge Functions', 'Web Crypto API', 'Nonce CSP', 'POPIA'],
   },
   {
     id: 'fullstack-offline',
@@ -74,11 +110,24 @@ export const COMPETENCIES: readonly CompetencyPillar[] = [
     summary:
       'Building fast, accessible web and mobile software designed to handle real South African load shedding and connectivity drops without losing user work.',
     highlights: [
-      'Next.js 16 (App Router) and React 19 SSR portals paired with Expo SDK 58 / React Native cross-platform apps',
-      'Encrypted IndexedDB vaults in the browser using PBKDF2 and AES-256-GCM, ES256 signed 8-hour offline leases, and idempotent FIFO sync',
-      'Automated static and live database verification pipelines using TypeScript, ESLint, and GitHub Actions CI',
+      {
+        lead: 'Dual-App Web & Mobile Delivery:',
+        text: 'Shipped Next.js 16 and React 19 SSR staff portals alongside an Expo SDK 58 React Native app in 5 South African languages and a local SQLite Android app.',
+      },
+      {
+        lead: 'Cryptographic Offline Continuity:',
+        text: 'Engineered PBKDF2 and AES-256-GCM IndexedDB vaults, ES256 signed 8-hour workstation leases, and idempotent FIFO sync for outage resilience.',
+      },
+      {
+        lead: 'Automated Verification Pipelines:',
+        text: 'Verified critical flows with 14 live database security and contract suites, 27 Android JVM unit tests, TypeScript checks, ESLint, and GitHub Actions CI.',
+      },
     ],
-    tools: ['TypeScript', 'Next.js 16', 'React Native / Expo', 'Tailwind CSS', 'IndexedDB', 'GitHub Actions'],
+    verifiedIn: [
+      { label: 'SA Health+', href: '/projects/sa-health-plus/' },
+      { label: 'Smart Pantry Manager', href: '/projects/smart-pantry-manager/' },
+    ],
+    tools: ['IndexedDB', 'ES256 / AES-256-GCM', 'JUnit (27 Tests)', 'GitHub Actions'],
   },
 ] as const
 
@@ -110,39 +159,6 @@ export const TIMELINE: readonly TimelineEntry[] = [
       'Strong modules (70% to 74%): Programming 511 (74%), Cloud Computing 600 (74%), Web Technology 512 (73%), Data Science 500 (72%), Programming 621 (72%), Data Manipulation & Visualisation 600 (71%), Autonomous Systems & Robotics 700 (71%), Operating Systems 700 (71%).',
       'Completed all remaining core BSc IT coursework across networking, database systems, information systems, software engineering, and data science, with full academic transcript available on request.',
     ],
-  },
-  {
-    id: 'comptia-certs',
-    kind: 'certification',
-    title: 'CompTIA A+ & CompTIA Network+ (N10-009)',
-    organization: 'CompTIA Certification Track',
-    location: 'Independent Lab & Exam Preparation',
-    period: 'In Progress',
-    statusBadge: 'In Progress',
-    highlights: [
-      'Building structured mastery across hardware and OS troubleshooting, enterprise networking, subnetting, routing and switching, network security, and fault isolation.',
-      'Reinforcing exam topics through practical VirtualBox multi-subnet labs and packet analysis exercises.',
-    ],
-  },
-  {
-    id: 'cisco-data-science-python',
-    kind: 'certification',
-    title: 'Data Science Essentials with Python',
-    organization: 'Cisco',
-    location: 'Digital Badge',
-    period: 'Completed',
-    statusBadge: 'Completed',
-    highlights: [],
-  },
-  {
-    id: 'aws-academy-data-engineering',
-    kind: 'certification',
-    title: 'Data Engineering',
-    organization: 'AWS Academy',
-    location: 'Digital Badge',
-    period: 'Completed',
-    statusBadge: 'Completed',
-    highlights: [],
   },
   {
     id: 'admin-clerk-contract',
