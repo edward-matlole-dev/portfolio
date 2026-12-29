@@ -25,7 +25,25 @@ interface ProjectTarget {
   href?: string
 }
 
+type AppliedIconKey =
+  | 'nextjs-ts'
+  | 'react-expo'
+  | 'tailwind'
+  | 'android'
+  | 'postgres-supabase'
+  | 'rpc-rls'
+  | 'mysql'
+  | 'sqlite'
+  | 'vbox-kali'
+  | 'pfsense'
+  | 'ubuntu'
+  | 'hmac-offline'
+  | 'git'
+  | 'ci-tests'
+  | 'vscode'
+
 interface PointerRow {
+  icon: AppliedIconKey
   technology: string
   targets: readonly ProjectTarget[]
   separator?: string
@@ -139,6 +157,7 @@ const APPLIED_CATEGORIES: readonly AppliedCategory[] = [
     title: 'Web & Mobile',
     rows: [
       {
+        icon: 'nextjs-ts',
         technology: 'Next.js / TypeScript',
         targets: [
           { label: 'Portfolio' },
@@ -147,14 +166,17 @@ const APPLIED_CATEGORIES: readonly AppliedCategory[] = [
         separator: ' & ',
       },
       {
+        icon: 'react-expo',
         technology: 'React Native / Expo',
         targets: [{ label: 'SA Health+', href: '/projects/sa-health-plus/' }],
       },
       {
+        icon: 'tailwind',
         technology: 'Tailwind CSS',
         targets: [{ label: 'Portfolio' }],
       },
       {
+        icon: 'android',
         technology: 'Android Studio (Java)',
         targets: [{ label: 'Smart Pantry Manager', href: '/projects/smart-pantry-manager/' }],
       },
@@ -164,14 +186,17 @@ const APPLIED_CATEGORIES: readonly AppliedCategory[] = [
     title: 'Backend & Databases',
     rows: [
       {
+        icon: 'postgres-supabase',
         technology: 'PostgreSQL / Supabase',
         targets: [{ label: 'SA Health+', href: '/projects/sa-health-plus/' }],
       },
       {
+        icon: 'rpc-rls',
         technology: 'Custom RPCs & Row-Level Security',
         targets: [{ label: 'SA Health+', href: '/projects/sa-health-plus/' }],
       },
       {
+        icon: 'mysql',
         technology: 'MySQL',
         targets: [
           {
@@ -181,6 +206,7 @@ const APPLIED_CATEGORIES: readonly AppliedCategory[] = [
         ],
       },
       {
+        icon: 'sqlite',
         technology: 'SQLite',
         targets: [{ label: 'Smart Pantry Manager', href: '/projects/smart-pantry-manager/' }],
       },
@@ -190,24 +216,28 @@ const APPLIED_CATEGORIES: readonly AppliedCategory[] = [
     title: 'Security & Home Lab',
     rows: [
       {
+        icon: 'vbox-kali',
         technology: 'VirtualBox & Kali Linux',
         targets: [
           { label: 'Cybersecurity Home Lab', href: '/projects/virtualbox-network-security-lab/' },
         ],
       },
       {
+        icon: 'pfsense',
         technology: 'pfSense & Metasploitable',
         targets: [
           { label: 'Cybersecurity Home Lab', href: '/projects/virtualbox-network-security-lab/' },
         ],
       },
       {
+        icon: 'ubuntu',
         technology: 'Ubuntu',
         targets: [
           { label: 'Cybersecurity Home Lab', href: '/projects/virtualbox-network-security-lab/' },
         ],
       },
       {
+        icon: 'hmac-offline',
         technology: 'Applied HMAC & Offline Continuity',
         targets: [{ label: 'SA Health+', href: '/projects/sa-health-plus/' }],
       },
@@ -217,14 +247,17 @@ const APPLIED_CATEGORIES: readonly AppliedCategory[] = [
     title: 'Engineering Workflow',
     rows: [
       {
+        icon: 'git',
         technology: 'Git & GitHub',
         targets: [{ label: 'All shipped repositories' }],
       },
       {
+        icon: 'ci-tests',
         technology: 'Live DB Test Suites & CI Checks',
         targets: [{ label: 'SA Health+', href: '/projects/sa-health-plus/' }],
       },
       {
+        icon: 'vscode',
         technology: 'Visual Studio Code',
         targets: [{ label: 'All shipped repositories' }],
       },
@@ -347,6 +380,155 @@ function TopicLogo({ icon }: { icon: TopicIconKey }) {
   }
 }
 
+function AppliedLogo({ icon }: { icon: AppliedIconKey }) {
+  const shared = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.75,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    className: 'h-4 w-4 text-[var(--text)]',
+    'aria-hidden': true as const,
+  }
+
+  switch (icon) {
+    case 'nextjs-ts':
+      return (
+        <svg {...shared}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9 15.5v-7l7.4 9.2" />
+          <path d="M15 8.5v4.5" className="text-[#ea580c] dark:text-[#fb923c]" />
+        </svg>
+      )
+    case 'react-expo':
+      return (
+        <svg {...shared}>
+          <ellipse cx="12" cy="12" rx="9" ry="3.7" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.7" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.7" transform="rotate(120 12 12)" />
+          <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" className="text-[#ea580c] dark:text-[#fb923c]" />
+        </svg>
+      )
+    case 'tailwind':
+      return (
+        <svg {...shared}>
+          <path d="M5 10.5c1-2.5 2.75-3.75 5.25-3.75 3.5 0 4 2.5 5.75 3 1.2.35 2.2-.1 3-1.25-1 2.5-2.75 3.75-5.25 3.75-3.5 0-4-2.5-5.75-3-1.2-.35-2.2.1-3 1.25Z" />
+          <path
+            d="M5 16.5c1-2.5 2.75-3.75 5.25-3.75 3.5 0 4 2.5 5.75 3 1.2.35 2.2-.1 3-1.25-1 2.5-2.75 3.75-5.25 3.75-3.5 0-4-2.5-5.75-3-1.2-.35-2.2.1-3 1.25Z"
+            className="text-[#ea580c] dark:text-[#fb923c]"
+          />
+        </svg>
+      )
+    case 'android':
+      return (
+        <svg {...shared}>
+          <path d="M6 14.5a6 6 0 0 1 12 0v2H6v-2Z" />
+          <path d="M8.5 9 7 6.5M15.5 9 17 6.5" />
+          <circle cx="9.75" cy="13" r="0.8" fill="currentColor" stroke="none" className="text-[#ea580c] dark:text-[#fb923c]" />
+          <circle cx="14.25" cy="13" r="0.8" fill="currentColor" stroke="none" className="text-[#ea580c] dark:text-[#fb923c]" />
+        </svg>
+      )
+    case 'postgres-supabase':
+      return (
+        <svg {...shared}>
+          <ellipse cx="10.5" cy="6" rx="6.5" ry="2.5" />
+          <path d="M4 6v11c0 1.38 2.91 2.5 6.5 2.5 1.15 0 2.23-.12 3.16-.32" />
+          <path d="M4 11.5c0 1.38 2.91 2.5 6.5 2.5" />
+          <path d="M17 6v3.5" />
+          <path d="M17.5 11.5 14 16h3.2l-.7 4.5L20 15.5h-3.1l.6-4Z" className="text-[#ea580c] dark:text-[#fb923c]" />
+        </svg>
+      )
+    case 'rpc-rls':
+      return (
+        <svg {...shared}>
+          <rect x="3.5" y="4.5" width="12.5" height="14" rx="2" />
+          <path d="M3.5 9h12.5M7.5 13h4" />
+          <path
+            d="M17 11.5 20.5 13v3c0 2.3-1.45 4.1-3.5 4.8-2.05-.7-3.5-2.5-3.5-4.8v-3l3.5-1.5Z"
+            className="text-[#ea580c] dark:text-[#fb923c]"
+          />
+        </svg>
+      )
+    case 'mysql':
+      return (
+        <svg {...shared}>
+          <ellipse cx="12" cy="6" rx="7.25" ry="2.6" />
+          <path d="M4.75 6v6c0 1.44 3.25 2.6 7.25 2.6s7.25-1.16 7.25-2.6V6" />
+          <path d="M4.75 12v6c0 1.44 3.25 2.6 7.25 2.6s7.25-1.16 7.25-2.6v-6" />
+          <path d="M9.5 11.2h5" className="text-[#ea580c] dark:text-[#fb923c]" />
+        </svg>
+      )
+    case 'sqlite':
+      return (
+        <svg {...shared}>
+          <path d="M6.5 3.5h7.5l4 4v13H6.5a1.5 1.5 0 0 1-1.5-1.5V5a1.5 1.5 0 0 1 1.5-1.5Z" />
+          <path d="M14 3.5v4h4" />
+          <ellipse cx="11.5" cy="12.5" rx="3.5" ry="1.4" className="text-[#ea580c] dark:text-[#fb923c]" />
+          <path d="M8 12.5v3.5c0 .77 1.57 1.4 3.5 1.4s3.5-.63 3.5-1.4v-3.5" />
+        </svg>
+      )
+    case 'vbox-kali':
+      return (
+        <svg {...shared}>
+          <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" />
+          <path d="M12 12 20 7.5M12 12 4 7.5M12 12v9" />
+          <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" className="text-[#ea580c] dark:text-[#fb923c]" />
+        </svg>
+      )
+    case 'pfsense':
+      return (
+        <svg {...shared}>
+          <rect x="3.5" y="5" width="17" height="14" rx="2" />
+          <path d="M3.5 9.75h17M3.5 14.5h17M9.5 5v4.75M14.5 9.75v4.75M9.5 14.5V19" />
+          <circle cx="16.5" cy="7.4" r="0.9" fill="currentColor" stroke="none" className="text-[#ea580c] dark:text-[#fb923c]" />
+        </svg>
+      )
+    case 'ubuntu':
+      return (
+        <svg {...shared}>
+          <circle cx="12" cy="12" r="6.2" />
+          <circle cx="18.2" cy="12" r="1.6" fill="currentColor" stroke="none" className="text-[#ea580c] dark:text-[#fb923c]" />
+          <circle cx="8.9" cy="6.6" r="1.6" fill="currentColor" stroke="none" />
+          <circle cx="8.9" cy="17.4" r="1.6" fill="currentColor" stroke="none" />
+        </svg>
+      )
+    case 'hmac-offline':
+      return (
+        <svg {...shared}>
+          <circle cx="8.5" cy="11.5" r="3.25" className="text-[#ea580c] dark:text-[#fb923c]" />
+          <path d="M11.75 11.5H20M17 11.5v2.75M19.5 11.5v2" />
+          <path d="M5 18.5h14" />
+        </svg>
+      )
+    case 'git':
+      return (
+        <svg {...shared}>
+          <circle cx="7" cy="6" r="2" />
+          <circle cx="7" cy="18" r="2" />
+          <circle cx="17" cy="9" r="2" className="text-[#ea580c] dark:text-[#fb923c]" />
+          <path d="M7 8v8" />
+          <path d="M17 11c0 3.5-2.5 5-10 5" />
+        </svg>
+      )
+    case 'ci-tests':
+      return (
+        <svg {...shared}>
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M3.5 9h17" />
+          <path d="m8.5 14.5 2.25 2.25 4.75-4.75" className="text-[#ea580c] dark:text-[#fb923c]" />
+        </svg>
+      )
+    case 'vscode':
+      return (
+        <svg {...shared}>
+          <path d="m16.5 4.2 3.5 1.8v12l-3.5 1.8L6.5 10l-2.5 2 2.5 2 10-9.8Z" />
+          <path d="M16.5 4.2v15.6" className="text-[#ea580c] dark:text-[#fb923c]" />
+        </svg>
+      )
+  }
+}
+
 export function TechStackSection() {
   return (
     <section id="tech-stack" className="scroll-mt-20 border-t border-[var(--border)] py-20">
@@ -408,8 +590,8 @@ export function TechStackSection() {
           </article>
 
           {/* Card 2 (Bottom Wide Horizontal Rectangle): Applied in Projects */}
-          <article className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8 dark:border-white/10">
-            <div className="pb-5">
+          <article className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6 dark:border-white/10">
+            <div className="pb-4">
               <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
                 Applied in Projects
               </h3>
@@ -418,30 +600,39 @@ export function TechStackSection() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-x-6 gap-y-6 border-t border-[var(--border)] pt-5 md:grid-cols-2 lg:grid-cols-4 dark:border-white/10">
+            <div className="space-y-5">
               {APPLIED_CATEGORIES.map((category) => (
-                <div key={category.title} className="min-w-0">
-                  <h4 className="font-mono text-xs font-semibold tracking-[0.08em] text-[var(--text)] uppercase">
+                <div
+                  key={category.title}
+                  className="min-w-0 border-t border-[var(--border)] pt-4 dark:border-white/10"
+                >
+                  <h4 className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[var(--text-subtle)] uppercase">
                     {category.title}
                   </h4>
 
-                  <ul className="mt-3 divide-y divide-[var(--border)] border-t border-[var(--border)] dark:divide-white/10 dark:border-white/10">
-                    {category.rows.map((row, rIdx) => (
-                      <li
+                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {category.rows.map((row) => (
+                      <div
                         key={row.technology}
-                        className={`min-w-0 py-3 ${rIdx === category.rows.length - 1 ? 'pb-0' : ''}`}
+                        className="group flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] dark:border-white/10 dark:bg-[#101012] dark:hover:border-white/20 dark:hover:bg-[#151518]"
                       >
-                        <p className="break-words text-sm font-medium leading-snug text-[var(--text)]">
-                          {row.technology}
-                        </p>
-                        <p className="mt-1 flex min-w-0 items-baseline gap-1.5 text-sm leading-snug text-[var(--text-muted)]">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] transition-colors duration-150 group-hover:border-[var(--border-strong)] dark:border-white/10 dark:bg-[#161618] dark:group-hover:border-white/20">
+                            <AppliedLogo icon={row.icon} />
+                          </span>
+                          <p className="min-w-0 break-words text-[13.5px] font-semibold leading-snug text-[var(--text)]">
+                            {row.technology}
+                          </p>
+                        </div>
+
+                        <div className="mt-3 flex min-w-0 items-start gap-2 border-t border-[var(--border)]/80 pt-2.5 dark:border-white/[0.08]">
                           <span
                             aria-hidden="true"
-                            className="shrink-0 font-mono text-xs text-[#ea580c] dark:text-[#fb923c]"
+                            className="mt-[1px] shrink-0 font-mono text-xs text-[#ea580c] transition-transform duration-150 group-hover:translate-x-0.5 dark:text-[#fb923c]"
                           >
                             →
                           </span>
-                          <span className="min-w-0 break-words">
+                          <p className="min-w-0 break-words text-xs font-medium leading-snug text-[var(--text-muted)]">
                             {row.targets.map((target, tIdx) => (
                               <Fragment key={target.label}>
                                 {tIdx > 0 ? (row.separator ?? ', ') : null}
@@ -457,11 +648,11 @@ export function TechStackSection() {
                                 )}
                               </Fragment>
                             ))}
-                          </span>
-                        </p>
-                      </li>
+                          </p>
+                        </div>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               ))}
             </div>
