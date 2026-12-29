@@ -99,9 +99,36 @@ h4 {
   outline-offset: 2px;
 }
 
+@keyframes signal-bridge-travel {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(52px);
+    opacity: 0;
+  }
+}
+
+.signal-bridge-pulse {
+  animation: signal-bridge-travel 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .signal-bridge-pulse {
+    animation: none !important;
+    transform: translateX(26px);
+    opacity: 0.85;
   }
 
   *,
