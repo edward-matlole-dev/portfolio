@@ -185,90 +185,154 @@ export default function HomePage() {
       <CapabilitiesSection />
 
       {/* ================================================================
-          EDUCATION & EXPERIENCE: LEFT-RAIL TIMELINE
+          EDUCATION & EXPERIENCE: SWISS ARCHITECTURAL DUAL-TRACK TIMELINE
           ================================================================ */}
       <section id="background" className="scroll-mt-24 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
-              Background &amp; Track Record
+            <p className="flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
+              <span aria-hidden="true" className="inline-flex items-center">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]" />
+                <span className="h-px w-4 bg-[#ea580c]/70 dark:bg-[#fb923c]/70" />
+              </span>
+              <span>Background &amp; Track Record</span>
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
               Education &amp; Experience
             </h2>
           </div>
 
-          <div className="mt-10 space-y-0">
-            {TIMELINE.map((entry, idx) => {
-              const kindLabel =
-                entry.kind === 'education'
-                  ? 'Education'
-                  : entry.kind === 'certification'
-                    ? 'Certification'
-                    : 'Experience'
-              const isLast = idx === TIMELINE.length - 1
-              return (
-                <article
-                  key={entry.id}
-                  className="relative grid gap-3 pb-10 md:grid-cols-12 md:gap-8 md:pb-12 last:pb-0"
-                >
-                  {/* Left Rail: Monospace period & type */}
-                  <div className="md:col-span-4 md:pr-6 md:text-right">
-                    <div className="font-mono text-xs font-semibold text-[var(--text)] tabular-nums">
-                      {entry.period}
-                    </div>
-                    <div className="mt-1 inline-flex items-center gap-2 font-mono text-[11px] text-[var(--text-subtle)] uppercase">
-                      <span>{kindLabel}</span>
-                      {entry.statusBadge ? (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-[var(--text)]">{entry.statusBadge}</span>
-                        </>
-                      ) : null}
-                    </div>
+          <div className="mt-12 space-y-12">
+            {(
+              [
+                {
+                  code: '01',
+                  label: 'Education',
+                  subtitle: 'Academic qualifications & honours progression',
+                  entries: TIMELINE.filter((e) => e.kind === 'education'),
+                },
+                {
+                  code: '02',
+                  label: 'Experience',
+                  subtitle: 'Operations, IT diagnostics & dispatch verification',
+                  entries: TIMELINE.filter((e) => e.kind === 'experience'),
+                },
+              ] as const
+            ).map((track) => (
+              <div key={track.code}>
+                {/* Track Blueprint Sub-Header */}
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 pb-4">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.12em] uppercase">
+                    <span className="text-[#ea580c] tabular-nums dark:text-[#fb923c]">{track.code}</span>
+                    <span aria-hidden="true" className="text-[var(--text-subtle)]/60">
+                      /
+                    </span>
+                    <span className="text-[var(--text)]">{track.label}</span>
                   </div>
+                  <p className="font-mono text-[11.5px] text-[var(--text-subtle)]">{track.subtitle}</p>
+                </div>
 
-                  {/* Right Content with vertical hairline rail */}
-                  <div
-                    className={`relative border-l border-[var(--border)] pl-6 md:col-span-8 md:pl-8 ${
-                      isLast ? 'border-l-transparent md:border-l-[var(--border)]' : ''
-                    }`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-1.5 -left-[4.5px] h-2 w-2 rounded-full border border-[var(--text)] bg-[var(--bg)]"
-                    />
+                {/* Open Hairline-Ruled Timeline Entries (Zero Cards) */}
+                <div className="border-y border-[var(--border)]">
+                  {track.entries.map((entry, idx) => {
+                    const isActive = Boolean(entry.statusBadge)
+                    return (
+                      <article
+                        key={entry.id}
+                        className={`relative grid gap-4 py-7 md:grid-cols-12 md:gap-0 ${
+                          idx > 0 ? 'border-t border-[var(--border)]/80' : ''
+                        }`}
+                      >
+                        {/* Left Rail: Period, Track Number & Status */}
+                        <div className="min-w-0 md:col-span-4 md:pr-8 md:text-right">
+                          <p className="font-mono text-xs font-semibold text-[var(--text)] tabular-nums">
+                            {entry.period}
+                          </p>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase md:justify-end">
+                            <span className="text-[var(--text-subtle)] tabular-nums">
+                              {track.code}.{String(idx + 1).padStart(2, '0')}
+                            </span>
+                            {entry.statusBadge ? (
+                              <>
+                                <span aria-hidden="true" className="text-[var(--text-subtle)]/60">
+                                  /
+                                </span>
+                                <span className="font-medium text-[#ea580c] dark:text-[#fb923c]">
+                                  {entry.statusBadge}
+                                </span>
+                              </>
+                            ) : null}
+                          </div>
+                        </div>
 
-                    <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">{entry.title}</h3>
-                    {entry.organization || entry.location ? (
-                      <p className="mt-1 text-sm font-medium text-[var(--text-muted)]">
-                        {entry.organization ? <span className="text-[var(--text)]">{entry.organization}</span> : null}
-                        {entry.organization && entry.location ? (
-                          <span className="mx-2 text-[var(--text-subtle)]" aria-hidden="true">
-                            ·
-                          </span>
-                        ) : null}
-                        {entry.location ? <span>{entry.location}</span> : null}
-                      </p>
-                    ) : null}
-
-                    {entry.highlights.length > 0 ? (
-                      <ul className="mt-3.5 space-y-2 text-sm text-[var(--text-muted)]">
-                        {entry.highlights.map((item) => (
-                          <li key={item} className="flex gap-3">
+                        {/* Right Column: Precision Vertical Rail + Leader Node + Content */}
+                        <div className="relative min-w-0 border-l border-[var(--border)] pl-6 md:col-span-8 md:pl-10">
+                          {/* Architectural Node + Horizontal Leader Trace */}
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-[9px] -left-[4px] inline-flex items-center"
+                          >
                             <span
-                              className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text-subtle)]"
-                              aria-hidden="true"
+                              className={`h-2 w-2 rounded-full ${
+                                isActive
+                                  ? 'bg-[#ea580c] dark:bg-[#fb923c]'
+                                  : 'border border-[var(--text)]/70 bg-[var(--bg)]'
+                              }`}
                             />
-                            <span className="leading-relaxed">{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                </article>
-              )
-            })}
+                            <span
+                              className={`h-px w-3 md:w-5 ${
+                                isActive
+                                  ? 'bg-[#ea580c]/70 dark:bg-[#fb923c]/70'
+                                  : 'bg-[var(--border-strong)]'
+                              }`}
+                            />
+                          </span>
+
+                          <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
+                            {entry.title}
+                          </h3>
+
+                          {entry.organization || entry.location ? (
+                            <p className="mt-1 text-sm font-medium text-[var(--text-muted)]">
+                              {entry.organization ? (
+                                <span className="text-[var(--text)]">{entry.organization}</span>
+                              ) : null}
+                              {entry.organization && entry.location ? (
+                                <span
+                                  className="mx-2 font-mono text-xs text-[#ea580c]/70 dark:text-[#fb923c]/70"
+                                  aria-hidden="true"
+                                >
+                                  /
+                                </span>
+                              ) : null}
+                              {entry.location ? <span>{entry.location}</span> : null}
+                            </p>
+                          ) : null}
+
+                          {entry.highlights.length > 0 ? (
+                            <ul className="mt-3.5 space-y-2 text-sm text-[var(--text-muted)]">
+                              {entry.highlights.map((item) => (
+                                <li key={item} className="flex min-w-0 gap-3">
+                                  <span
+                                    className={`mt-2 h-1 w-1 shrink-0 rounded-full ${
+                                      isActive
+                                        ? 'bg-[#ea580c] dark:bg-[#fb923c]'
+                                        : 'bg-[var(--text-subtle)]'
+                                    }`}
+                                    aria-hidden="true"
+                                  />
+                                  <span className="min-w-0 break-words leading-relaxed">{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                        </div>
+                      </article>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
