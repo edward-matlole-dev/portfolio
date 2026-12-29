@@ -529,6 +529,8 @@ function AppliedLogo({ icon }: { icon: AppliedIconKey }) {
   }
 }
 
+const CATEGORY_CODES = ['A', 'B', 'C', 'D'] as const
+
 export function TechStackSection() {
   return (
     <section id="tech-stack" className="scroll-mt-24 border-t border-[var(--border)] py-20">
@@ -542,34 +544,63 @@ export function TechStackSection() {
           </h2>
         </div>
 
-        <div className="mt-8 flex flex-col gap-6">
-          {/* Card 1 (Academic Foundation): Covered Through Degree */}
-          <article className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6 dark:border-white/10">
-            <div className="pb-4">
-              <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
-                Covered Through Degree
+        {/* ==============================================================
+            01 // COVERED THROUGH DEGREE: OPEN 4x3 ARCHITECTURAL BLUEPRINT
+            ============================================================== */}
+        <div className="mt-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="inline-flex items-center">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]" />
+                <span className="h-px w-4 bg-[#ea580c]/70 dark:bg-[#fb923c]/70" />
+              </span>
+              <h3 className="font-mono text-xs font-semibold tracking-[0.12em] text-[var(--text)] uppercase">
+                {'01 / Covered Through Degree'}
               </h3>
-              <p className="mt-1 text-sm text-[var(--text-muted)]">
-                Richfield BSc IT (NQF Level 7) · Core technical foundation
-              </p>
             </div>
+            <p className="font-mono text-[11.5px] text-[var(--text-subtle)]">
+              Richfield BSc IT (NQF Level 7) · Core technical foundation
+            </p>
+          </div>
 
-            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-              {DEGREE_TOPICS.map((topic) => (
+          <div className="grid grid-cols-1 border-y border-[var(--border)] md:grid-cols-2 lg:grid-cols-3">
+            {DEGREE_TOPICS.map((topic, idx) => {
+              const isFirstRowLg = idx < 3
+              const isFirstRowMd = idx < 2
+              const isLastColLg = (idx + 1) % 3 === 0
+              const isLastColMd = (idx + 1) % 2 === 0
+
+              return (
                 <div
                   key={topic.title}
-                  className="flex min-w-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-4 dark:border-white/10 dark:bg-[#101012]"
+                  className={[
+                    'flex min-w-0 flex-col py-5',
+                    idx > 0 ? 'border-t border-[var(--border)]' : '',
+                    isFirstRowMd ? 'md:border-t-0' : 'md:border-t',
+                    isFirstRowLg ? 'lg:border-t-0' : 'lg:border-t',
+                    !isLastColMd ? 'md:border-r md:border-[var(--border)] md:pr-6' : 'md:pl-6',
+                    'lg:px-6',
+                    idx % 3 === 0 ? 'lg:pl-0' : '',
+                    isLastColLg ? 'lg:border-r-0 lg:pr-0' : 'lg:border-r lg:border-[var(--border)]',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
                 >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] dark:border-white/10 dark:bg-[#161618]">
-                      <TopicLogo icon={topic.icon} />
+                  <div className="flex min-w-0 items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center">
+                        <TopicLogo icon={topic.icon} />
+                      </span>
+                      <h4 className="min-w-0 break-words text-[13.5px] font-semibold leading-snug text-[var(--text)]">
+                        {topic.title}
+                      </h4>
+                    </div>
+                    <span className="shrink-0 font-mono text-[10px] text-[var(--text-subtle)]/75 tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <h4 className="min-w-0 break-words text-[13.5px] font-semibold leading-snug text-[var(--text)]">
-                      {topic.title}
-                    </h4>
                   </div>
 
-                  <ul className="mt-2.5 space-y-1 text-[12.5px] leading-[1.48] text-[var(--text-muted)]">
+                  <ul className="mt-2.5 space-y-1.5 text-[12.5px] leading-[1.5] text-[var(--text-muted)]">
                     {topic.bullets.map((bullet, bIdx) => (
                       <li key={bIdx} className="flex min-w-0 items-start gap-2">
                         <span
@@ -581,43 +612,92 @@ export function TechStackSection() {
                     ))}
                   </ul>
                 </div>
-              ))}
-            </div>
+              )
+            })}
 
-            <p className="mt-4 border-t border-[var(--border)] pt-3.5 font-mono text-[11px] leading-relaxed text-[var(--text-subtle)] dark:border-white/10">
-              Verified against official Richfield Academic Transcript (395 credits).
-            </p>
-          </article>
+            {/* Slot 12: Clean Transcript Verification Ledger (Completes 4x3 Symmetry) */}
+            <div className="flex min-w-0 flex-col justify-between border-t border-[var(--border)] py-5 md:pl-6 lg:border-r-0 lg:px-6 lg:pr-0">
+              <div>
+                <p className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#ea580c] uppercase dark:text-[#fb923c]">
+                  <span>Transcript Record</span>
+                  <span aria-hidden="true" className="h-px w-4 bg-[#ea580c]/60 dark:bg-[#fb923c]/60" />
+                </p>
+                <p className="mt-3 font-mono text-2xl font-bold tracking-tight text-[var(--text)] tabular-nums">
+                  395 Credits
+                </p>
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--text-muted)]">
+                  Verified against official Richfield Academic Transcript (395 credits).
+                </p>
+              </div>
 
-          {/* Card 2 (Practical Application): Applied in Projects */}
-          <article className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6 dark:border-white/10">
-            <div className="pb-4">
-              <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
-                Applied in Projects
-              </h3>
-              <p className="mt-1 text-sm text-[var(--text-muted)]">
-                Direct mapping from tool to shipped project
+              <p className="mt-5 font-mono text-[10.5px] text-[var(--text-subtle)]">
+                <span aria-hidden="true" className="mr-1 text-[#ea580c]/70 dark:text-[#fb923c]/70">
+                  /
+                </span>
+                NQF Level 7 · Emerging Technologies
               </p>
             </div>
+          </div>
+        </div>
 
-            <div className="space-y-5">
-              {APPLIED_CATEGORIES.map((category) => (
+        {/* ==============================================================
+            02 // APPLIED IN PROJECTS: OPEN 4-COLUMN ARCHITECTURAL LEDGER
+            ============================================================== */}
+        <div className="mt-14">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="inline-flex items-center">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]" />
+                <span className="h-px w-4 bg-[#ea580c]/70 dark:bg-[#fb923c]/70" />
+              </span>
+              <h3 className="font-mono text-xs font-semibold tracking-[0.12em] text-[var(--text)] uppercase">
+                {'02 / Applied in Projects'}
+              </h3>
+            </div>
+            <p className="font-mono text-[11.5px] text-[var(--text-subtle)]">
+              Direct mapping from tool to shipped project
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 border-y border-[var(--border)] md:grid-cols-2 lg:grid-cols-4">
+            {APPLIED_CATEGORIES.map((category, catIdx) => {
+              const code = CATEGORY_CODES[catIdx] ?? String(catIdx + 1)
+              const isSecondRowMd = catIdx >= 2
+              const isOddColMd = catIdx % 2 === 0
+              const isLastColLg = catIdx === APPLIED_CATEGORIES.length - 1
+
+              return (
                 <div
                   key={category.title}
-                  className="min-w-0 border-t border-[var(--border)] pt-4 dark:border-white/10"
+                  className={[
+                    'flex min-w-0 flex-col py-6',
+                    catIdx > 0 ? 'border-t border-[var(--border)]' : '',
+                    isSecondRowMd ? 'md:border-t' : 'md:border-t-0',
+                    'lg:border-t-0',
+                    isOddColMd ? 'md:border-r md:border-[var(--border)] md:pr-6' : 'md:pl-6',
+                    'lg:px-5',
+                    catIdx === 0 ? 'lg:pl-0' : '',
+                    isLastColLg ? 'lg:border-r-0 lg:pr-0' : 'lg:border-r lg:border-[var(--border)]',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
                 >
-                  <h4 className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[var(--text-subtle)] uppercase">
-                    {category.title}
+                  <h4 className="flex items-baseline gap-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-[var(--text)] uppercase">
+                    <span className="text-[#ea580c] dark:text-[#fb923c]">{code}</span>
+                    <span aria-hidden="true" className="text-[var(--text-subtle)]/60">
+                      /
+                    </span>
+                    <span className="text-[var(--text-subtle)]">{category.title}</span>
                   </h4>
 
-                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {category.rows.map((row) => (
-                      <div
+                  <ul className="mt-4 divide-y divide-[var(--border)]/75 border-t border-[var(--border)]/75">
+                    {category.rows.map((row, rIdx) => (
+                      <li
                         key={row.technology}
-                        className="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-3.5 transition-colors duration-150 hover:border-[var(--border-strong)] dark:border-white/10 dark:bg-[#101012] dark:hover:border-white/20"
+                        className={`min-w-0 py-3.5 ${rIdx === category.rows.length - 1 ? 'pb-0' : ''}`}
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] dark:border-white/10 dark:bg-[#161618]">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center">
                             <AppliedLogo icon={row.icon} />
                           </span>
                           <p className="min-w-0 break-words text-[13.5px] font-semibold leading-snug text-[var(--text)]">
@@ -625,14 +705,14 @@ export function TechStackSection() {
                           </p>
                         </div>
 
-                        <div className="mt-3 flex min-w-0 items-start gap-2 border-t border-[var(--border)]/80 pt-2.5 dark:border-white/[0.08]">
+                        <p className="mt-1.5 flex min-w-0 items-baseline gap-1.5 pl-[30px] text-xs font-medium leading-snug text-[var(--text-muted)]">
                           <span
                             aria-hidden="true"
-                            className="mt-[1px] shrink-0 font-mono text-xs text-[#ea580c] dark:text-[#fb923c]"
+                            className="shrink-0 font-mono text-[11px] text-[#ea580c] dark:text-[#fb923c]"
                           >
                             →
                           </span>
-                          <p className="min-w-0 break-words text-xs font-medium leading-snug text-[var(--text-muted)]">
+                          <span className="min-w-0 break-words">
                             {row.targets.map((target, tIdx) => (
                               <Fragment key={target.label}>
                                 {tIdx > 0 ? (row.separator ?? ', ') : null}
@@ -648,15 +728,15 @@ export function TechStackSection() {
                                 )}
                               </Fragment>
                             ))}
-                          </p>
-                        </div>
-                      </div>
+                          </span>
+                        </p>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
-              ))}
-            </div>
-          </article>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>
