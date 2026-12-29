@@ -3,25 +3,36 @@
 import { useEffect, useRef } from 'react'
 import { useTheme } from './ThemeProvider'
 
-interface GridNode {
-  gx: number
-  gy: number
-  ox: number
-  oy: number
-  scale: number
-  bright: number
-  pulseStart: number
-  pulseDuration: number
-  pulsePeak: number
+interface GridPoint {
+  x: number
+  y: number
+}
+
+interface SignalTrace {
+  col: number
+  row: number
+  dirX: number
+  dirY: number
+  progress: number
+  speed: number // grid cells per second
+  history: GridPoint[]
+  maxHistory: number
 }
 
 const DESKTOP_SPACING = 28
 const MOBILE_SPACING = 32
-const BASE_RADIUS = 1.15
-const CURSOR_RADIUS = 135
-const CURSOR_RADIUS_SQ = CURSOR_RADIUS * CURSOR_RADIUS
-const MAX_REPEL_PX = 3.5
-const MAX_ACTIVE_PULSES = 5
+const MAJOR_STEP = 5
+const BASE_DOT_RADIUS = 1.05
+const CROSSHAIR_ARM = 3.5
+const SPOTLIGHT_RADIUS = 150
+const SPOTLIGHT_RADIUS_SQ = SPOTLIGHT_RADIUS * SPOTLIGHT_RADIUS
+
+const DIRS: readonly [number, number][] = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+]
 
 export function ParticleBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -48,18 +59,43 @@ export function ParticleBackdrop() {
     let width = window.innerWidth
     let height = window.innerHeight
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
-    let nodes: GridNode[] = []
+    let spacing = DESKTOP_SPACING
     let cols = 0
     let rows = 0
+    let offsetX = 0
+    let offsetY = 0
+    let traces: SignalTrace[] = []
     let rafId: number | null = null
     let resizeRafId: number | null = null
     let lastTime = 0
-    let nextPulseAt = 0
 
     const pointer = {
       x: -9999,
       y: -9999,
       active: false,
+      strength: 0,
+    }
+
+    const gridToPx = (col: number, row: number): GridPoint => ({
+      x: offsetX + col * spacing,
+      y: offsetY + row * spacing,
+    })
+
+    const spawnTrace = (): SignalTrace => {
+      const col = Math.floor(Math.random() * Math.max(1, cols))
+      const row = Math.floor(Math.random() * Math.max(1, rows))
+      const [dirX, dirY] = DIRS[Math.floor(Math.random() * DIRS.length)]
+      const startPt = gridToPx(col, row)
+      return {
+        col,
+        row,
+        dirX,
+        dirY,
+        progress: 0,
+        speed: 2.0 + Math.random() * 1.1, // calm 56 to 88 px/s
+        history: [startPt],
+        maxHistory: 7 + Math.floor(Math.random() * 3),
+      }
     }
 
     const buildGrid = () => {
@@ -71,216 +107,210 @@ export function ParticleBackdrop() {
       canvas.height = Math.max(1, Math.floor(height * dpr))
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const spacing = width < 640 ? MOBILE_SPACING : DESKTOP_SPACING
+      spacing = width < 640 ? MOBILE_SPACING : DESKTOP_SPACING
       cols = Math.ceil(width / spacing) + 1
       rows = Math.ceil(height / spacing) + 1
-      const offsetX = Math.floor((width - (cols - 1) * spacing) / 2)
-      const offsetY = Math.floor((height - (rows - 1) * spacing) / 2)
+      offsetX = Math.floor((width - (cols - 1) * spacing) / 2)
+      offsetY = Math.floor((height - (rows - 1) * spacing) / 2)
 
-      const rebuilt: GridNode[] = []
-      for (let r = 0; r < rows; r++) {
-        const gy = offsetY + r * spacing
-        for (let c = 0; c < cols; c++) {
-          const gx = offsetX + c * spacing
-          rebuilt.push({
-            gx,
-            gy,
-            ox: 0,
-            oy: 0,
-            scale: 0,
-            bright: 0,
-            pulseStart: 0,
-            pulseDuration: 0,
-            pulsePeak: 0,
-          })
-        }
-      }
-      nodes = rebuilt
+      const traceCount = width < 768 ? 2 : 3
+      traces = Array.from({ length: traceCount }, () => spawnTrace())
     }
 
-    const triggerAmbientPulse = (now: number) => {
-      if (nodes.length === 0) return
+    const advanceTraces = (dtSec: number) => {
+      for (let i = 0; i < traces.length; i++) {
+        const tr = traces[i]
+        tr.progress += tr.speed * dtSec
 
-      let activeCount = 0
-      const activeIndices: number[] = []
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i]
-        if (n.pulseDuration > 0 && now - n.pulseStart < n.pulseDuration) {
-          activeCount++
-          activeIndices.push(i)
-        }
-      }
-      if (activeCount >= MAX_ACTIVE_PULSES) return
+        while (tr.progress >= 1) {
+          tr.progress -= 1
+          tr.col += tr.dirX
+          tr.row += tr.dirY
 
-      const spawnCount = activeCount < 2 ? 2 : 1
-      for (let s = 0; s < spawnCount && activeCount < MAX_ACTIVE_PULSES; s++) {
-        for (let attempt = 0; attempt < 12; attempt++) {
-          const idx = Math.floor(Math.random() * nodes.length)
-          const candidate = nodes[idx]
-          if (candidate.pulseDuration > 0 && now - candidate.pulseStart < candidate.pulseDuration) {
-            continue
+          // Respawn cleanly on another edge/intersection if trace drifts past bounds
+          if (tr.col < -1 || tr.col > cols || tr.row < -1 || tr.row > rows) {
+            traces[i] = spawnTrace()
+            break
           }
 
-          // Keep pulsing nodes well spaced apart across the viewport
-          let tooClose = false
-          for (const otherIdx of activeIndices) {
-            const o = nodes[otherIdx]
-            const dx = candidate.gx - o.gx
-            const dy = candidate.gy - o.gy
-            if (dx * dx + dy * dy < 160 * 160) {
-              tooClose = true
-              break
-            }
+          const pt = gridToPx(tr.col, tr.row)
+          tr.history.push(pt)
+          if (tr.history.length > tr.maxHistory) {
+            tr.history.shift()
           }
-          if (tooClose) continue
 
-          candidate.pulseStart = now
-          candidate.pulseDuration = 2800 + Math.random() * 1400
-          candidate.pulsePeak = 0.62 + Math.random() * 0.24
-          activeIndices.push(idx)
-          activeCount++
-          break
+          // Strict 90-degree orthogonal turn at ~34% of intersections (never 180-degree backtrack)
+          if (Math.random() < 0.34) {
+            const perp: [number, number][] =
+              tr.dirX !== 0
+                ? [
+                    [0, 1],
+                    [0, -1],
+                  ]
+                : [
+                    [1, 0],
+                    [-1, 0],
+                  ]
+            const [nx, ny] = perp[Math.random() < 0.5 ? 0 : 1]
+            tr.dirX = nx
+            tr.dirY = ny
+          }
         }
       }
     }
 
-    const drawStaticGrid = () => {
-      ctx.clearRect(0, 0, width, height)
-      const isDark = themeRef.current === 'dark'
-      const baseColor = isDark ? 'rgba(228, 228, 231, 0.16)' : 'rgba(17, 24, 39, 0.22)'
-      const accentColor = isDark ? 'rgba(234, 88, 12, 0.58)' : 'rgba(234, 88, 12, 0.68)'
-
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i]
-        const col = i % cols
-        const row = Math.floor(i / cols)
-        const isStaggeredAccent =
-          (col % 5 === 1 && row % 5 === 1) || (col % 5 === 3 && row % 5 === 4)
-
-        ctx.beginPath()
-        ctx.arc(n.gx, n.gy, BASE_RADIUS, 0, Math.PI * 2)
-        ctx.fillStyle = isStaggeredAccent ? accentColor : baseColor
-        ctx.fill()
-      }
-    }
-
-    const drawAnimatedFrame = (now: number, step: number) => {
+    const drawGridAndTraces = (includeAnimation: boolean) => {
       ctx.clearRect(0, 0, width, height)
       const isDark = themeRef.current === 'dark'
 
-      // Base neutral RGB & warm orange accent RGB
       const baseR = isDark ? 228 : 17
       const baseG = isDark ? 228 : 24
       const baseB = isDark ? 231 : 39
-      const baseAlpha = isDark ? 0.16 : 0.22
+      const baseDotAlpha = isDark ? 0.14 : 0.19
+      const baseCrossAlpha = isDark ? 0.18 : 0.22
 
       const accR = isDark ? 249 : 234
       const accG = isDark ? 115 : 88
       const accB = isDark ? 22 : 12
 
-      const baseFill = `rgba(${baseR}, ${baseG}, ${baseB}, ${baseAlpha})`
-      const springEase = Math.min(1, 0.14 * step)
-      const pActive = hasFinePointer && pointer.active
+      const spotActive = includeAnimation && hasFinePointer && pointer.strength > 0.01
       const px = pointer.x
       const py = pointer.y
+      const pStrength = pointer.strength
 
-      // Batch completely resting base dots in one path for locked 60fps performance
+      // 1. Batched architectural dot grid & major "+" crosshairs
       ctx.beginPath()
-      const activeDraws: { x: number; y: number; r: number; fill: string }[] = []
+      const litDots: { x: number; y: number; r: number; fill: string }[] = []
+      const litCrosses: { x: number; y: number; stroke: string }[] = []
 
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i]
+      for (let r = 0; r < rows; r++) {
+        const gy = offsetY + r * spacing
+        const isMajorRow = r % MAJOR_STEP === 0
+        for (let c = 0; c < cols; c++) {
+          const gx = offsetX + c * spacing
+          const isMajor = isMajorRow && c % MAJOR_STEP === 0
 
-        // 1. Evaluate ambient server-LED pulse
-        let pulseLevel = 0
-        if (n.pulseDuration > 0) {
-          const age = now - n.pulseStart
-          if (age >= n.pulseDuration) {
-            n.pulseDuration = 0
-          } else if (age >= 0) {
-            const t = age / n.pulseDuration
-            pulseLevel = Math.sin(Math.PI * t) * n.pulsePeak
-          }
-        }
-
-        // 2. Evaluate localized desktop cursor spotlight & gentle radial shift
-        let targetOx = 0
-        let targetOy = 0
-        let targetScale = 0
-        let targetBright = 0
-
-        if (pActive) {
-          const dx = n.gx - px
-          const dy = n.gy - py
-          const distSq = dx * dx + dy * dy
-          if (distSq < CURSOR_RADIUS_SQ) {
-            const dist = Math.sqrt(distSq)
-            const norm = 1 - dist / CURSOR_RADIUS
-            // Smooth cubic falloff
-            const influence = norm * norm * (3 - 2 * norm)
-            targetBright = influence
-            targetScale = influence * 0.55
-            if (dist > 0.5) {
-              const push = influence * MAX_REPEL_PX
-              targetOx = (dx / dist) * push
-              targetOy = (dy / dist) * push
+          let influence = 0
+          if (spotActive) {
+            const dx = gx - px
+            const dy = gy - py
+            const distSq = dx * dx + dy * dy
+            if (distSq < SPOTLIGHT_RADIUS_SQ) {
+              const norm = 1 - Math.sqrt(distSq) / SPOTLIGHT_RADIUS
+              influence = norm * norm * (3 - 2 * norm) * pStrength
             }
           }
-        }
 
-        const isDisplaced =
-          Math.abs(n.ox) > 0.02 ||
-          Math.abs(n.oy) > 0.02 ||
-          n.scale > 0.01 ||
-          n.bright > 0.01
+          if (isMajor) {
+            if (influence > 0.02) {
+              const mix = influence * 0.65
+              const cr = Math.round(baseR + (accR - baseR) * mix)
+              const cg = Math.round(baseG + (accG - baseG) * mix)
+              const cb = Math.round(baseB + (accB - baseB) * mix)
+              const ca = Math.min(0.75, baseCrossAlpha + influence * 0.45)
+              litCrosses.push({ x: gx, y: gy, stroke: `rgba(${cr}, ${cg}, ${cb}, ${ca.toFixed(3)})` })
+            }
+            continue
+          }
 
-        if (targetBright > 0 || isDisplaced) {
-          n.ox += (targetOx - n.ox) * springEase
-          n.oy += (targetOy - n.oy) * springEase
-          n.scale += (targetScale - n.scale) * springEase
-          n.bright += (targetBright - n.bright) * springEase
-
-          if (targetBright === 0 && Math.abs(n.ox) <= 0.02 && Math.abs(n.oy) <= 0.02 && n.bright <= 0.01) {
-            n.ox = 0
-            n.oy = 0
-            n.scale = 0
-            n.bright = 0
+          if (influence > 0.02) {
+            const mix = influence * 0.35
+            const cr = Math.round(baseR + (accR - baseR) * mix)
+            const cg = Math.round(baseG + (accG - baseG) * mix)
+            const cb = Math.round(baseB + (accB - baseB) * mix)
+            const ca = Math.min(0.65, baseDotAlpha + influence * 0.38)
+            litDots.push({
+              x: gx,
+              y: gy,
+              r: BASE_DOT_RADIUS + influence * 0.45,
+              fill: `rgba(${cr}, ${cg}, ${cb}, ${ca.toFixed(3)})`,
+            })
+          } else {
+            ctx.moveTo(gx + BASE_DOT_RADIUS, gy)
+            ctx.arc(gx, gy, BASE_DOT_RADIUS, 0, Math.PI * 2)
           }
         }
-
-        if (pulseLevel === 0 && n.ox === 0 && n.oy === 0 && n.scale === 0 && n.bright === 0) {
-          ctx.moveTo(n.gx + BASE_RADIUS, n.gy)
-          ctx.arc(n.gx, n.gy, BASE_RADIUS, 0, Math.PI * 2)
-          continue
-        }
-
-        // Blend color from neutral grid dot toward warm orange on pulse (and subtle warm highlight near cursor)
-        const orangeMix = Math.min(1, pulseLevel + n.bright * 0.25)
-        const rCol = Math.round(baseR + (accR - baseR) * orangeMix)
-        const gCol = Math.round(baseG + (accG - baseG) * orangeMix)
-        const bCol = Math.round(baseB + (accB - baseB) * orangeMix)
-        const alpha = Math.min(
-          0.88,
-          baseAlpha + pulseLevel * (isDark ? 0.56 : 0.62) + n.bright * (isDark ? 0.36 : 0.32),
-        )
-        const radius = BASE_RADIUS + n.scale + pulseLevel * 0.35
-
-        activeDraws.push({
-          x: n.gx + n.ox,
-          y: n.gy + n.oy,
-          r: radius,
-          fill: `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha.toFixed(3)})`,
-        })
       }
 
-      ctx.fillStyle = baseFill
+      ctx.fillStyle = `rgba(${baseR}, ${baseG}, ${baseB}, ${baseDotAlpha})`
       ctx.fill()
 
-      for (let i = 0; i < activeDraws.length; i++) {
-        const d = activeDraws[i]
+      // Batch resting major "+" crosshairs in a single crisp 1px stroke pass
+      ctx.beginPath()
+      for (let r = 0; r < rows; r += MAJOR_STEP) {
+        const gy = offsetY + r * spacing
+        for (let c = 0; c < cols; c += MAJOR_STEP) {
+          const gx = offsetX + c * spacing
+          ctx.moveTo(gx - CROSSHAIR_ARM, gy)
+          ctx.lineTo(gx + CROSSHAIR_ARM, gy)
+          ctx.moveTo(gx, gy - CROSSHAIR_ARM)
+          ctx.lineTo(gx, gy + CROSSHAIR_ARM)
+        }
+      }
+      ctx.strokeStyle = `rgba(${baseR}, ${baseG}, ${baseB}, ${baseCrossAlpha})`
+      ctx.lineWidth = 1
+      ctx.stroke()
+
+      // Draw hover-spotlight brightened dots & crosshairs
+      for (let i = 0; i < litDots.length; i++) {
+        const d = litDots[i]
         ctx.beginPath()
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
         ctx.fillStyle = d.fill
+        ctx.fill()
+      }
+      for (let i = 0; i < litCrosses.length; i++) {
+        const cr = litCrosses[i]
+        ctx.beginPath()
+        ctx.moveTo(cr.x - CROSSHAIR_ARM, cr.y)
+        ctx.lineTo(cr.x + CROSSHAIR_ARM, cr.y)
+        ctx.moveTo(cr.x, cr.y - CROSSHAIR_ARM)
+        ctx.lineTo(cr.x, cr.y + CROSSHAIR_ARM)
+        ctx.strokeStyle = cr.stroke
+        ctx.lineWidth = 1
+        ctx.stroke()
+      }
+
+      if (!includeAnimation) return
+
+      // 2. Calm hairline-thin orange orthogonal signal traces (90-degree turns, smooth fading tail)
+      ctx.lineWidth = 1.15
+      ctx.lineCap = 'round'
+      ctx.lineJoin = 'miter'
+
+      const headAlpha = isDark ? 0.62 : 0.72
+
+      for (let i = 0; i < traces.length; i++) {
+        const tr = traces[i]
+        if (tr.history.length === 0) continue
+
+        const currentBase = gridToPx(tr.col, tr.row)
+        const headX = currentBase.x + tr.dirX * tr.progress * spacing
+        const headY = currentBase.y + tr.dirY * tr.progress * spacing
+
+        const pts: GridPoint[] = [...tr.history, { x: headX, y: headY }]
+        const segCount = pts.length - 1
+
+        for (let s = 0; s < segCount; s++) {
+          const p0 = pts[s]
+          const p1 = pts[s + 1]
+          // Skip segments if a wrap/jump ever exceeds 1.5 grid cells
+          if (Math.abs(p1.x - p0.x) > spacing * 1.5 || Math.abs(p1.y - p0.y) > spacing * 1.5) {
+            continue
+          }
+          const t = (s + 1) / segCount
+          const segAlpha = headAlpha * t * t
+          ctx.beginPath()
+          ctx.moveTo(p0.x, p0.y)
+          ctx.lineTo(p1.x, p1.y)
+          ctx.strokeStyle = `rgba(${accR}, ${accG}, ${accB}, ${segAlpha.toFixed(3)})`
+          ctx.stroke()
+        }
+
+        // Crisp 1.8px packet head dot (no blurry glow blob)
+        ctx.beginPath()
+        ctx.arc(headX, headY, 1.8, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(${accR}, ${accG}, ${accB}, ${(headAlpha + 0.22).toFixed(3)})`
         ctx.fill()
       }
     }
@@ -298,37 +328,28 @@ export function ParticleBackdrop() {
         return
       }
 
-      const elapsed = lastTime ? Math.min(now - lastTime, 50) : 16.67
-      const step = elapsed / 16.67
+      const elapsedMs = lastTime ? Math.min(now - lastTime, 50) : 16.67
       lastTime = now
 
-      if (now >= nextPulseAt) {
-        triggerAmbientPulse(now)
-        nextPulseAt = now + 1800 + Math.random() * 1400
+      const targetStrength = pointer.active ? 1 : 0
+      pointer.strength += (targetStrength - pointer.strength) * Math.min(1, 0.14 * (elapsedMs / 16.67))
+      if (!pointer.active && pointer.strength < 0.01) {
+        pointer.strength = 0
       }
 
-      drawAnimatedFrame(now, step)
+      advanceTraces(elapsedMs / 1000)
+      drawGridAndTraces(true)
       rafId = window.requestAnimationFrame(tick)
     }
 
     const startLoop = () => {
       if (prefersReducedMotion || document.hidden || rafId !== null) return
       lastTime = 0
-      const now = performance.now()
-      if (nextPulseAt === 0) {
-        // Seed 2 calm ambient pulses immediately so the grid feels quietly alive on load
-        triggerAmbientPulse(now)
-        nextPulseAt = now + 2000
-      }
       rafId = window.requestAnimationFrame(tick)
     }
 
     const renderCurrent = () => {
-      if (prefersReducedMotion) {
-        drawStaticGrid()
-      } else {
-        drawAnimatedFrame(performance.now(), 1)
-      }
+      drawGridAndTraces(!prefersReducedMotion)
     }
 
     const handleResize = () => {
@@ -336,9 +357,6 @@ export function ParticleBackdrop() {
       resizeRafId = window.requestAnimationFrame(() => {
         resizeRafId = null
         buildGrid()
-        if (!prefersReducedMotion) {
-          triggerAmbientPulse(performance.now())
-        }
         renderCurrent()
       })
     }
@@ -358,7 +376,7 @@ export function ParticleBackdrop() {
       if (document.hidden) {
         stopLoop()
       } else if (prefersReducedMotion) {
-        drawStaticGrid()
+        drawGridAndTraces(false)
       } else {
         startLoop()
       }
@@ -368,7 +386,7 @@ export function ParticleBackdrop() {
       prefersReducedMotion = event.matches
       if (prefersReducedMotion) {
         stopLoop()
-        drawStaticGrid()
+        drawGridAndTraces(false)
       } else {
         startLoop()
       }
@@ -378,14 +396,18 @@ export function ParticleBackdrop() {
       hasFinePointer = event.matches
       if (!hasFinePointer) {
         pointer.active = false
+        pointer.strength = 0
       }
     }
 
     drawRef.current = renderCurrent
     buildGrid()
     if (prefersReducedMotion) {
-      drawStaticGrid()
+      drawGridAndTraces(false)
     } else {
+      // Pre-advance traces slightly so trails are immediately visible on first frame
+      advanceTraces(1.6)
+      drawGridAndTraces(true)
       startLoop()
     }
 
