@@ -261,6 +261,13 @@ export default function HomePage() {
                                   {entry.statusBadge}
                                 </span>
                               </>
+                            ) : entry.roleTag ? (
+                              <>
+                                <span aria-hidden="true" className="text-[var(--text-subtle)]/60">
+                                  /
+                                </span>
+                                <span className="text-[var(--text-muted)]">{entry.roleTag}</span>
+                              </>
                             ) : null}
                           </div>
                         </div>
@@ -325,6 +332,22 @@ export default function HomePage() {
                                 </li>
                               ))}
                             </ul>
+                          ) : null}
+
+                          {entry.focus && entry.focus.length > 0 ? (
+                            <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10.5px] leading-relaxed text-[var(--text-subtle)]">
+                              {entry.focus.map((item) => (
+                                <span key={item} className="inline-flex items-baseline gap-1">
+                                  <span
+                                    aria-hidden="true"
+                                    className="text-[#ea580c]/65 dark:text-[#fb923c]/65"
+                                  >
+                                    /
+                                  </span>
+                                  <span>{item}</span>
+                                </span>
+                              ))}
+                            </div>
                           ) : null}
                         </div>
                       </article>

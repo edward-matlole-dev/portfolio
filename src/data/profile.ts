@@ -28,6 +28,8 @@ export type TimelineEntry = {
   location?: string
   period: string
   statusBadge?: string
+  roleTag?: string
+  focus?: string[]
   highlights: string[]
 }
 
@@ -175,6 +177,9 @@ export const TIMELINE: readonly TimelineEntry[] = [
     organization: "Food Lover's Market Inland DC",
     location: 'Lords View Industrial Park, Chloorkop, Midrand',
     period: 'December 2026 to 15 March 2027',
+    statusBadge: 'Recent Contract',
+    roleTag: 'Contract',
+    focus: ['Matrix Dispatch System', 'POD Verification', 'Microsoft Excel', 'Audit Archiving'],
     highlights: [
       'Sort incoming supplier invoices from dispatch in descending order by document number to identify gaps or missing originals before matching.',
       'Verify supplier invoices and run them through Proof of Delivery (POD) assessment, attaching each signed and verified POD to its original invoice.',
@@ -190,6 +195,8 @@ export const TIMELINE: readonly TimelineEntry[] = [
     organization: 'Bühler Group',
     location: '5 Star Business Park, Honeydew, Johannesburg',
     period: 'Dec 2024',
+    roleTag: 'IT Vacation Work',
+    focus: ['Hardware Diagnostics', 'Desktop Repair', 'Server Room Exposure', 'Technical Mentoring'],
     highlights: [
       'Isolated hardware failures in simulated and live faulty desktops through systematic troubleshooting, then repaired and upgraded the machines.',
       'Gained exposure to enterprise server room infrastructure and network architecture, and completed technical mentoring linking hardware reliability to software architecture.',
@@ -202,6 +209,8 @@ export const TIMELINE: readonly TimelineEntry[] = [
     organization: 'Bühler Group',
     location: '5 Star Business Park, Honeydew, Johannesburg',
     period: 'Oct 2022',
+    roleTag: 'Operations',
+    focus: ['Inventory Reconciliation', 'Asset Tracking', 'Annual Audit'],
     highlights: [
       'Captured and reconciled warehouse stock records during the annual inventory audit with high data accuracy.',
       'Collaborated with operations teams to verify stock levels, track physical assets, and flag inventory discrepancies.',
