@@ -220,93 +220,82 @@ export function TechStackSection() {
           </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
-          {/* Card 1 (Left Rectangle): Covered Through Degree */}
-          <article className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6 dark:border-white/10">
-            <div className="min-w-0">
-              <div className="pb-4">
-                <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
-                  Covered Through Degree
-                </h3>
-                <p className="mt-1 text-sm text-[var(--text-muted)]">
-                  Richfield BSc IT (NQF Level 7) · Core technical foundation
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-                {DEGREE_TOPICS.map((topic, idx) => {
-                  const isLastOdd =
-                    DEGREE_TOPICS.length % 2 === 1 && idx === DEGREE_TOPICS.length - 1
-                  return (
-                    <div
-                      key={topic.title}
-                      className={`min-w-0 border-t border-[var(--border)] py-3.5 dark:border-white/10 ${
-                        isLastOdd ? 'sm:col-span-2' : ''
-                      }`}
-                    >
-                      <h4 className="break-words text-sm font-semibold text-[var(--text)]">
-                        {topic.title}
-                      </h4>
-                      <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-[var(--text-muted)]">
-                        {topic.bullets.map((bullet, bIdx) => (
-                          <li key={bIdx} className="flex min-w-0 items-start gap-2">
-                            <span
-                              aria-hidden="true"
-                              className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[var(--text-subtle)]"
-                            />
-                            <span className="min-w-0 break-words">{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )
-                })}
-              </div>
+        <div className="mt-8 flex flex-col gap-6">
+          {/* Card 1 (Top Wide Horizontal Rectangle): Covered Through Degree */}
+          <article className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8 dark:border-white/10">
+            <div className="pb-5">
+              <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
+                Covered Through Degree
+              </h3>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">
+                Richfield BSc IT (NQF Level 7) · Core technical foundation
+              </p>
             </div>
 
-            <p className="mt-2 border-t border-[var(--border)] pt-3.5 font-mono text-[11px] leading-relaxed text-[var(--text-subtle)] dark:border-white/10">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2 xl:grid-cols-3">
+              {DEGREE_TOPICS.map((topic) => (
+                <div
+                  key={topic.title}
+                  className="min-w-0 border-t border-[var(--border)] pt-4 dark:border-white/10"
+                >
+                  <h4 className="break-words text-sm font-semibold text-[var(--text)]">
+                    {topic.title}
+                  </h4>
+                  <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                    {topic.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx} className="flex min-w-0 items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text-subtle)]"
+                        />
+                        <span className="min-w-0 break-words">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-6 border-t border-[var(--border)] pt-4 font-mono text-[11px] leading-relaxed text-[var(--text-subtle)] dark:border-white/10">
               Verified against official Richfield Academic Transcript (395 credits).
             </p>
           </article>
 
-          {/* Card 2 (Right Rectangle): Applied in Projects */}
-          <article className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6 dark:border-white/10">
-            <div className="min-w-0">
-              <div className="pb-4">
-                <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
-                  Applied in Projects
-                </h3>
-                <p className="mt-1 text-sm text-[var(--text-muted)]">
-                  Direct mapping from tool to shipped project
-                </p>
-              </div>
+          {/* Card 2 (Bottom Wide Horizontal Rectangle): Applied in Projects */}
+          <article className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8 dark:border-white/10">
+            <div className="pb-5">
+              <h3 className="text-lg font-bold tracking-tight text-[var(--text)]">
+                Applied in Projects
+              </h3>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">
+                Direct mapping from tool to shipped project
+              </p>
+            </div>
 
-              <div className="divide-y divide-[var(--border)] border-t border-[var(--border)] dark:divide-white/10 dark:border-white/10">
-                {APPLIED_CATEGORIES.map((category, catIdx) => (
-                  <div
-                    key={category.title}
-                    className={`min-w-0 py-4 ${catIdx === APPLIED_CATEGORIES.length - 1 ? 'pb-0' : ''}`}
-                  >
-                    <h4 className="font-mono text-xs font-semibold tracking-[0.08em] text-[var(--text)] uppercase">
-                      {category.title}
-                    </h4>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-6 border-t border-[var(--border)] pt-5 md:grid-cols-2 lg:grid-cols-4 dark:border-white/10">
+              {APPLIED_CATEGORIES.map((category) => (
+                <div key={category.title} className="min-w-0">
+                  <h4 className="font-mono text-xs font-semibold tracking-[0.08em] text-[var(--text)] uppercase">
+                    {category.title}
+                  </h4>
 
-                    <ul className="mt-2.5 divide-y divide-[var(--border)] border-t border-[var(--border)] dark:divide-white/10 dark:border-white/10">
-                      {category.rows.map((row) => (
-                        <li
-                          key={row.technology}
-                          className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-x-3 py-2.5 text-sm leading-snug"
-                        >
-                          <span className="min-w-0 break-words font-medium text-[var(--text)]">
-                            {row.technology}
-                          </span>
+                  <ul className="mt-3 divide-y divide-[var(--border)] border-t border-[var(--border)] dark:divide-white/10 dark:border-white/10">
+                    {category.rows.map((row, rIdx) => (
+                      <li
+                        key={row.technology}
+                        className={`min-w-0 py-3 ${rIdx === category.rows.length - 1 ? 'pb-0' : ''}`}
+                      >
+                        <p className="break-words text-sm font-medium leading-snug text-[var(--text)]">
+                          {row.technology}
+                        </p>
+                        <p className="mt-1 flex min-w-0 items-baseline gap-1.5 text-sm leading-snug text-[var(--text-muted)]">
                           <span
                             aria-hidden="true"
                             className="shrink-0 font-mono text-xs text-[#ea580c] dark:text-[#fb923c]"
                           >
                             →
                           </span>
-                          <span className="min-w-0 break-words text-right text-[var(--text-muted)]">
+                          <span className="min-w-0 break-words">
                             {row.targets.map((target, tIdx) => (
                               <Fragment key={target.label}>
                                 {tIdx > 0 ? (row.separator ?? ', ') : null}
@@ -323,12 +312,12 @@ export function TechStackSection() {
                               </Fragment>
                             ))}
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </article>
         </div>
