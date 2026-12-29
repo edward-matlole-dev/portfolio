@@ -3,39 +3,25 @@
 import { useEffect, useRef } from 'react'
 import { useTheme } from './ThemeProvider'
 
-interface Particle {
-  x: number
-  y: number
-  vx: number
-  vy: number
-  radius: number
-  alpha: number
-  isAccent: boolean
+interface GridNode {
+  gx: number
+  gy: number
+  ox: number
+  oy: number
+  scale: number
+  bright: number
+  pulseStart: number
+  pulseDuration: number
+  pulsePeak: number
 }
 
-const ACCENT_RATIO = 0.12
-const WRAP_MARGIN = 4
-
-function computeParticleCount(width: number, height: number): number {
-  const scaled = Math.round((width * height) / 18000)
-  return Math.max(28, Math.min(85, scaled))
-}
-
-function createParticle(width: number, height: number): Particle {
-  const angle = Math.random() * Math.PI * 2
-  const speed = 0.12 + Math.random() * 0.24
-  const isAccent = Math.random() < ACCENT_RATIO
-
-  return {
-    x: Math.random() * width,
-    y: Math.random() * height,
-    vx: Math.cos(angle) * speed,
-    vy: Math.sin(angle) * speed,
-    radius: isAccent ? 1.15 + Math.random() * 0.6 : 1.0 + Math.random() * 0.75,
-    alpha: isAccent ? 0.34 + Math.random() * 0.24 : 0.12 + Math.random() * 0.16,
-    isAccent,
-  }
-}
+const DESKTOP_SPACING = 28
+const MOBILE_SPACING = 32
+const BASE_RADIUS = 1.15
+const CURSOR_RADIUS = 135
+const CURSOR_RADIUS_SQ = CURSOR_RADIUS * CURSOR_RADIUS
+const MAX_REPEL_PX = 3.5
+const MAX_ACTIVE_PULSES = 5
 
 export function ParticleBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -55,18 +41,28 @@ export function ParticleBackdrop() {
     if (!ctx) return
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointerQuery = window.matchMedia('(pointer: fine)')
     let prefersReducedMotion = motionQuery.matches
+    let hasFinePointer = finePointerQuery.matches
+
     let width = window.innerWidth
     let height = window.innerHeight
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
-    let particles: Particle[] = []
+    let nodes: GridNode[] = []
+    let cols = 0
+    let rows = 0
     let rafId: number | null = null
     let resizeRafId: number | null = null
     let lastTime = 0
+    let nextPulseAt = 0
 
-    const syncCanvasSize = () => {
-      const prevWidth = width || 1
-      const prevHeight = height || 1
+    const pointer = {
+      x: -9999,
+      y: -9999,
+      active: false,
+    }
+
+    const buildGrid = () => {
       width = window.innerWidth
       height = window.innerHeight
       dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -75,44 +71,216 @@ export function ParticleBackdrop() {
       canvas.height = Math.max(1, Math.floor(height * dpr))
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const targetCount = computeParticleCount(width, height)
+      const spacing = width < 640 ? MOBILE_SPACING : DESKTOP_SPACING
+      cols = Math.ceil(width / spacing) + 1
+      rows = Math.ceil(height / spacing) + 1
+      const offsetX = Math.floor((width - (cols - 1) * spacing) / 2)
+      const offsetY = Math.floor((height - (rows - 1) * spacing) / 2)
 
-      if (particles.length === 0) {
-        particles = Array.from({ length: targetCount }, () => createParticle(width, height))
-      } else {
-        const scaleX = width / prevWidth
-        const scaleY = height / prevHeight
-        for (const p of particles) {
-          p.x *= scaleX
-          p.y *= scaleY
+      const rebuilt: GridNode[] = []
+      for (let r = 0; r < rows; r++) {
+        const gy = offsetY + r * spacing
+        for (let c = 0; c < cols; c++) {
+          const gx = offsetX + c * spacing
+          rebuilt.push({
+            gx,
+            gy,
+            ox: 0,
+            oy: 0,
+            scale: 0,
+            bright: 0,
+            pulseStart: 0,
+            pulseDuration: 0,
+            pulsePeak: 0,
+          })
         }
-        while (particles.length < targetCount) {
-          particles.push(createParticle(width, height))
+      }
+      nodes = rebuilt
+    }
+
+    const triggerAmbientPulse = (now: number) => {
+      if (nodes.length === 0) return
+
+      let activeCount = 0
+      const activeIndices: number[] = []
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i]
+        if (n.pulseDuration > 0 && now - n.pulseStart < n.pulseDuration) {
+          activeCount++
+          activeIndices.push(i)
         }
-        if (particles.length > targetCount) {
-          particles.length = targetCount
+      }
+      if (activeCount >= MAX_ACTIVE_PULSES) return
+
+      const spawnCount = activeCount < 2 ? 2 : 1
+      for (let s = 0; s < spawnCount && activeCount < MAX_ACTIVE_PULSES; s++) {
+        for (let attempt = 0; attempt < 12; attempt++) {
+          const idx = Math.floor(Math.random() * nodes.length)
+          const candidate = nodes[idx]
+          if (candidate.pulseDuration > 0 && now - candidate.pulseStart < candidate.pulseDuration) {
+            continue
+          }
+
+          // Keep pulsing nodes well spaced apart across the viewport
+          let tooClose = false
+          for (const otherIdx of activeIndices) {
+            const o = nodes[otherIdx]
+            const dx = candidate.gx - o.gx
+            const dy = candidate.gy - o.gy
+            if (dx * dx + dy * dy < 160 * 160) {
+              tooClose = true
+              break
+            }
+          }
+          if (tooClose) continue
+
+          candidate.pulseStart = now
+          candidate.pulseDuration = 2800 + Math.random() * 1400
+          candidate.pulsePeak = 0.62 + Math.random() * 0.24
+          activeIndices.push(idx)
+          activeCount++
+          break
         }
       }
     }
 
-    const drawFrame = () => {
+    const drawStaticGrid = () => {
+      ctx.clearRect(0, 0, width, height)
+      const isDark = themeRef.current === 'dark'
+      const baseColor = isDark ? 'rgba(228, 228, 231, 0.16)' : 'rgba(17, 24, 39, 0.22)'
+      const accentColor = isDark ? 'rgba(234, 88, 12, 0.58)' : 'rgba(234, 88, 12, 0.68)'
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i]
+        const col = i % cols
+        const row = Math.floor(i / cols)
+        const isStaggeredAccent =
+          (col % 5 === 1 && row % 5 === 1) || (col % 5 === 3 && row % 5 === 4)
+
+        ctx.beginPath()
+        ctx.arc(n.gx, n.gy, BASE_RADIUS, 0, Math.PI * 2)
+        ctx.fillStyle = isStaggeredAccent ? accentColor : baseColor
+        ctx.fill()
+      }
+    }
+
+    const drawAnimatedFrame = (now: number, step: number) => {
       ctx.clearRect(0, 0, width, height)
       const isDark = themeRef.current === 'dark'
 
-      for (const p of particles) {
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
-        if (p.isAccent) {
-          const accentAlpha = isDark ? p.alpha : Math.min(0.68, p.alpha + 0.12)
-          ctx.fillStyle = isDark
-            ? `rgba(251, 146, 60, ${accentAlpha})`
-            : `rgba(234, 88, 12, ${accentAlpha})`
-        } else {
-          const neutralAlpha = isDark ? p.alpha : Math.min(0.32, p.alpha + 0.04)
-          ctx.fillStyle = isDark
-            ? `rgba(228, 228, 231, ${neutralAlpha})`
-            : `rgba(17, 24, 39, ${neutralAlpha})`
+      // Base neutral RGB & warm orange accent RGB
+      const baseR = isDark ? 228 : 17
+      const baseG = isDark ? 228 : 24
+      const baseB = isDark ? 231 : 39
+      const baseAlpha = isDark ? 0.16 : 0.22
+
+      const accR = isDark ? 249 : 234
+      const accG = isDark ? 115 : 88
+      const accB = isDark ? 22 : 12
+
+      const baseFill = `rgba(${baseR}, ${baseG}, ${baseB}, ${baseAlpha})`
+      const springEase = Math.min(1, 0.14 * step)
+      const pActive = hasFinePointer && pointer.active
+      const px = pointer.x
+      const py = pointer.y
+
+      // Batch completely resting base dots in one path for locked 60fps performance
+      ctx.beginPath()
+      const activeDraws: { x: number; y: number; r: number; fill: string }[] = []
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i]
+
+        // 1. Evaluate ambient server-LED pulse
+        let pulseLevel = 0
+        if (n.pulseDuration > 0) {
+          const age = now - n.pulseStart
+          if (age >= n.pulseDuration) {
+            n.pulseDuration = 0
+          } else if (age >= 0) {
+            const t = age / n.pulseDuration
+            pulseLevel = Math.sin(Math.PI * t) * n.pulsePeak
+          }
         }
+
+        // 2. Evaluate localized desktop cursor spotlight & gentle radial shift
+        let targetOx = 0
+        let targetOy = 0
+        let targetScale = 0
+        let targetBright = 0
+
+        if (pActive) {
+          const dx = n.gx - px
+          const dy = n.gy - py
+          const distSq = dx * dx + dy * dy
+          if (distSq < CURSOR_RADIUS_SQ) {
+            const dist = Math.sqrt(distSq)
+            const norm = 1 - dist / CURSOR_RADIUS
+            // Smooth cubic falloff
+            const influence = norm * norm * (3 - 2 * norm)
+            targetBright = influence
+            targetScale = influence * 0.55
+            if (dist > 0.5) {
+              const push = influence * MAX_REPEL_PX
+              targetOx = (dx / dist) * push
+              targetOy = (dy / dist) * push
+            }
+          }
+        }
+
+        const isDisplaced =
+          Math.abs(n.ox) > 0.02 ||
+          Math.abs(n.oy) > 0.02 ||
+          n.scale > 0.01 ||
+          n.bright > 0.01
+
+        if (targetBright > 0 || isDisplaced) {
+          n.ox += (targetOx - n.ox) * springEase
+          n.oy += (targetOy - n.oy) * springEase
+          n.scale += (targetScale - n.scale) * springEase
+          n.bright += (targetBright - n.bright) * springEase
+
+          if (targetBright === 0 && Math.abs(n.ox) <= 0.02 && Math.abs(n.oy) <= 0.02 && n.bright <= 0.01) {
+            n.ox = 0
+            n.oy = 0
+            n.scale = 0
+            n.bright = 0
+          }
+        }
+
+        if (pulseLevel === 0 && n.ox === 0 && n.oy === 0 && n.scale === 0 && n.bright === 0) {
+          ctx.moveTo(n.gx + BASE_RADIUS, n.gy)
+          ctx.arc(n.gx, n.gy, BASE_RADIUS, 0, Math.PI * 2)
+          continue
+        }
+
+        // Blend color from neutral grid dot toward warm orange on pulse (and subtle warm highlight near cursor)
+        const orangeMix = Math.min(1, pulseLevel + n.bright * 0.25)
+        const rCol = Math.round(baseR + (accR - baseR) * orangeMix)
+        const gCol = Math.round(baseG + (accG - baseG) * orangeMix)
+        const bCol = Math.round(baseB + (accB - baseB) * orangeMix)
+        const alpha = Math.min(
+          0.88,
+          baseAlpha + pulseLevel * (isDark ? 0.56 : 0.62) + n.bright * (isDark ? 0.36 : 0.32),
+        )
+        const radius = BASE_RADIUS + n.scale + pulseLevel * 0.35
+
+        activeDraws.push({
+          x: n.gx + n.ox,
+          y: n.gy + n.oy,
+          r: radius,
+          fill: `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha.toFixed(3)})`,
+        })
+      }
+
+      ctx.fillStyle = baseFill
+      ctx.fill()
+
+      for (let i = 0; i < activeDraws.length; i++) {
+        const d = activeDraws[i]
+        ctx.beginPath()
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
+        ctx.fillStyle = d.fill
         ctx.fill()
       }
     }
@@ -134,41 +302,63 @@ export function ParticleBackdrop() {
       const step = elapsed / 16.67
       lastTime = now
 
-      for (const p of particles) {
-        p.x += p.vx * step
-        p.y += p.vy * step
-
-        if (p.x < -WRAP_MARGIN) p.x = width + WRAP_MARGIN
-        else if (p.x > width + WRAP_MARGIN) p.x = -WRAP_MARGIN
-
-        if (p.y < -WRAP_MARGIN) p.y = height + WRAP_MARGIN
-        else if (p.y > height + WRAP_MARGIN) p.y = -WRAP_MARGIN
+      if (now >= nextPulseAt) {
+        triggerAmbientPulse(now)
+        nextPulseAt = now + 1800 + Math.random() * 1400
       }
 
-      drawFrame()
+      drawAnimatedFrame(now, step)
       rafId = window.requestAnimationFrame(tick)
     }
 
     const startLoop = () => {
       if (prefersReducedMotion || document.hidden || rafId !== null) return
       lastTime = 0
+      const now = performance.now()
+      if (nextPulseAt === 0) {
+        // Seed 2 calm ambient pulses immediately so the grid feels quietly alive on load
+        triggerAmbientPulse(now)
+        nextPulseAt = now + 2000
+      }
       rafId = window.requestAnimationFrame(tick)
+    }
+
+    const renderCurrent = () => {
+      if (prefersReducedMotion) {
+        drawStaticGrid()
+      } else {
+        drawAnimatedFrame(performance.now(), 1)
+      }
     }
 
     const handleResize = () => {
       if (resizeRafId !== null) return
       resizeRafId = window.requestAnimationFrame(() => {
         resizeRafId = null
-        syncCanvasSize()
-        drawFrame()
+        buildGrid()
+        if (!prefersReducedMotion) {
+          triggerAmbientPulse(performance.now())
+        }
+        renderCurrent()
       })
+    }
+
+    const handleMouseMove = (event: MouseEvent) => {
+      if (!hasFinePointer) return
+      pointer.x = event.clientX
+      pointer.y = event.clientY
+      pointer.active = true
+    }
+
+    const handleMouseLeave = () => {
+      pointer.active = false
     }
 
     const handleVisibility = () => {
       if (document.hidden) {
         stopLoop()
       } else if (prefersReducedMotion) {
-        drawFrame()
+        drawStaticGrid()
       } else {
         startLoop()
       }
@@ -178,22 +368,34 @@ export function ParticleBackdrop() {
       prefersReducedMotion = event.matches
       if (prefersReducedMotion) {
         stopLoop()
-        drawFrame()
+        drawStaticGrid()
       } else {
         startLoop()
       }
     }
 
-    drawRef.current = drawFrame
-    syncCanvasSize()
-    drawFrame()
-    if (!prefersReducedMotion) {
+    const handlePointerChange = (event: MediaQueryListEvent) => {
+      hasFinePointer = event.matches
+      if (!hasFinePointer) {
+        pointer.active = false
+      }
+    }
+
+    drawRef.current = renderCurrent
+    buildGrid()
+    if (prefersReducedMotion) {
+      drawStaticGrid()
+    } else {
       startLoop()
     }
 
     window.addEventListener('resize', handleResize, { passive: true })
+    window.addEventListener('mousemove', handleMouseMove, { passive: true })
+    document.addEventListener('mouseleave', handleMouseLeave)
+    window.addEventListener('blur', handleMouseLeave)
     document.addEventListener('visibilitychange', handleVisibility)
     motionQuery.addEventListener('change', handleMotionChange)
+    finePointerQuery.addEventListener('change', handlePointerChange)
 
     return () => {
       drawRef.current = null
@@ -202,8 +404,12 @@ export function ParticleBackdrop() {
         window.cancelAnimationFrame(resizeRafId)
       }
       window.removeEventListener('resize', handleResize)
+      window.removeEventListener('mousemove', handleMouseMove)
+      document.removeEventListener('mouseleave', handleMouseLeave)
+      window.removeEventListener('blur', handleMouseLeave)
       document.removeEventListener('visibilitychange', handleVisibility)
       motionQuery.removeEventListener('change', handleMotionChange)
+      finePointerQuery.removeEventListener('change', handlePointerChange)
     }
   }, [])
 
