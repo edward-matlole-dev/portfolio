@@ -1,7 +1,11 @@
 import Link from 'next/link'
+import { CredentialsSection } from '@/components/CredentialsSection'
 import { HeroPortraitCard } from '@/components/HeroPortraitCard'
 import { ProjectsSection } from '@/components/ProjectsSection'
+import { TechStackSection } from '@/components/TechStackSection'
 import { COMPETENCIES, PROFILE, TIMELINE } from '@/data/profile'
+
+const EXPERIENCE_ENTRIES = TIMELINE.filter((entry) => entry.kind === 'experience')
 
 export default function HomePage() {
   return (
@@ -99,18 +103,23 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          SELECTED WORK: FLAGSHIP SHOWCASE + 3-COLUMN ALIGNED CARD GRID
+          SELECTED WORK: INTERACTIVE BENTO GRID + CASE STUDY MODAL
           ================================================================ */}
       <ProjectsSection />
 
       {/* ================================================================
-          CORE COMPETENCIES (PY-20)
+          TECH STACK: MARQUEE + FILTERABLE CATEGORY CARDS + USAGE MODAL
           ================================================================ */}
-      <section id="competencies" className="scroll-mt-20 border-t border-[var(--border)] py-20">
+      <TechStackSection />
+
+      {/* ================================================================
+          CORE COMPETENCIES / EXPERTISE (PY-20)
+          ================================================================ */}
+      <section id="competencies" className="scroll-mt-24 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
-              Engineering Capabilities
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#ea580c] uppercase dark:text-[#fb923c]">
+              04 // ENGINEERING CAPABILITIES
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
               Systems, Security &amp; Software Depth
@@ -160,28 +169,22 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          EDUCATION, CERTIFICATIONS & EXPERIENCE: LEFT-RAIL TIMELINE
+          WORK EXPERIENCE: LEFT-RAIL TIMELINE
           ================================================================ */}
-      <section id="background" className="scroll-mt-20 border-t border-[var(--border)] py-20">
+      <section id="background" className="scroll-mt-24 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
-              Background &amp; Track Record
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#ea580c] uppercase dark:text-[#fb923c]">
+              05 // WORK EXPERIENCE
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
-              Education, Certifications &amp; Experience
+              Practical &amp; Industry Experience
             </h2>
           </div>
 
           <div className="mt-10 space-y-0">
-            {TIMELINE.map((entry, idx) => {
-              const kindLabel =
-                entry.kind === 'education'
-                  ? 'Education'
-                  : entry.kind === 'certification'
-                    ? 'Certification'
-                    : 'Experience'
-              const isLast = idx === TIMELINE.length - 1
+            {EXPERIENCE_ENTRIES.map((entry, idx) => {
+              const isLast = idx === EXPERIENCE_ENTRIES.length - 1
               return (
                 <article
                   key={entry.id}
@@ -193,7 +196,7 @@ export default function HomePage() {
                       {entry.period}
                     </div>
                     <div className="mt-1 inline-flex items-center gap-2 font-mono text-[11px] text-[var(--text-subtle)] uppercase">
-                      <span>{kindLabel}</span>
+                      <span>Experience</span>
                       {entry.statusBadge ? (
                         <>
                           <span aria-hidden="true">·</span>
@@ -249,9 +252,14 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
+          CREDENTIALS: VERIFIED QUALIFICATIONS, PROGRAMMES & BADGES
+          ================================================================ */}
+      <CredentialsSection />
+
+      {/* ================================================================
           CONTACT (PY-20)
           ================================================================ */}
-      <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] py-20">
+      <section id="contact" className="scroll-mt-24 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
