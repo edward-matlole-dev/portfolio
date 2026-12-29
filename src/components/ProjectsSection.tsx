@@ -25,11 +25,18 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="scroll-mt-24 py-20">
       <div className="mx-auto max-w-6xl px-6">
-        {/* Header + Filter Tabs */}
+        {/* Header + Flat Hairline Filter Rail */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
-              Selected Work · {String(visible.length).padStart(2, '0')} of {String(PROJECTS.length).padStart(2, '0')}
+            <p className="flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
+              <span aria-hidden="true" className="inline-flex items-center">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]" />
+                <span className="h-px w-4 bg-[#ea580c]/70 dark:bg-[#fb923c]/70" />
+              </span>
+              <span>
+                Selected Work · {String(visible.length).padStart(2, '0')} /{' '}
+                {String(PROJECTS.length).padStart(2, '0')}
+              </span>
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
               Engineered Systems &amp; Case Studies
@@ -37,7 +44,7 @@ export function ProjectsSection() {
           </div>
 
           <div
-            className="flex w-full shrink-0 flex-wrap items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-1 lg:w-auto lg:flex-nowrap"
+            className="flex w-full shrink-0 flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--border)] lg:w-auto lg:flex-nowrap"
             role="tablist"
             aria-label="Filter projects by category"
           >
@@ -52,14 +59,18 @@ export function ProjectsSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelected(tab.key)}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
+                  className={`relative -mb-px inline-flex cursor-pointer items-baseline gap-1.5 border-b-2 pb-2.5 text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
                     active
-                      ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                      ? 'border-[#ea580c] text-[var(--text)] dark:border-[#fb923c]'
+                      : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span className="font-mono text-[10px] opacity-75 tabular-nums">
+                  <span
+                    className={`font-mono text-[10px] tabular-nums ${
+                      active ? 'text-[#ea580c] dark:text-[#fb923c]' : 'text-[var(--text-subtle)]'
+                    }`}
+                  >
                     {String(count).padStart(2, '0')}
                   </span>
                 </button>
@@ -74,13 +85,27 @@ export function ProjectsSection() {
         {flagship ? (
           <article
             id="flagship"
-            className="mt-10 scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8"
+            className="mt-10 scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 dark:border-white/10"
           >
-            <div className={demoOpen ? 'grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10' : 'grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10'}>
+            <div
+              className={
+                demoOpen
+                  ? 'grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10'
+                  : 'grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10'
+              }
+            >
               {/* Narrative & Actions */}
               <div className={demoOpen ? 'min-w-0 lg:col-span-5' : 'min-w-0 lg:col-span-7'}>
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-subtle)] uppercase">
-                  <span className="font-semibold text-[var(--text)]">01 / Flagship</span>
+                  <span aria-hidden="true" className="inline-flex items-center">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]" />
+                    <span className="h-px w-3 bg-[#ea580c]/70 dark:bg-[#fb923c]/70" />
+                  </span>
+                  <span className="font-semibold text-[#ea580c] dark:text-[#fb923c]">01</span>
+                  <span aria-hidden="true" className="text-[var(--text-subtle)]/60">
+                    /
+                  </span>
+                  <span className="font-semibold text-[var(--text)]">Flagship</span>
                   <span aria-hidden="true">·</span>
                   <span>{flagship.category}</span>
                 </div>
@@ -95,20 +120,20 @@ export function ProjectsSection() {
                   {flagship.summary}
                 </p>
 
-                {/* Minimal monochrome stack pills */}
-                <div className="mt-5 flex flex-wrap gap-1.5">
+                {/* Slash-indexed technical spec strip (zero pill clutter) */}
+                <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-[11px] leading-relaxed text-[var(--text-subtle)]">
                   {flagship.techStack.slice(0, 6).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] whitespace-nowrap text-[var(--text-muted)]"
-                    >
-                      {tech}
+                    <span key={tech} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+                      <span aria-hidden="true" className="text-[#ea580c]/65 dark:text-[#fb923c]/65">
+                        /
+                      </span>
+                      <span className="text-[var(--text-muted)]">{tech}</span>
                     </span>
                   ))}
                 </div>
 
                 {/* Primary & Secondary Actions */}
-                <div className="mt-7 flex flex-wrap items-center gap-4">
+                <div className="mt-7 flex flex-wrap items-center gap-5">
                   {flagship.interactiveDemo ? (
                     <button
                       type="button"
@@ -117,7 +142,12 @@ export function ProjectsSection() {
                       className="group inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
                     >
                       <span>{demoOpen ? 'Close Interactive Demo' : 'Open Interactive Demo'}</span>
-                      <span aria-hidden="true">{demoOpen ? '✕' : '→'}</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block text-[#ea580c] transition-transform duration-200 group-hover:translate-x-0.5"
+                      >
+                        {demoOpen ? '✕' : '→'}
+                      </span>
                     </button>
                   ) : null}
 
@@ -128,7 +158,7 @@ export function ProjectsSection() {
                     <span>Read Case Study</span>
                     <span
                       aria-hidden="true"
-                      className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                      className="inline-block text-[#ea580c] transition-transform duration-200 group-hover:translate-x-0.5 dark:text-[#fb923c]"
                     >
                       →
                     </span>
@@ -136,16 +166,31 @@ export function ProjectsSection() {
                 </div>
               </div>
 
-              {/* When collapsed: clean 2x2 key metrics summary on the right (no iframe box!) */}
+              {/* When collapsed: clean hairline-divided 2x2 telemetry grid (zero nested box!) */}
               {!demoOpen ? (
                 <div className="min-w-0 lg:col-span-5">
-                  <dl className="grid grid-cols-2 gap-x-6 gap-y-6 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5 sm:gap-y-8">
-                    {flagship.metrics.slice(0, 4).map((m) => (
-                      <div key={m.label} className="min-w-0">
-                        <dt className="font-mono text-lg font-bold text-[var(--text)] tabular-nums">{m.value}</dt>
+                  <p className="flex items-center gap-2 pb-3 font-mono text-[10px] font-semibold tracking-[0.12em] text-[var(--text-subtle)] uppercase">
+                    <span>System Telemetry</span>
+                    <span aria-hidden="true" className="h-px flex-1 bg-[var(--border)]" />
+                  </p>
+                  <dl className="grid grid-cols-2 border-b border-[var(--border)]">
+                    {flagship.metrics.slice(0, 4).map((m, idx) => (
+                      <div
+                        key={m.label}
+                        className={[
+                          'min-w-0 py-4',
+                          idx >= 2 ? 'border-t border-[var(--border)]' : '',
+                          idx % 2 === 0 ? 'border-r border-[var(--border)] pr-4 sm:pr-5' : 'pl-4 sm:pl-5',
+                        ]
+                          .filter(Boolean)
+                          .join(' ')}
+                      >
+                        <dt className="font-mono text-lg font-bold text-[var(--text)] tabular-nums sm:text-xl">
+                          {m.value}
+                        </dt>
                         <dd className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">{m.label}</dd>
                         {m.detail ? (
-                          <dd className="mt-0.5 break-words font-mono text-[10.5px] text-[var(--text-subtle)] [overflow-wrap:anywhere]">
+                          <dd className="mt-1 break-words font-mono text-[10.5px] leading-snug text-[var(--text-subtle)] [overflow-wrap:anywhere]">
                             {m.detail}
                           </dd>
                         ) : null}
@@ -203,7 +248,11 @@ export function ProjectsSection() {
         {supporting.length > 0 ? (
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
             {supporting.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                index={PROJECTS.findIndex((p) => p.slug === project.slug) + 1}
+              />
             ))}
           </div>
         ) : null}
