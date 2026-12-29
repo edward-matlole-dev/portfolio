@@ -179,30 +179,49 @@ export function CapabilitiesSection() {
                 </ul>
               </div>
 
-              <div className="mt-6 space-y-2 border-t border-[var(--border)]/80 pt-4">
-                <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 font-mono text-[11.5px]">
-                  <span className="text-[var(--text-subtle)]">Verified in</span>
-                  <span aria-hidden="true" className="text-[#ea580c] dark:text-[#fb923c]">
-                    →
+              <div className="mt-7 border-t border-[var(--border)]/80 pt-4">
+                {/* Architectural Evidence Trace Footer */}
+                <div className="flex min-w-0 items-start gap-2.5 font-mono text-[11.5px]">
+                  <span className="mt-[2px] flex shrink-0 items-center gap-1.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--text-subtle)] uppercase">
+                    <span>Proof</span>
+                    <span aria-hidden="true" className="inline-flex items-center">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]" />
+                      <span className="h-px w-3 bg-[#ea580c]/70 dark:bg-[#fb923c]/70" />
+                    </span>
                   </span>
-                  {pillar.verifiedIn.map((link, linkIdx) => (
-                    <span key={link.href}>
+
+                  <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
+                    {pillar.verifiedIn.map((link) => (
                       <Link
+                        key={link.href}
                         href={link.href}
-                        className="font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 hover:decoration-[var(--text)]"
+                        className="group inline-flex items-baseline gap-1 font-medium text-[var(--text)] transition-colors duration-150 hover:text-[#ea580c] dark:hover:text-[#fb923c]"
                       >
-                        {link.label}
+                        <span className="underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 group-hover:decoration-[#ea580c] dark:group-hover:decoration-[#fb923c]">
+                          {link.label}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="text-[10px] text-[#ea580c] transition-transform duration-150 group-hover:translate-x-0.5 dark:text-[#fb923c]"
+                        >
+                          ↗
+                        </span>
                       </Link>
-                      {linkIdx < pillar.verifiedIn.length - 1 ? (
-                        <span className="text-[var(--text-subtle)]">,</span>
-                      ) : null}
+                    ))}
+                  </div>
+                </div>
+
+                {/* Slash-Indexed Technical Spec Row (Zero Pills) */}
+                <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10.5px] leading-relaxed text-[var(--text-subtle)]">
+                  {pillar.tools.map((tool) => (
+                    <span key={tool} className="inline-flex items-baseline gap-1">
+                      <span aria-hidden="true" className="text-[#ea580c]/65 dark:text-[#fb923c]/65">
+                        /
+                      </span>
+                      <span>{tool}</span>
                     </span>
                   ))}
                 </div>
-
-                <p className="font-mono text-[11px] leading-relaxed text-[var(--text-subtle)]">
-                  {pillar.tools.join(' · ')}
-                </p>
               </div>
             </article>
           ))}
