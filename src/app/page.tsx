@@ -16,17 +16,46 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Editorial Typography & CTAs */}
             <div className="min-w-0 lg:col-span-7">
-              <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#ea580c] uppercase dark:text-[#fb923c]">
-                Johannesburg, South Africa · Systems, Security &amp; Full-Stack Engineering
+              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs font-semibold tracking-[0.12em] text-[var(--text-subtle)] uppercase">
+                <span aria-hidden="true" className="inline-flex shrink-0 items-center">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]" />
+                  <span className="h-px w-4 bg-[#ea580c]/70 dark:bg-[#fb923c]/70" />
+                </span>
+                <span className="text-[#ea580c] dark:text-[#fb923c]">Johannesburg, South Africa</span>
+                <span aria-hidden="true" className="text-[var(--text-subtle)]/60">
+                  /
+                </span>
+                <span>Systems, Security &amp; Full-Stack Engineering</span>
               </p>
 
-              <div className="mt-5 border-l border-[var(--text)]/80 pl-5 sm:pl-6 dark:border-white/25">
+              <div className="relative mt-6 border-l border-[var(--border-strong)] pl-5 sm:pl-6 dark:border-white/20">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-[3px] -left-[3.5px] h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-[3px] -left-[3.5px] h-1.5 w-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] dark:border-white/35"
+                />
+
                 <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.75rem] lg:leading-[1.04]">
                   {PROFILE.name}
                 </h1>
 
                 <p className="mt-4 text-lg font-medium tracking-tight text-[var(--text)] sm:text-xl">
-                  {PROFILE.headline}
+                  {PROFILE.headline.split(' · ').map((part, idx) => (
+                    <span key={part}>
+                      {idx > 0 ? (
+                        <span
+                          aria-hidden="true"
+                          className="mx-2 font-mono text-base text-[#ea580c] dark:text-[#fb923c]"
+                        >
+                          /
+                        </span>
+                      ) : null}
+                      <span>{part}</span>
+                    </span>
+                  ))}
                 </p>
 
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-[17px]">
@@ -67,8 +96,12 @@ export default function HomePage() {
                   </a>
                 </div>
 
-                <p className="mt-5 font-mono text-xs text-[var(--text-subtle)]">
-                  {PROFILE.availability}
+                <p className="mt-6 flex items-center gap-2.5 font-mono text-xs text-[var(--text-subtle)]">
+                  <span aria-hidden="true" className="inline-flex shrink-0 items-center">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]" />
+                    <span className="h-px w-3 bg-[#ea580c]/70 dark:bg-[#fb923c]/70" />
+                  </span>
+                  <span>{PROFILE.availability}</span>
                 </p>
               </div>
             </div>
@@ -153,14 +186,31 @@ export default function HomePage() {
           </div>
 
           {/* Horizontal typographic stats row separated by 1px vertical dividers */}
-          <dl className="mt-14 grid grid-cols-2 gap-y-8 border-t border-[var(--border)] pt-10 sm:grid-cols-4 sm:divide-x sm:divide-[var(--text)]/30 dark:sm:divide-white/20">
+          <dl className="mt-14 grid grid-cols-2 gap-y-8 border-t border-[var(--border)] pt-9 sm:grid-cols-4 sm:divide-x sm:divide-[var(--border)]">
             {PROFILE.heroStats.map((stat, idx) => (
               <div
                 key={stat.label}
                 className={idx === 0 ? 'pr-6' : idx === PROFILE.heroStats.length - 1 ? 'sm:pl-8' : 'pr-6 sm:px-8'}
               >
-                <dt className="font-mono text-2xl font-bold tracking-tight text-[var(--text)] tabular-nums sm:text-3xl">
-                  {stat.value}
+                <span className="block font-mono text-[10px] font-semibold tracking-wider text-[#ea580c] tabular-nums dark:text-[#fb923c]">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <dt className="mt-1.5 font-mono text-2xl font-bold tracking-tight text-[var(--text)] tabular-nums sm:text-3xl">
+                  {stat.value.includes(' / ')
+                    ? stat.value.split(' / ').map((part, pIdx) => (
+                        <span key={pIdx}>
+                          {pIdx > 0 ? (
+                            <span
+                              aria-hidden="true"
+                              className="mx-1.5 font-normal text-[#ea580c] dark:text-[#fb923c]"
+                            >
+                              /
+                            </span>
+                          ) : null}
+                          <span>{part}</span>
+                        </span>
+                      ))
+                    : stat.value}
                 </dt>
                 <dd className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">{stat.label}</dd>
               </div>
@@ -372,8 +422,12 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
-                Contact
+              <p className="flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
+                <span aria-hidden="true" className="inline-flex items-center">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#fb923c]" />
+                  <span className="h-px w-4 bg-[#ea580c]/70 dark:bg-[#fb923c]/70" />
+                </span>
+                <span>Contact</span>
               </p>
               <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
                 Let&apos;s Talk Systems &amp; Roles
