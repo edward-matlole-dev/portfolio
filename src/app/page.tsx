@@ -1,35 +1,26 @@
 import Link from 'next/link'
 import { CredentialsSection } from '@/components/CredentialsSection'
-import { HeroPortraitCard } from '@/components/HeroPortraitCard'
 import { ProjectsSection } from '@/components/ProjectsSection'
 import { TechStackSection } from '@/components/TechStackSection'
 import { COMPETENCIES, PROFILE, TIMELINE } from '@/data/profile'
-
-const EXPERIENCE_ENTRIES = TIMELINE.filter((entry) => entry.kind === 'experience')
 
 export default function HomePage() {
   return (
     <main>
       {/* ================================================================
-          HERO: EDITORIAL TWO-COLUMN COMPOSITION + PORTRAIT CARD
+          HERO: SWISS EDITORIAL TWO-COLUMN COMPOSITION + PERSONAL PORTRAIT
           ================================================================ */}
       <section className="border-b border-[var(--border)]">
-        <div className="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            {/* Left Column: Editorial Metadata, Display Name & Pill CTAs */}
+            {/* Left Column: Editorial Typography & CTAs */}
             <div className="min-w-0 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
-                <span className="text-[#ea580c] dark:text-[#fb923c]">
-                  01 // SYSTEMS, SECURITY &amp; FULL-STACK
-                </span>
-                <span aria-hidden="true" className="text-[var(--text-subtle)]">
-                  ·
-                </span>
-                <span className="text-[var(--text-subtle)]">JOHANNESBURG, ZA</span>
-              </div>
+              <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#ea580c] uppercase dark:text-[#fb923c]">
+                Johannesburg, South Africa · Systems, Security &amp; Full-Stack Engineering
+              </p>
 
-              <div className="mt-5 border-l border-[var(--text)]/75 pl-5 sm:pl-6 dark:border-white/20">
-                <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.75rem] lg:leading-[1.03]">
+              <div className="mt-5 border-l border-[var(--text)]/80 pl-5 sm:pl-6 dark:border-white/25">
+                <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.75rem] lg:leading-[1.04]">
                   {PROFILE.name}
                 </h1>
 
@@ -41,11 +32,11 @@ export default function HomePage() {
                   {PROFILE.intro}
                 </p>
 
-                {/* Clean pill-shaped primary CTAs */}
+                {/* Two balanced buttons */}
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <Link
                     href="/#projects"
-                    className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
+                    className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
                   >
                     <span>Explore Selected Work</span>
                     <span
@@ -59,7 +50,7 @@ export default function HomePage() {
                   <a
                     href={PROFILE.cvUrl}
                     download={PROFILE.cvFilename}
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/90 px-6 py-3 text-sm font-medium text-[var(--text)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--text)] hover:bg-[var(--surface-subtle)] dark:border-white/15"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[var(--text)]/80 bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors duration-200 hover:bg-[var(--surface-subtle)] dark:border-[var(--border-strong)]"
                   >
                     <svg
                       className="h-4 w-4 text-[var(--text)]"
@@ -77,20 +68,91 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Sleek Vertical Editorial Portrait Card */}
-            <div className="min-w-0 lg:col-span-5">
-              <HeroPortraitCard />
+            {/* Right Column: Personal Portrait Cutout + Restrained Swiss Geometric Backdrop */}
+            <div className="relative mx-auto w-full max-w-[390px] sm:max-w-[430px] lg:col-span-5 lg:max-w-none">
+              <div className="relative mx-auto aspect-[460/430] w-full max-w-[460px]">
+                {/* Restrained orange parallelogram + crisp 1px black geometric frame & registration marks */}
+                <svg
+                  viewBox="0 0 460 430"
+                  fill="none"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full select-none"
+                >
+                  {/* Solid restrained orange architectural parallelogram behind portrait */}
+                  <polygon points="118,122 378,122 302,398 42,398" fill="#ea580c" />
+
+                  {/* Offset fine 1px black structural parallelogram outline */}
+                  <polyline
+                    points="96,102 22,398 302,398"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    className="text-[var(--text)]/85 dark:text-white/40"
+                  />
+                  <polyline
+                    points="272,62 392,62 346,214"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    className="text-[var(--text)]/85 dark:text-white/40"
+                  />
+                  {/* Short diagonal structural accent on lower-right */}
+                  <line
+                    x1="392"
+                    y1="258"
+                    x2="354"
+                    y2="378"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    className="text-[var(--text)]/85 dark:text-white/40"
+                  />
+
+                  {/* Minimal Swiss registration crosshairs (+) */}
+                  <g
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="square"
+                    className="text-[var(--text)]/85 dark:text-white/50"
+                  >
+                    <line x1="108" y1="88" x2="108" y2="102" />
+                    <line x1="101" y1="95" x2="115" y2="95" />
+
+                    <line x1="408" y1="234" x2="408" y2="248" />
+                    <line x1="401" y1="241" x2="415" y2="241" />
+                  </g>
+                </svg>
+
+                {/* Small supporting technical signature, clear of face on desktop and mobile */}
+                <div
+                  aria-label="Build. Secure. Innovate."
+                  className="absolute top-[13%] right-0 z-20 rounded-md bg-[#111827] px-2.5 py-1 font-mono text-[10px] font-medium tracking-tight text-white shadow-sm sm:px-3 sm:py-1.5 sm:text-[11px] dark:border dark:border-white/15 dark:bg-[#141414]"
+                >
+                  <span>&lt; Build. </span>
+                  <span className="text-[#fb923c]">Secure.</span>
+                  <span> Innovate. /&gt;</span>
+                </div>
+
+                {/* Actual Personal Portrait Cutout (extracted from supplied photograph) */}
+                <div className="relative z-10 flex h-full w-full items-end justify-center pr-8 pb-[7.4%] sm:pr-10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/matlole-portrait.png"
+                    alt="Portrait of Matlole Edward Rabopape"
+                    width={472}
+                    height={648}
+                    decoding="async"
+                    fetchPriority="high"
+                    className="h-[95%] w-auto max-w-[82%] object-contain object-bottom"
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Horizontal typographic stats row separated by 1px vertical dividers */}
-          <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-[var(--border)] pt-10 sm:grid-cols-4 sm:gap-x-0 sm:divide-x sm:divide-[var(--text)]/25 dark:sm:divide-white/15">
+          <dl className="mt-14 grid grid-cols-2 gap-y-8 border-t border-[var(--border)] pt-10 sm:grid-cols-4 sm:divide-x sm:divide-[var(--text)]/30 dark:sm:divide-white/20">
             {PROFILE.heroStats.map((stat, idx) => (
               <div
                 key={stat.label}
-                className={`min-w-0 ${
-                  idx === 0 ? 'sm:pr-6' : idx === PROFILE.heroStats.length - 1 ? 'sm:pl-8' : 'sm:px-8'
-                }`}
+                className={idx === 0 ? 'pr-6' : idx === PROFILE.heroStats.length - 1 ? 'sm:pl-8' : 'pr-6 sm:px-8'}
               >
                 <dt className="font-mono text-2xl font-bold tracking-tight text-[var(--text)] tabular-nums sm:text-3xl">
                   {stat.value}
@@ -103,23 +165,23 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          SELECTED WORK: INTERACTIVE BENTO GRID + CASE STUDY MODAL
+          SELECTED WORK: FLAGSHIP SHOWCASE + 3-COLUMN ALIGNED CARD GRID
           ================================================================ */}
       <ProjectsSection />
 
       {/* ================================================================
-          TECH STACK: MARQUEE + FILTERABLE CATEGORY CARDS + USAGE MODAL
+          VERIFIED TECH STACK: TRANSCRIPT & PROJECT FOUNDATION
           ================================================================ */}
       <TechStackSection />
 
       {/* ================================================================
-          CORE COMPETENCIES / EXPERTISE (PY-20)
+          CORE COMPETENCIES (PY-20)
           ================================================================ */}
-      <section id="competencies" className="scroll-mt-24 border-t border-[var(--border)] py-20">
+      <section id="competencies" className="scroll-mt-20 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#ea580c] uppercase dark:text-[#fb923c]">
-              04 // ENGINEERING CAPABILITIES
+            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
+              Engineering Capabilities
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
               Systems, Security &amp; Software Depth
@@ -169,22 +231,28 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          WORK EXPERIENCE: LEFT-RAIL TIMELINE
+          EDUCATION, CERTIFICATIONS & EXPERIENCE: LEFT-RAIL TIMELINE
           ================================================================ */}
-      <section id="background" className="scroll-mt-24 border-t border-[var(--border)] py-20">
+      <section id="background" className="scroll-mt-20 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#ea580c] uppercase dark:text-[#fb923c]">
-              05 // WORK EXPERIENCE
+            <p className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-subtle)] uppercase">
+              Background &amp; Track Record
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
-              Practical &amp; Industry Experience
+              Education, Certifications &amp; Experience
             </h2>
           </div>
 
           <div className="mt-10 space-y-0">
-            {EXPERIENCE_ENTRIES.map((entry, idx) => {
-              const isLast = idx === EXPERIENCE_ENTRIES.length - 1
+            {TIMELINE.map((entry, idx) => {
+              const kindLabel =
+                entry.kind === 'education'
+                  ? 'Education'
+                  : entry.kind === 'certification'
+                    ? 'Certification'
+                    : 'Experience'
+              const isLast = idx === TIMELINE.length - 1
               return (
                 <article
                   key={entry.id}
@@ -196,7 +264,7 @@ export default function HomePage() {
                       {entry.period}
                     </div>
                     <div className="mt-1 inline-flex items-center gap-2 font-mono text-[11px] text-[var(--text-subtle)] uppercase">
-                      <span>Experience</span>
+                      <span>{kindLabel}</span>
                       {entry.statusBadge ? (
                         <>
                           <span aria-hidden="true">·</span>
@@ -259,7 +327,7 @@ export default function HomePage() {
       {/* ================================================================
           CONTACT (PY-20)
           ================================================================ */}
-      <section id="contact" className="scroll-mt-24 border-t border-[var(--border)] py-20">
+      <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">

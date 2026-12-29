@@ -8,8 +8,8 @@ import { useTheme } from './ThemeProvider'
 const NAV_LINKS = [
   { label: 'Work', href: '/#projects', sectionId: 'projects' },
   { label: 'Tech Stack', href: '/#tech-stack', sectionId: 'tech-stack' },
-  { label: 'Expertise', href: '/#competencies', sectionId: 'competencies' },
-  { label: 'Experience', href: '/#background', sectionId: 'background' },
+  { label: 'Capabilities', href: '/#competencies', sectionId: 'competencies' },
+  { label: 'Background', href: '/#background', sectionId: 'background' },
   { label: 'Credentials', href: '/#credentials', sectionId: 'credentials' },
 ] as const
 
