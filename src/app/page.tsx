@@ -199,35 +199,30 @@ export default function HomePage() {
           <div className="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {COMPETENCIES.map((pillar, idx) => (
               <div key={pillar.id} className="grid gap-6 py-8 md:grid-cols-12 md:gap-10">
-                <div className="min-w-0 md:col-span-4">
-                  <span className="font-mono text-xs font-medium text-[var(--text-subtle)] tabular-nums">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--text)]">{pillar.title}</h3>
-                  <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">{pillar.subtitle}</p>
-                </div>
+                <div className="flex min-w-0 flex-col justify-between gap-5 md:col-span-4">
+                  <div className="min-w-0">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-[#ea580c] tabular-nums dark:text-[#fb923c]">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--text)]">{pillar.title}</h3>
+                    <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">{pillar.subtitle}</p>
+                  </div>
 
-                <div className="min-w-0 md:col-span-8">
-                  <p className="text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">{pillar.summary}</p>
-                  <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
-                    {pillar.highlights.map((item) => (
-                      <li key={item.lead} className="flex min-w-0 gap-3">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text)]" aria-hidden="true" />
-                        <span className="min-w-0 break-words leading-relaxed">
-                          <strong className="font-semibold text-[var(--text)]">{item.lead}</strong> {item.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="min-w-0 space-y-3">
+                    <div className="border-l-2 border-[#ea580c] pl-3 dark:border-[#fb923c]">
+                      <p className="break-words font-mono text-xs font-semibold tracking-tight text-[var(--text)] tabular-nums">
+                        {pillar.proofMetric}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[var(--text-subtle)]">{pillar.proofLabel}</p>
+                    </div>
 
-                  <div className="mt-5 space-y-2.5 border-t border-[var(--border)]/80 pt-4">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11.5px]">
                       <span className="text-[var(--text-subtle)]">Verified in</span>
                       <span aria-hidden="true" className="text-[#ea580c] dark:text-[#fb923c]">
                         →
                       </span>
                       {pillar.verifiedIn.map((link, linkIdx) => (
-                        <span key={link.href} className="inline-flex items-center gap-2.5">
+                        <span key={link.href} className="inline-flex items-center gap-2">
                           {linkIdx > 0 ? (
                             <span aria-hidden="true" className="text-[var(--text-subtle)]">
                               ·
@@ -242,11 +237,25 @@ export default function HomePage() {
                         </span>
                       ))}
                     </div>
-
-                    <p className="font-mono text-[11px] leading-relaxed text-[var(--text-subtle)]">
-                      {pillar.tools.join(' · ')}
-                    </p>
                   </div>
+                </div>
+
+                <div className="min-w-0 md:col-span-8">
+                  <p className="text-sm leading-relaxed text-[var(--text)]/90 sm:text-[15px]">{pillar.summary}</p>
+                  <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
+                    {pillar.highlights.map((item) => (
+                      <li key={item.lead} className="flex min-w-0 gap-3">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text)]" aria-hidden="true" />
+                        <span className="min-w-0 break-words leading-relaxed">
+                          <strong className="font-semibold text-[var(--text)]">{item.lead}</strong> {item.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-5 border-t border-[var(--border)]/80 pt-3.5 font-mono text-[11px] leading-relaxed text-[var(--text-subtle)]">
+                    {pillar.tools.join(' · ')}
+                  </p>
                 </div>
               </div>
             ))}

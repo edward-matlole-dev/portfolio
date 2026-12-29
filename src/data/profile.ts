@@ -12,6 +12,8 @@ export type CompetencyPillar = {
   id: string
   title: string
   subtitle: string
+  proofMetric: string
+  proofLabel: string
   summary: string
   highlights: CompetencyHighlight[]
   verifiedIn: CompetencyEvidenceLink[]
@@ -56,8 +58,10 @@ export const COMPETENCIES: readonly CompetencyPillar[] = [
     id: 'systems-networking',
     title: 'Systems & Network Engineering',
     subtitle: 'Infrastructure, Troubleshooting & Segmented Labs',
+    proofMetric: '4+ VMs · pfSense',
+    proofLabel: 'Isolated Lab & Bühler Hardware',
     summary:
-      'Hands-on hardware diagnostics, server room experience, virtualised network segmentation, and methodical troubleshooting from the physical layer up to application telemetry.',
+      'Methodical fault isolation from physical workstation hardware and segmented virtual networks up to live packet telemetry.',
     highlights: [
       {
         lead: 'Hardware & Server Room Diagnostics:',
@@ -81,8 +85,10 @@ export const COMPETENCIES: readonly CompetencyPillar[] = [
     id: 'security-database',
     title: 'Application Security & Database Hardening',
     subtitle: 'PostgreSQL RLS, POPIA Privacy & Zero Trust RPCs',
+    proofMetric: '37 / 37 RLS · 60 RPCs',
+    proofLabel: 'Zero-Trust PostgreSQL & POPIA',
     summary:
-      'Enforcing least privilege boundaries directly inside the database engine so client bugs can never expose sensitive records or data from another clinic.',
+      'Enforcing least privilege boundaries directly inside the database engine so client bugs can never expose sensitive records or cross-clinic data.',
     highlights: [
       {
         lead: '100% Row-Level Security (37 / 37):',
@@ -107,8 +113,10 @@ export const COMPETENCIES: readonly CompetencyPillar[] = [
     id: 'fullstack-offline',
     title: 'Full-Stack & Offline Development',
     subtitle: 'Next.js, TypeScript, React Native & Data Visualisation',
+    proofMetric: 'AES-256-GCM · ES256',
+    proofLabel: '14 DB Suites · 27 Unit Tests',
     summary:
-      'Building fast, accessible web and mobile software designed to handle real South African load shedding and connectivity drops without losing user work.',
+      'Building fast, accessible web and mobile software designed to preserve user work reliably through South African load shedding and connectivity drops.',
     highlights: [
       {
         lead: 'Dual-App Web & Mobile Delivery:',
