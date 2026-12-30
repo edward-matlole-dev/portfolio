@@ -2,7 +2,7 @@ export type CredentialStatusVariant = 'completed' | 'active' | 'award'
 
 export type CredentialItem = {
   id: string
-  category: 'Award' | 'Programme' | 'Digital Badge' | 'Certification Track'
+  category: 'Award' | 'Digital Badge' | 'Certification Track'
   title: string
   issuer: string
   meta: string
@@ -22,17 +22,6 @@ export const CREDENTIALS: readonly CredentialItem[] = [
     variant: 'award',
     summary:
       'Selected for a 3-year undergraduate bursary paired with technical mentoring and hands-on IT vacation work exposure.',
-  },
-  {
-    id: 'fnb-app-academy',
-    category: 'Programme',
-    title: 'FNB App Academy: Future Digital Skills Programme',
-    issuer: 'First National Bank · In partnership with University of Johannesburg',
-    meta: 'September 2026',
-    status: 'Completed',
-    variant: 'completed',
-    summary:
-      'Industry-aligned software and digital skills training delivered in partnership with the University of Johannesburg.',
   },
   {
     id: 'aws-academy-data-engineering',
