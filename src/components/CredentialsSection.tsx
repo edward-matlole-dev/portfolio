@@ -20,14 +20,6 @@ function CredentialGlyph({ id }: { id: string }) {
           <path d="M9 13.5 7.5 21l4.5-2.25L16.5 21 15 13.5" className="text-[#ea580c] dark:text-[#fb923c]" />
         </svg>
       )
-    case 'fnb-app-academy':
-      return (
-        <svg {...shared}>
-          <path d="m8 9-3.5 3L8 15" />
-          <path d="m16 9 3.5 3L16 15" />
-          <path d="m13.5 6.5-3 11" className="text-[#ea580c] dark:text-[#fb923c]" />
-        </svg>
-      )
     case 'aws-academy-data-engineering':
       return (
         <svg {...shared}>
@@ -65,11 +57,11 @@ export function CredentialsSection() {
             <span>Recognition &amp; Certifications</span>
           </p>
           <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text)]">
-            Programmes, Badges &amp; Awards
+            Awards, Badges &amp; Certifications
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-            Industry programmes, bursary recognition, verified digital badges, and active certification preparation
-            complementing the degree timeline above.
+            Bursary recognition, verified digital badges, and active certification preparation complementing the degree
+            timeline above.
           </p>
         </div>
 
